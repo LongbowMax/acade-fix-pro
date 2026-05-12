@@ -1,0 +1,146 @@
+{
+  "category": "密封胶类维修",
+  "category_en": "Sealant Repair",
+  "description": "幕墙接缝处密封胶老化、开裂、脱落、渗漏的修复工艺",
+  "subcategories": [
+    {
+      "id": "SEAL-001",
+      "name": "外墙硅酮密封胶更换",
+      "applicable_damages": ["密封胶老化", "密封胶开裂", "密封胶脱落"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "施工前检查与准备",
+          "details": "检查接缝宽度、深度、清洁度；确认原密封胶类型；设置施工区域安全围挡",
+          "duration_hours": 0.5,
+          "tools": ["检查尺", "记录表", "围挡设施"]
+        },
+        {
+          "step": 2,
+          "action": "旧密封胶清除",
+          "details": "使用专用割胶刀/铲刀小心切除老化密封胶，保留背衬材料（若完好）；控制切口深度至接缝底面以下2-3mm",
+          "duration_hours": 0.3,
+          "tools": ["割胶刀", "铲刀", "美工刀"],
+          "precautions": ["避免划伤基材表面", "注意保护相邻完好密封胶"]
+        },
+        {
+          "step": 3,
+          "action": "接缝清洁与干燥",
+          "details": "用压缩空气/毛刷清除灰尘颗粒；使用丙酮/专用清洁剂擦拭基材表面；确保接缝完全干燥",
+          "duration_hours": 0.3,
+          "tools": ["压缩空气枪", "毛刷", "无纺布", "丙酮清洁剂"],
+          "precautions": ["清洁后禁止手指触摸", "潮湿天气需使用除湿设备"]
+        },
+        {
+          "step": 4,
+          "action": "背衬材料安装",
+          "details": "根据接缝宽度选择合适直径的闭孔泡沫棒（通常直径为接缝宽度的1.1-1.2倍）；压入接缝至设计深度（一般为宽度的50%-60%）",
+          "duration_hours": 0.2,
+          "materials": {
+            "name": "闭孔泡沫棒",
+            "spec": "PE泡沫棒，直径6-20mm可选",
+            "unit": "米",
+            "unit_price_cny": 3.5
+          }
+        },
+        {
+          "step": 5,
+          "action": "美纹纸贴附",
+          "details": "沿接缝两侧贴美纹纸，确保直线度和宽度一致",
+          "duration_hours": 0.15,
+          "materials": {
+            "name": "美纹纸",
+            "unit": "米",
+            "unit_price_cny": 0.8
+          }
+        },
+        {
+          "step": 6,
+          "action": "硅酮密封胶施打",
+          "details": "使用胶枪均匀连续注入密封胶，注胶速度均匀；确保密封胶充分填充接缝与基材接触；注胶后使用刮片/刮刀修整胶面至设计形状（凹面/平齐面）",
+          "duration_hours": 0.4,
+          "tools": ["胶枪", "刮片"],
+          "materials": {
+            "name": "硅酮耐候密封胶",
+            "spec": "中性硅酮，位移能力±25%及以上",
+            "brand_examples": ["之江", "白云", "安泰", "陶熙(Texaco)", "道康宁"],
+            "unit": "支 (300ml)",
+            "unit_price_cny": 28,
+            "usage_rate": "约15-20米/支（依接缝尺寸而定）"
+          },
+          "precautions": ["温度5-35℃施工", "基材无油无尘", "注胶后24小时内不得淋水"]
+        },
+        {
+          "step": 7,
+          "action": "美纹纸撕除与养护",
+          "details": "注胶后立即撕除美纹纸；检查胶面平整度；养护期间避免淋水和污染",
+          "duration_hours": 0.15
+        }
+      ],
+      "total_duration_per_linear_meter_hours": 0.025,
+      "labor_cost_per_meter_cny": 18,
+      "material_cost_per_meter_cny": 12,
+      "total_cost_per_meter_cny": 30,
+      "quality_standards": [
+        "GB/T 14683-2017 硅酮和改性硅酮建筑密封胶",
+        "JGJ/T 235-2011 建筑幕墙工程施工质量验收规范",
+        "JC/T 881-2017 混凝土建筑接缝用密封胶"
+      ],
+      "safety_requirements": ["高空作业必须佩戴安全带", "使用吊篮/升降机需持证操作", "恶劣天气停止施工"],
+      "applicable_curtain_wall_types": ["明框幕墙", "隐框幕墙", "半隐框幕墙", "点支式幕墙"],
+      "difficulty": "中等",
+      "ai_notes": "成本数据基于2025年国内市场均价，需根据地区、季节动态调整"
+    },
+    {
+      "id": "SEAL-002",
+      "name": "结构性硅酮密封胶修补",
+      "applicable_damages": ["结构胶老化", "结构胶脱胶", "结构胶污染"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "损伤评估与检测",
+          "details": "使用超声波/拉拔试验检测结构胶粘结状态；评估脱胶范围；必要时取样送检",
+          "duration_hours": 1,
+          "tools": ["超声波检测仪", "拉拔试验仪"],
+          "precautions": ["结构胶问题涉及安全，需工程师现场确认"]
+        },
+        {
+          "step": 2,
+          "action": "玻璃/板块拆除",
+          "details": "如需更换结构胶，通常需整体拆除玻璃板块；使用吸盘工具小心拆卸",
+          "duration_hours": 1.5,
+          "tools": ["真空吸盘", "吊篮/升降机"]
+        },
+        {
+          "step": 3,
+          "action": "室内框架清理与重新注胶",
+          "details": "在室内洁净环境下清除旧结构胶；清洁铝框和玻璃粘结面；重新施打结构性硅酮密封胶；养护固化",
+          "duration_hours": 2,
+          "materials": {
+            "name": "结构性硅酮密封胶",
+            "spec": "符合GB 16776，通过相容性试验",
+            "unit": "支 (600ml)",
+            "unit_price_cny": 85
+          }
+        },
+        {
+          "step": 4,
+          "action": "玻璃板块重新安装",
+          "details": "固化后重新安装玻璃板块；调整定位；固定压块",
+          "duration_hours": 1
+        }
+      ],
+      "total_duration_per_panel_hours": 5.5,
+      "labor_cost_per_panel_cny": 330,
+      "material_cost_per_panel_cny": 255,
+      "total_cost_per_panel_cny": 585,
+      "quality_standards": [
+        "GB 16776-2005 建筑用硅酮结构密封胶",
+        "JGJ 102-2003 玻璃幕墙工程技术规范"
+      ],
+      "safety_requirements": ["必须由有资质人员操作", "结构胶需有相容性试验报告", "更换后需重新进行三性检测"],
+      "difficulty": "高",
+      "ai_notes": "结构胶维修属于高风险作业，方案中需特别标注安全等级和资质要求"
+    }
+  ]
+}

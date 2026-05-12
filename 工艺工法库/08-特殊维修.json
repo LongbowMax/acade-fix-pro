@@ -1,0 +1,185 @@
+{
+  "category": "特殊维修",
+  "category_en": "Special Repair",
+  "description": "灾后应急修复、节能改造升级、幕墙清洗保养等非标准但高价值的维修服务。",
+  "safety_level": "高",
+  "requires_qualification": true,
+  "subcategories": [
+    {
+      "id": "SPECIAL-001",
+      "name": "灾后应急修复",
+      "applicable_damages": ["台风/暴雨损坏", "地震损伤", "撞击损坏", "火灾后修复"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "应急安全评估",
+          "details": "灾害发生后第一时间进行安全评估；检查玻璃坠落风险、结构变形、连接件松动；划定危险区域",
+          "duration_hours": 1,
+          "tools": ["检查尺", "望远镜", "记录设备"],
+          "precautions": ["灾害后首要任务是防止二次伤害", "危险区域立即设置警戒线和防护网"]
+        },
+        {
+          "step": 2,
+          "action": "临时加固",
+          "details": "对松动玻璃施加临时固定（胶带、木板、绳索）；对变形框架施加支撑；防止进一步损坏",
+          "duration_hours": 2,
+          "tools": ["木板", "绳索", "胶带", "支撑架"],
+          "precautions": ["临时固定不可影响后续正式维修", "加固需稳固可靠"]
+        },
+        {
+          "step": 3,
+          "action": "损坏构件拆除",
+          "details": "安全拆除已损坏的玻璃、框架、连接件；清理碎片和 debris；检查隐蔽结构损伤",
+          "duration_hours": 3,
+          "tools": ["切割机", "电钻", "吸尘器", "安全吊篮"],
+          "precautions": ["拆除时防止碎片坠落", "下方必须设置双层防护网", "大风天气禁止作业"]
+        },
+        {
+          "step": 4,
+          "action": "修复/更换",
+          "details": "按对应工法修复或更换损坏构件；优先恢复结构安全；后续再处理外观",
+          "duration_hours": 4,
+          "precautions": ["灾后修复需适当提高安全冗余", "涉及保险理赔需留存影像证据"]
+        },
+        {
+          "step": 5,
+          "action": "验收与记录",
+          "details": "修复后进行质量验收；拍摄修复前后对比照片；编制维修报告（用于保险和档案）",
+          "duration_hours": 1,
+          "precautions": [ "灾后维修报告需详细记录损坏原因和修复范围"]
+        }
+      ],
+      "total_cost_per_sqm_cny": 450,
+      "labor_cost_per_sqm_cny": 200,
+      "material_cost_per_sqm_cny": 180,
+      "equipment_cost_per_sqm_cny": 70,
+      "quality_standards": [
+        "JGJ 102-2003 玻璃幕墙工程技术规范",
+        "GB/T 21086-2007 建筑幕墙"
+      ],
+      "safety_requirements": [
+        "灾后现场可能存在隐藏危险，需专业评估",
+        "保险理赔需配合提供完整证据链",
+        "应急修复可适当简化流程，但不可降低安全标准"
+      ],
+      "difficulty": "极高",
+      "ai_notes": "灾后修复为紧急响应服务，需快速反应。建议与保险公司建立协作流程。"
+    },
+    {
+      "id": "SPECIAL-002",
+      "name": "节能改造升级",
+      "applicable_damages": ["能耗过高", "隔热性能不足", "隔音效果差", "不符合新节能标准"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "能耗诊断",
+          "details": "检测现有幕墙热工性能（U值、SHGC）；识别热桥和渗漏点；对比现行节能标准差距",
+          "duration_hours": 2,
+          "tools": ["红外热成像仪", "风速仪", "温度计"],
+          "materials": { "name": "能耗检测报告", "unit": "份", "unit_price_cny": 800 }
+        },
+        {
+          "step": 2,
+          "action": "改造方案设计",
+          "details": "设计改造方案：Low-E玻璃更换、增加隔热断桥、增设外遮阳、密封性能提升；计算投资回报周期",
+          "duration_hours": 4,
+          "precautions": ["改造方案需考虑建筑外观一致性", "投资回报周期通常需5-10年"]
+        },
+        {
+          "step": 3,
+          "action": "节能改造施工",
+          "details": "按设计进行改造施工：更换中空玻璃为Low-E中空、加装断桥隔热条、更换高密封性能五金件、增加外遮阳系统",
+          "duration_hours": 6,
+          "tools": ["常规幕墙维修工具", "专用安装工具"],
+          "materials": [
+            { "name": "Low-E中空玻璃", "spec": "双银Low-E，U值≤1.8", "unit": "㎡", "unit_price_cny": 350 },
+            { "name": "断桥隔热条", "spec": "PA66+GF25", "unit": "m", "unit_price_cny": 18 },
+            { "name": "外遮阳系统", "spec": "电动百叶/卷帘", "unit": "㎡", "unit_price_cny": 450 }
+          ],
+          "precautions": ["改造后需重新进行热工性能检测", "外观需与原有风格协调"]
+        },
+        {
+          "step": 4,
+          "action": "改造效果验证",
+          "details": "改造后进行热工性能复测；对比改造前后能耗数据；出具节能改造验收报告",
+          "duration_hours": 2,
+          "tools": ["红外热成像仪", "能耗监测设备"]
+        }
+      ],
+      "total_cost_per_sqm_cny": 850,
+      "labor_cost_per_sqm_cny": 280,
+      "material_cost_per_sqm_cny": 480,
+      "equipment_cost_per_sqm_cny": 90,
+      "quality_standards": [
+        "GB 50189 公共建筑节能设计标准",
+        "JGJ/T 151 建筑幕墙热工性能检测方法"
+      ],
+      "safety_requirements": [
+        "改造施工需符合高空作业安全规范",
+        "改造后需进行安全性能复核"
+      ],
+      "difficulty": "高",
+      "ai_notes": "节能改造是高附加值服务，可显著降低建筑运营成本。建议结合政府节能补贴政策推广。"
+    },
+    {
+      "id": "SPECIAL-003",
+      "name": "幕墙清洗保养",
+      "applicable_damages": ["幕墙积尘", "幕墙污染", "外观老化", "定期保养"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "清洗前检查",
+          "details": "检查幕墙整体状况；记录已有损伤（避免清洗后扯皮）；确认清洗方式（水洗/干洗/化学洗）",
+          "duration_hours": 0.5,
+          "tools": ["检查记录表", "拍照设备"]
+        },
+        {
+          "step": 2,
+          "action": "清洗作业",
+          "details": "常规积尘：高压水枪（中低压）+中性清洗剂；顽固污染：专用幕墙清洗剂+软毛刷；严禁使用强酸强碱",
+          "duration_hours": 2,
+          "tools": ["高压清洗机", "软毛刷", "伸缩杆", "清洗剂喷壶"],
+          "materials": [
+            { "name": "中性幕墙清洗剂", "unit": "升", "unit_price_cny": 25 },
+            { "name": "去离子水", "unit": "吨", "unit_price_cny": 15 }
+          ],
+          "precautions": ["水压不可过高，避免损伤密封胶", "避免水渗入室内", "大风天气禁止作业"]
+        },
+        {
+          "step": 3,
+          "action": "干燥与检查",
+          "details": "自然干燥或辅助风干；检查清洗效果；复查是否有新增损伤",
+          "duration_hours": 0.5,
+          "tools": ["干布", "检查镜"]
+        },
+        {
+          "step": 4,
+          "action": "保养建议",
+          "details": "根据检查结果提出保养建议；建议下次清洗时间；报告需修复的损伤",
+          "duration_hours": 0.5,
+          "ai_note": "建议每年清洗1-2次，沿海地区需增加频次"
+        }
+      ],
+      "total_cost_per_sqm_cny": 25,
+      "labor_cost_per_sqm_cny": 15,
+      "material_cost_per_sqm_cny": 5,
+      "equipment_cost_per_sqm_cny": 5,
+      "quality_standards": [
+        "JGJ 168-2009 建筑幕墙清洗维护技术规程"
+      ],
+      "safety_requirements": [
+        "清洗人员需持有高空作业证",
+        "清洗设备需定期安全检查",
+        "下方需设置警戒区域"
+      ],
+      "difficulty": "低",
+      "ai_notes": "幕墙清洗是常规保养服务，但需注意已有损伤的识别和记录，避免纠纷。"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2026-05-12",
+    "author": "FacadeFix Pro",
+    "notes": "特殊维修为高附加值服务，可显著提升客单价和客户粘性。"
+  }
+}

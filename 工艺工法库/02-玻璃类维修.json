@@ -1,0 +1,135 @@
+{
+  "category": "玻璃类维修",
+  "category_en": "Glass Repair",
+  "description": "玻璃幕墙玻璃的维修与保养，包括中空玻璃更换、起雾修复、涂层修复、贴膜安装等",
+  "safety_level": "高",
+  "requires_qualification": true,
+  "subcategories": [
+    {
+      "id": "GLASS-001",
+      "name": "中空玻璃更换",
+      "applicable_damages": ["玻璃破裂", "玻璃炸裂", "严重划伤", "中空层失效"],
+      "process_steps": [
+        { "step": 1, "action": "现场安全防护", "details": "设置警戒区域，下方铺设防护网", "duration_hours": 0.5, "tools": ["警戒带", "防护网"], "precautions": ["必须佩戴双钩安全带", "大风天气禁止作业"] },
+        { "step": 2, "action": "拆除旧玻璃", "details": "拆除压块/固定件，使用多点位真空吸盘固定玻璃，缓慢降至安全位置", "duration_hours": 1.5, "tools": ["真空吸盘", "电钻", "升降机"], "precautions": ["每块玻璃至少2人操作", "严禁大风/雨天作业"] },
+        { "step": 3, "action": "安装新中空玻璃", "details": "清理安装槽口，安装定位块，放置中空玻璃，调整平整度，安装压块/固定件", "duration_hours": 2, "tools": ["水平仪", "橡皮锤", "定位块"], "materials": { "name": "中空玻璃", "spec": "原规格匹配", "unit": "块", "unit_price_cny": 450 } },
+        { "step": 4, "action": "密封处理", "details": "施打耐候密封胶，胶缝饱满连续，刮平修边", "duration_hours": 0.5, "tools": ["胶枪", "刮板", "美纹纸"], "materials": { "name": "中性硅酮耐候胶", "unit": "支", "unit_price_cny": 28 } },
+        { "step": 5, "action": "验收", "details": "检查玻璃平整度、密封质量、外观", "duration_hours": 0.5 }
+      ],
+      "total_cost_per_panel_cny": 690,
+      "labor_cost_per_panel_cny": 240,
+      "material_cost_per_panel_cny": 450,
+      "difficulty": "高",
+      "quality_standards": ["GB/T 21086-2007 建筑幕墙", "JGJ 102-2003 玻璃幕墙工程技术规范"]
+    },
+    {
+      "id": "GLASS-002",
+      "name": "中空玻璃起雾修复",
+      "applicable_damages": ["中空层起雾", "中空层结露", "密封条老化"],
+      "process_steps": [
+        { "step": 1, "action": "检查起雾原因", "details": "检查密封胶条是否老化、密封胶是否开裂、间隔条是否变形", "duration_hours": 0.5, "tools": ["检查镜", "手电筒"], "precautions": ["判断是否为密封失效导致的起雾"] },
+        { "step": 2, "action": "密封胶修复", "details": "如为密封胶问题，清除旧密封胶，重新施打密封胶", "duration_hours": 1, "tools": ["胶枪", "刮板"], "materials": { "name": "丁基密封胶", "unit": "支", "unit_price_cny": 25 } },
+        { "step": 3, "action": "注气干燥（可选）", "details": "对严重起雾的玻璃，可钻孔注气干燥后重新密封", "duration_hours": 1, "tools": ["电钻", "注气设备"], "precautions": ["此法为应急手段，效果有限", "建议直接更换玻璃"] }
+      ],
+      "total_cost_per_panel_cny": 150,
+      "labor_cost_per_panel_cny": 100,
+      "material_cost_per_panel_cny": 50,
+      "difficulty": "中",
+      "ai_notes": "起雾修复为临时措施，效果通常只能维持1-2年。建议直接更换中空玻璃。"
+    },
+    {
+      "id": "GLASS-003",
+      "name": "Low-E镀膜修复",
+      "applicable_damages": ["Low-E膜脱落", "镀膜划伤", "镀膜变色"],
+      "process_steps": [
+        { "step": 1, "action": "评估损伤", "details": "检查镀膜脱落范围、划伤深度，判断是否需要更换玻璃", "duration_hours": 0.5, "tools": ["放大镜检查"], "precautions": ["大面积脱落只能更换玻璃"] },
+        { "step": 2, "action": "局部修复", "details": "小面积划伤可使用专用镀膜修复液处理", "duration_hours": 1, "tools": ["软布", "修复液"], "materials": { "name": "Low-E镀膜修复液", "unit": "瓶", "unit_price_cny": 80 } },
+        { "step": 3, "action": "防护处理", "details": "修复后施涂玻璃防护剂", "duration_hours": 0.5 }
+      ],
+      "total_cost_per_sqm_cny": 120,
+      "difficulty": "低",
+      "ai_notes": "Low-E膜脱落通常无法完全修复，建议更换玻璃。"
+    },
+    {
+      "id": "GLASS-004",
+      "name": "玻璃贴膜/节能膜安装",
+      "applicable_damages": ["隔热不足", "紫外线防护", "隐私保护", "防爆需求", "遮阳节能改造"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "玻璃表面深度清洁",
+          "details": "使用专业玻璃清洁剂彻底清洁玻璃表面；去除油污、灰尘、水渍；使用刮水板清除残留水分；确保表面无尘无杂质",
+          "duration_hours": 0.5,
+          "tools": ["玻璃刮", "喷壶", "无尘布", "刮水板"],
+          "materials": { "name": "玻璃清洁剂", "unit": "升", "unit_price_cny": 15 },
+          "precautions": ["清洁后不可手指触摸", "必须在无尘环境下操作", "贴膜前需充分干燥"]
+        },
+        {
+          "step": 2,
+          "action": "测量与裁切贴膜",
+          "details": "精确测量玻璃尺寸；在平整台面裁切贴膜，每边预留2-3mm修边余量；检查贴膜是否有气泡、杂质",
+          "duration_hours": 0.5,
+          "tools": ["卷尺", "裁切刀", "直尺", "平整台面"],
+          "precautions": ["裁切需在洁净环境下进行", "刀片需锋利避免毛边", "贴膜不可折叠或扭曲"]
+        },
+        {
+          "step": 3,
+          "action": "湿贴法施工",
+          "details": "在玻璃表面均匀喷洒安装液（清水+中性洗洁精）；撕除贴膜底纸，将贴膜带胶面朝下对准玻璃；利用液体滑动调整位置；从中心向四周缓慢贴合",
+          "duration_hours": 1,
+          "tools": ["喷壶", "刮板", "软刮板", "美工刀"],
+          "materials": [
+            { "name": "安装液", "spec": "清水+中性洗洁精稀释液", "unit": "升", "unit_price_cny": 5 },
+            { "name": "隔热膜", "spec": "透光率70%+，隔热率80%+，紫外线阻隔率99%", "unit": "㎡", "unit_price_cny": 50, "brand_examples": ["3M", "龙膜", "威固", "圣科"] }
+          ],
+          "precautions": ["贴膜温度5-35℃为宜", "湿度≤85%", "避免阳光直射下施工", "液体需充足但不可过量"]
+        },
+        {
+          "step": 4,
+          "action": "刮除气泡与水分",
+          "details": "使用软刮板从中心向边缘呈螺旋状刮除气泡和多余水分；注意力度均匀，避免划伤膜面；对边缘气泡可用针尖刺破后压平",
+          "duration_hours": 0.5,
+          "tools": ["软刮板", "硬刮板", "针尖"],
+          "precautions": ["刮板需保持清洁无沙粒", "力度适中避免膜面损伤", "气泡必须在干燥前排出"]
+        },
+        {
+          "step": 5,
+          "action": "修边与清理",
+          "details": "使用美工刀沿玻璃边缘修除多余贴膜；清理玻璃周边残留胶渍和水分；检查贴膜平整度和气泡",
+          "duration_hours": 0.3,
+          "tools": ["美工刀", "刮板", "清洁布"],
+          "precautions": ["修边不可划伤玻璃", "刀片与玻璃呈30°角", "边缘需完全贴合无缝隙"]
+        },
+        {
+          "step": 6,
+          "action": "养护与验收",
+          "details": "贴膜后72h内避免开关窗户和擦拭；自然干燥固化；验收检查：无气泡、无杂质、无褶皱、边缘贴合紧密；检查光学性能（透光率、隔热效果）",
+          "duration_hours": 0.2,
+          "precautions": ["72h内不可擦拭或开关窗户", "避免强风吹拂", "固化期间温度需≥5℃"],
+          "ai_note": "贴膜完全固化需7-14天，期间可能出现轻微水雾属正常现象"
+        }
+      ],
+      "total_cost_per_sqm_cny": 95,
+      "labor_cost_per_sqm_cny": 35,
+      "material_cost_per_sqm_cny": 55,
+      "equipment_cost_per_sqm_cny": 5,
+      "quality_standards": [
+        "GB/T 2680 建筑玻璃 可见光透射比、太阳光直接透射比",
+        "JGJ/T 151 建筑幕墙热工性能检测方法"
+      ],
+      "safety_requirements": [
+        "高空贴膜作业需佩戴安全带",
+        "刀片使用需谨慎，避免划伤",
+        "化学品（清洁剂）避免接触皮肤和眼睛"
+      ],
+      "difficulty": "中",
+      "ai_notes": "玻璃贴膜是高附加值服务，可显著降低建筑能耗（夏季降温3-5℃）。建议推广隔热+防爆组合膜。贴膜后通常质保5-10年。"
+    }
+  ],
+  "metadata": {
+    "version": "1.1",
+    "last_updated": "2026-05-12",
+    "author": "FacadeFix Pro",
+    "changelog": "v1.1: 新增 GLASS-004 玻璃贴膜/节能膜安装工艺，匹配实际合同业务需求"
+  }
+}

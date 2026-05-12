@@ -1,0 +1,184 @@
+{
+  "category": "石材/金属板类维修",
+  "category_en": "Stone / Metal Panel Repair",
+  "description": "石材幕墙泛碱、污染、空鼓、脱落，以及金属板涂层老化、变色、腐蚀的修复工艺。",
+  "safety_level": "高",
+  "requires_qualification": true,
+  "subcategories": [
+    {
+      "id": "PANEL-001",
+      "name": "石材泛碱与污染清洗",
+      "applicable_damages": ["石材泛碱", "石材污染", "石材水斑", "石材锈斑"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "污染类型诊断",
+          "details": "判断污染类型（泛碱/水斑/锈斑/油污/生物污染）；确定污染深度和范围；选择对应清洗方案",
+          "duration_hours": 0.5,
+          "tools": ["pH试纸", "放大灯", "拍照记录"],
+          "precautions": ["不同污染类型需不同清洗剂，不可混用", "先做小样测试，确认无损伤后再大面积施工"]
+        },
+        {
+          "step": 2,
+          "action": "清洗施工",
+          "details": "泛碱：用中性石材清洗剂+软毛刷清洗，清水冲洗；水斑：专用水斑清除剂处理；锈斑：草酸类除锈剂（谨慎使用，先做试验）；生物污染：稀释漂白水+防霉剂",
+          "duration_hours": 1.5,
+          "tools": ["软毛刷", "喷壶", "海绵", "刮水板", "高压水枪(低压档)"],
+          "materials": [
+            { "name": "中性石材清洗剂", "unit": "升", "unit_price_cny": 35 },
+            { "name": "水斑清除剂", "unit": "升", "unit_price_cny": 65 },
+            { "name": "石材除锈剂", "unit": "升", "unit_price_cny": 50 },
+            { "name": "防霉剂", "unit": "升", "unit_price_cny": 40 }
+          ],
+          "precautions": ["禁止使用强酸强碱清洗石材", "清洗后需充分干燥", "室外作业需避开大风天气"]
+        },
+        {
+          "step": 3,
+          "action": "干燥与防护",
+          "details": "自然干燥或辅助风干；待完全干燥后施打石材防护剂（防水/防污型）",
+          "duration_hours": 1,
+          "tools": ["喷壶", "毛刷"],
+          "materials": { "name": "石材防护剂", "spec": "渗透型，不改变石材外观", "unit": "升", "unit_price_cny": 80 },
+          "precautions": ["防护剂需与石材类型匹配", "防护后需养护24h以上"]
+        }
+      ],
+      "total_cost_per_sqm_cny": 85,
+      "labor_cost_per_sqm_cny": 40,
+      "material_cost_per_sqm_cny": 35,
+      "equipment_cost_per_sqm_cny": 10,
+      "quality_standards": [
+        "GB/T 21086-2007 建筑幕墙",
+        "JGJ 133-2001 金属与石材幕墙工程技术规范"
+      ],
+      "safety_requirements": [
+        "清洗剂需避免接触皮肤和眼睛",
+        "高空清洗需佩戴安全带",
+ "严禁使用强酸强碱，防止石材损伤"
+      ],
+      "difficulty": "中",
+      "ai_notes": "石材清洗关键在于先诊断污染类型，再选对应清洗剂。错误清洗剂可能永久损伤石材。"
+    },
+    {
+      "id": "PANEL-002",
+      "name": "石材/金属板空鼓修复",
+      "applicable_damages": ["石材空鼓", "石材脱落风险", "金属板空鼓", "背板粘结失效"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "空鼓检测定位",
+          "details": "使用敲击法或红外热成像检测空鼓区域；标记空鼓范围和严重程度；评估脱落风险",
+          "duration_hours": 1,
+          "tools": ["敲击锤", "红外热成像仪", "标记笔"],
+          "precautions": ["大面积空鼓需设置警戒区域", "有空鼓坠落风险时需先临时固定"]
+        },
+        {
+          "step": 2,
+          "action": "板材拆除（局部）",
+          "details": "拆除空鼓板材；清理背板粘结层；检查龙骨和连接件状态",
+          "duration_hours": 2,
+          "tools": ["吸盘", "撬棍", "切割机"],
+          "precautions": ["拆除时防止板材坠落", "检查龙骨是否锈蚀或松动"]
+        },
+        {
+          "step": 3,
+          "action": "重新安装",
+          "details": "修复或更换受损龙骨；重新施打结构胶/干挂胶；安装板材；调整平整度和缝隙",
+          "duration_hours": 2.5,
+          "tools": ["电钻", "水平仪", "橡皮锤"],
+          "materials": [
+            { "name": "干挂胶/结构胶", "spec": "环氧型或改性硅酮", "unit": "组", "unit_price_cny": 120 },
+            { "name": "不锈钢挂件", "spec": "304不锈钢", "unit": "套", "unit_price_cny": 15 },
+            { "name": "防锈漆", "unit": "升", "unit_price_cny": 30 }
+          ],
+          "precautions": ["挂件必须为不锈钢材质", "结构胶需有相容性报告", "安装后需检查牢固度"]
+        },
+        {
+          "step": 4,
+          "action": "勾缝与密封",
+          "details": "清理板缝；填充泡沫条；施打耐候密封胶；刮平修边",
+          "duration_hours": 1,
+          "tools": ["胶枪", "刮板", "美纹纸"],
+          "materials": { "name": "耐候密封胶", "spec": "石材专用", "unit": "支", "unit_price_cny": 28 }
+        }
+      ],
+      "total_cost_per_panel_cny": 650,
+      "labor_cost_per_panel_cny": 300,
+      "material_cost_per_panel_cny": 220,
+      "equipment_cost_per_panel_cny": 130,
+      "quality_standards": [
+        "JGJ 133-2001 金属与石材幕墙工程技术规范",
+        "GB/T 21086-2007 建筑幕墙"
+      ],
+      "safety_requirements": [
+        "空鼓板材有坠落风险，需先临时固定",
+        "拆除和安装需多人配合",
+        "高空作业需特种作业证"
+      ],
+      "difficulty": "高",
+      "ai_notes": "石材空鼓是重大安全隐患，一旦发现需立即处理。大面积空鼓建议整体排查。"
+    },
+    {
+      "id": "PANEL-003",
+      "name": "金属板涂层翻新",
+      "applicable_damages": ["金属板涂层老化", "金属板褪色", "金属板腐蚀", "氟碳涂层粉化"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "表面预处理",
+          "details": "清洗金属板表面；去除油污、灰尘、松散涂层；打磨至适当粗糙度",
+      "duration_hours": 1.5,
+          "tools": ["清洗剂", "砂纸/打磨机", "吸尘器"],
+          "materials": { "name": "金属清洗剂", "unit": "升", "unit_price_cny": 25 },
+          "precautions": ["打磨不可过深，避免损伤基材", "清洁后不可手指触摸"]
+        },
+        {
+          "step": 2,
+          "action": "底漆施涂",
+          "details": "施涂配套底漆；均匀覆盖；干燥至表干",
+          "duration_hours": 1,
+          "tools": ["喷枪", "滚筒", "毛刷"],
+          "materials": { "name": "环氧底漆", "unit": "升", "unit_price_cny": 45 },
+          "precautions": ["底漆需与面漆配套", "涂布量需符合厂家要求"]
+        },
+        {
+          "step": 3,
+          "action": "面漆施涂",
+          "details": "施涂氟碳面漆或指定涂层；通常两道，每道间隔4-8h；最后一道需均匀光滑",
+          "duration_hours": 2,
+          "tools": ["喷枪", "滚筒"],
+          "materials": { "name": "氟碳面漆", "spec": "PVDF或FEVE", "unit": "升", "unit_price_cny": 120 },
+          "precautions": ["施工温度5-35℃，相对湿度≤85%", "避免大风、雨天作业", "涂层厚度需满足设计要求"]
+        },
+        {
+          "step": 4,
+          "action": "养护与验收",
+          "details": "自然养护7天；检查涂层附着力（划格法）、光泽度、色差",
+          "duration_hours": 0.5,
+          "tools": ["划格器", "光泽度仪", "色差仪"]
+        }
+      ],
+      "total_cost_per_sqm_cny": 180,
+      "labor_cost_per_sqm_cny": 70,
+      "material_cost_per_sqm_cny": 90,
+      "equipment_cost_per_sqm_cny": 20,
+      "quality_standards": [
+        "GB/T 23443-2009 建筑装饰用铝单板",
+        "JGJ 133-2001 金属与石材幕墙工程技术规范",
+        "GB/T 9286 色漆和清漆 漆膜的划格试验"
+      ],
+      "safety_requirements": [
+        "喷漆作业需通风良好",
+        "施工人员需佩戴防毒面具",
+        "防火措施到位，严禁明火"
+      ],
+      "difficulty": "中",
+      "ai_notes": "金属板涂层翻新可大幅恢复外观，但需确保底漆-面漆配套。翻新后涂层寿命通常为10-15年。"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2026-05-12",
+    "author": "FacadeFix Pro",
+    "notes": "石材和金属板维修需区分材质选用对应材料和工艺。空鼓类维修属于安全隐患，需优先处理。"
+  }
+}

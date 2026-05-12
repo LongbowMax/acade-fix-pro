@@ -1,0 +1,220 @@
+{
+  "category": "结构胶安全类维修",
+  "category_en": "Structural Sealant Safety Repair",
+  "description": "隐框/半隐框幕墙结构性硅酮密封胶老化、脱胶、失效的检测与修复工艺。此为安全红线级别维修，涉及玻璃坠落风险。",
+  "safety_level": "极高",
+  "requires_qualification": true,
+  "subcategories": [
+    {
+      "id": "STRUCT-SEAL-001",
+      "name": "结构胶粘结状态检测与评估",
+      "applicable_damages": ["结构胶老化", "结构胶脱胶", "结构胶污染", "隐框幕墙安全隐患"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "目视检查与资料调阅",
+          "details": "调阅幕墙竣工资料、结构胶品牌批号、相容性试验报告；检查胶缝外观是否有裂纹、变色、气泡、污染；检查胶缝宽度是否满足设计要求（≥玻璃厚度的1/2且≥7mm）",
+          "duration_hours": 1,
+          "tools": ["检查尺", "放大镜", "照度仪", "竣工图纸"],
+          "precautions": ["结构胶设计使用年限通常为15-25年，超期必须检测"]
+        },
+        {
+          "step": 2,
+          "action": "结构胶拉拔试验（现场抽样）",
+          "details": "按JGJ 102要求选取检测点（每100㎡不少于1点，不少于3点）；使用专用拉拔仪对结构胶粘结面进行拉拔试验；记录破坏模式（内聚破坏/粘结破坏/混合破坏）",
+          "duration_hours": 2,
+          "tools": ["结构胶拉拔试验仪", "数据采集器", "标尺"],
+          "precautions": ["拉拔速度控制在2±0.5mm/min", "破坏模式为粘结破坏说明粘结失效", "内聚破坏且内聚面积≥95%为合格"],
+          "ai_note": "拉拔试验为无损/微损检测，是最可靠的现场检测手段"
+        },
+        {
+          "step": 3,
+          "action": "超声波/红外热成像辅助检测（可选）",
+          "details": "使用超声波检测仪扫描胶缝内部空隙；使用红外热成像仪检测温度异常区域（脱胶区域热响应异常）",
+          "duration_hours": 1.5,
+          "tools": ["超声波检测仪", "红外热成像仪"],
+          "materials": { "name": "耦合剂", "unit": "升", "unit_price_cny": 40 },
+          "ai_note": "非接触式检测，适用于大面积普查"
+        },
+        {
+          "step": 4,
+          "action": "取样实验室检测（必要时）",
+          "details": "对疑似失效区域取样送实验室；测试拉伸粘结强度、弹性恢复率、热老化性能",
+          "duration_hours": 0.5,
+          "precautions": ["取样不可影响结构安全", "实验室检测周期5-7个工作日"],
+          "materials": { "name": "实验室检测费", "unit": "组", "unit_price_cny": 1500 }
+        },
+        {
+          "step": 5,
+          "action": "检测评估报告编制",
+          "details": "汇总检测数据；判定结构胶安全等级（A级安全/B级关注/C级危险）；提出维修建议",
+          "duration_hours": 2,
+          "ai_note": "报告需有检测单位资质盖章，C级需立即采取应急加固措施"
+        }
+      ],
+      "total_cost_per_detection_point_cny": 350,
+      "labor_cost_per_point_cny": 200,
+      "material_cost_per_point_cny": 50,
+      "equipment_cost_per_point_cny": 100,
+      "quality_standards": [
+        "GB 16776-2005 建筑用硅酮结构密封胶",
+        "JGJ 102-2003 玻璃幕墙工程技术规范",
+        "GB/T 21086-2007 建筑幕墙",
+        "T/CECS 669-2020 建筑幕墙结构密封胶拉拔试验方法"
+      ],
+      "safety_requirements": [
+        "检测人员需持有幕墙检测相关资质",
+        "高空检测必须佩戴双钩安全带",
+        "C级危险区域需设置警戒线并立即报告",
+        "检测报告需由注册工程师签字"
+      ],
+      "difficulty": "高",
+      "ai_notes": "结构胶检测是所有幕墙维修的第一步，建议每5年定期检测一次"
+    },
+    {
+      "id": "STRUCT-SEAL-002",
+      "name": "隐框幕墙结构胶整体更换",
+      "applicable_damages": ["结构胶大面积脱胶", "结构胶超期服役", "结构胶检测不合格"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "应急加固措施",
+          "details": "如结构胶已严重失效，首先施加临时机械固定（如临时压块、绳索加固）；设置警戒区域；疏散下方人员",
+          "duration_hours": 2,
+          "tools": ["临时压块", "安全绳索", "警戒设施"],
+          "precautions": ["此项为安全措施，不可省略", "加固后方可进行后续拆除作业"]
+        },
+        {
+          "step": 2,
+          "action": "玻璃板块安全拆除",
+          "details": "使用多点位真空吸盘（不少于4点）固定玻璃；逐一拆除压块/固定件；缓慢将玻璃降至安全位置；清理安装槽口",
+          "duration_hours": 3,
+          "tools": ["多点真空吸盘(≥4点)", "升降机/吊篮", "防坠网"],
+          "precautions": ["每块玻璃至少2人操作", "严禁大风/雨天作业", "玻璃落地前需有专人指挥"]
+        },
+        {
+          "step": 3,
+          "action": "旧结构胶清除与基材处理",
+          "details": "清除铝框和玻璃粘结面上旧结构胶；使用专用清洗剂清洁基材；确保表面干燥、无尘、无油；检查铝框是否有变形或腐蚀",
+          "duration_hours": 2,
+          "tools": ["铲刀", "刮板", "清洗剂"],
+          "materials": { "name": "结构胶清洗剂(丙酮类)", "unit": "升", "unit_price_cny": 35 },
+          "precautions": ["清洁后禁止手指触摸粘结面", "基材表面温度需在5-35℃"]
+        },
+        {
+          "step": 4,
+          "action": "结构胶重新施打（室内洁净环境）",
+          "details": "将玻璃和铝框移至室内洁净车间/洁净帐篷；按设计要求宽度/厚度施打结构性硅酮密封胶；插入定位块控制胶缝尺寸；在可控环境下养护固化（通常7-14天）",
+          "duration_hours": 2,
+          "materials": {
+            "name": "结构性硅酮密封胶",
+            "spec": "符合GB 16776，通过相容性试验和污染性试验",
+            "brand_examples": ["之江", "白云", "安泰", "道康宁(Silkosil)", "西卡(Sika)", "陶熙(Texaco)"],
+            "unit": "支(600ml)",
+            "unit_price_cny": 85,
+            "usage_note": "用量按胶缝截面积计算，一般每㎡玻璃约需3-5支"
+          },
+          "precautions": [
+            "必须在洁净环境下施工（温度23±5℃，湿度40-60%）",
+            "结构胶需有相容性试验报告",
+            "固化期间不可移动玻璃",
+            "养护期通常为7天（表干）至14天（完全固化）"
+          ]
+        },
+        {
+          "step": 5,
+          "action": "固化后重新安装",
+          "details": "结构胶完全固化后，将玻璃板块重新安装至幕墙框架；调整定位；安装压块/固定件；施打耐候密封胶",
+          "duration_hours": 2,
+          "precautions": ["压块间距≤300mm", "安装后检查平整度和垂直度"]
+        },
+        {
+          "step": 6,
+          "action": "质量验证与验收",
+          "details": "对更换后的结构胶重新进行拉拔试验；检查胶缝外观和尺寸；编制验收报告",
+          "duration_hours": 1.5,
+          "tools": ["拉拔试验仪", "检查尺", "测厚仪"]
+        }
+      ],
+      "total_duration_per_panel_hours": 10.5,
+      "labor_cost_per_panel_cny": 1200,
+      "material_cost_per_panel_cny": 450,
+      "equipment_cost_per_panel_cny": 350,
+      "total_cost_per_panel_cny": 2000,
+      "quality_standards": [
+        "GB 16776-2005 建筑用硅酮结构密封胶",
+        "JGJ 102-2003 玻璃幕墙工程技术规范",
+        "GB/T 21086-2007 建筑幕墙",
+        "JGJ/T 235-2011 建筑幕墙工程施工质量验收规范"
+      ],
+      "safety_requirements": [
+        "必须由持有幕墙施工资质的单位施工",
+        "结构胶必须有出厂合格证和相容性试验报告",
+        "施工前后均需进行拉拔试验",
+        "更换后需重新进行幕墙三性检测（气密/水密/抗风压）",
+        "高空作业需特种作业操作证",
+        "更换期间需在下方设置双层防护网"
+      ],
+      "difficulty": "极高",
+      "ai_notes": "结构胶整体更换是幕墙维修中风险最高、成本最高的工法。通常仅在检测判定为C级（危险）或大面积失效时采用。建议优先考虑局部修复方案。"
+    },
+    {
+      "id": "STRUCT-SEAL-003",
+      "name": "结构胶局部修补（免拆玻璃）",
+      "applicable_damages": ["结构胶局部脱胶", "结构胶轻微老化", "结构胶污染"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "失效区域精确定位",
+          "details": "通过拉拔试验和目视检查精确定位脱胶/老化区域；标记修补范围",
+          "duration_hours": 1,
+          "tools": ["拉拔试验仪", "标记笔"]
+        },
+        {
+          "step": 2,
+          "action": "注入式修补（免拆法）",
+          "details": "在胶缝边缘钻微孔（φ3mm）；通过注入枪将专用结构胶注入脱胶区域；注满后封堵微孔；此方法适用于局部脱胶且玻璃无需拆除的情况",
+          "duration_hours": 2,
+          "tools": ["微型电钻", "注入枪", "注入导管"],
+          "materials": {
+            "name": "注入型结构胶",
+            "spec": "低粘度、高粘结力",
+            "unit": "支(500ml)",
+            "unit_price_cny": 120
+          },
+          "precautions": ["此法为应急/局部修复手段", "注胶后需观察7天确认粘结效果", "大面积失效不适用此法"],
+          "ai_note": "适用于脱胶面积＜30%的局部修复"
+        },
+        {
+          "step": 3,
+          "action": "修补效果验证",
+          "details": "修补7天后在修补区域进行拉拔试验验证；确认粘结强度达标",
+          "duration_hours": 1,
+          "tools": ["拉拔试验仪"]
+        }
+      ],
+      "total_duration_per_repair_hours": 4,
+      "labor_cost_per_repair_cny": 350,
+      "material_cost_per_repair_cny": 120,
+      "equipment_cost_per_repair_cny": 80,
+      "total_cost_per_repair_cny": 550,
+      "quality_standards": [
+        "GB 16776-2005 建筑用硅酮结构密封胶",
+        "JGJ 102-2003 玻璃幕墙工程技术规范"
+      ],
+      "safety_requirements": [
+        "修补区域需持续监测",
+        "修补后1年内每季度复查一次",
+        "如修补无效需转为整体更换方案"
+      ],
+      "difficulty": "高",
+      "ai_notes": "局部修补仅为过渡方案，不能保证长期可靠性。适用于预算有限或大面积失效前应急处理。"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2026-05-12",
+    "author": "FacadeFix Pro",
+    "notes": "结构胶维修为幕墙安全核心，任何检测或维修必须由具备资质的专业单位执行。"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "category": "防火封堵类维修",
+  "category_en": "Fireproof Blocking Repair",
+  "description": "幕墙层间防火封堵、防火棉填充、防火密封胶老化/缺失的检测与修复。涉及建筑消防安全，必须通过消防验收。",
+  "safety_level": "极高",
+  "requires_qualification": true,
+  "subcategories": [
+    {
+      "id": "FIRE-001",
+      "name": "层间防火封堵系统检测与修复",
+      "applicable_damages": ["防火封堵缺失", "防火封堵老化", "层间窜烟风险", "消防验收不合格"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "防火封堵现状普查",
+          "details": "逐层检查幕墙层间防火封堵完整性；检查防火封堵板、防火棉、防火密封胶是否齐全；记录缺失、脱落、老化区域",
+          "duration_hours": 2,
+          "tools": ["检查镜", "探照灯", "拍照设备", "检查记录表"],
+          "precautions": ["层间防火封堵是消防强制要求，缺失即为重大隐患", "检查需覆盖所有楼层，不可抽样"]
+        },
+        {
+          "step": 2,
+          "action": "防火封堵构造拆除（局部）",
+          "details": "拆除失效的防火封堵材料（防火板、岩棉、密封胶）；清理基层；检查楼板与幕墙间隙尺寸",
+          "duration_hours": 1.5,
+          "tools": ["铲刀", "切割工具", "吸尘器"],
+          "precautions": ["拆除时不得破坏周边完好封堵", "粉尘防护必须到位"]
+        },
+        {
+          "step": 3,
+          "action": "防火封堵材料安装",
+          "details": "按设计要求填充防火岩棉（密度≥100kg/m³）；安装防火封堵板（如防火板、防火包）；封堵缝隙≥100mm时加设承托板",
+          "duration_hours": 2,
+          "tools": ["切割工具", "压条", "固定件"],
+          "materials": [
+            { "name": "防火岩棉板", "spec": "A级不燃，密度≥100kg/m³", "unit": "㎡", "unit_price_cny": 45 },
+            { "name": "防火封堵板", "spec": "如防火板/防火包", "unit": "㎡", "unit_price_cny": 80 },
+            { "name": "承托钢板", "spec": "镀锌钢板，厚度≥1.5mm", "unit": "m", "unit_price_cny": 25 }
+          ],
+          "precautions": ["防火材料必须有型式检验报告和防火等级证明", "填充需密实，不可留空隙", "承托板固定需牢固"]
+        },
+        {
+          "step": 4,
+          "action": "防火密封胶施打",
+          "details": "在防火封堵与玻璃/铝框接触面施打防火密封胶；胶缝连续、饱满、无气泡",
+          "duration_hours": 1,
+          "tools": ["胶枪", "刮板", "美纹纸"],
+          "materials": { "name": "防火密封胶", "spec": "A级不燃，耐火极限≥1h", "unit": "支(600ml)", "unit_price_cny": 60 },
+          "precautions": ["防火密封胶必须有防火检测报告", "不可与普通耐候胶混用"]
+        },
+        {
+          "step": 5,
+          "action": "防火封堵验收与检测",
+          "details": "邀请消防检测机构进行防火封堵性能检测；检查耐火极限是否达标；出具检测报告",
+          "duration_hours": 1,
+          "precautions": ["必须通过消防验收", "留存检测报告备查"]
+        }
+      ],
+      "total_cost_per_meter_cny": 280,
+      "labor_cost_per_meter_cny": 120,
+      "material_cost_per_meter_cny": 100,
+      "equipment_cost_per_meter_cny": 60,
+      "quality_standards": [
+        "GB 23864-2009 防火封堵材料",
+        "GB 50016-2014 建筑设计防火规范",
+        "GB/T 9978 建筑构件耐火试验方法",
+        "JGJ 102-2003 玻璃幕墙工程技术规范（防火条款）"
+      ],
+      "safety_requirements": [
+        "施工人员需了解防火材料特性",
+        "防火材料必须为A级不燃材料",
+        "施工后必须通过消防检测",
+        "检测报告需存档备查"
+      ],
+      "difficulty": "高",
+      "ai_notes": "防火封堵是消防验收的必查项，缺失或不合格将直接导致消防验收失败。维修后必须邀请有资质的消防检测机构验收。"
+    },
+    {
+      "id": "FIRE-002",
+      "name": "防火棉填充修复",
+      "applicable_damages": ["防火棉脱落", "防火棉受潮失效", "防火棉填充不密实"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "旧防火棉清除",
+          "details": "清除脱落、受潮、粉化的旧防火棉；清理基层灰尘和杂物",
+          "duration_hours": 1,
+          "tools": ["铲刀", "吸尘器", "防护手套"],
+          "precautions": ["旧防火棉可能含粉尘，需佩戴防尘口罩", "受潮防火棉可能含有害物质，避免直接接触"]
+        },
+        {
+          "step": 2,
+          "action": "新防火棉填充",
+          "details": "裁切防火岩棉至合适尺寸；分层填充，逐层压实；填充密度需满足设计要求",
+          "duration_hours": 1.5,
+          "tools": ["裁切刀", "压条"],
+          "materials": { "name": "防火岩棉", "spec": "A级不燃，密度≥100kg/m³", "unit": "㎡", "unit_price_cny": 40 },
+          "precautions": ["填充需密实，不可留空隙", "岩棉不可挤压变形过度"]
+        },
+        {
+          "step": 3,
+          "action": "防护层恢复",
+          "details": "在防火棉外侧覆盖防火铝箔或防火板；固定牢固；恢复密封",
+          "duration_hours": 1,
+          "tools": ["固定件", "胶带"],
+          "materials": { "name": "防火铝箔", "spec": "耐高温", "unit": "㎡", "unit_price_cny": 15 }
+        }
+      ],
+      "total_cost_per_meter_cny": 120,
+      "labor_cost_per_meter_cny": 60,
+      "material_cost_per_meter_cny": 45,
+      "equipment_cost_per_meter_cny": 15,
+      "quality_standards": [
+        "GB 23864-2009 防火封堵材料",
+        "GB/T 5480 矿物棉及其制品试验方法"
+      ],
+      "safety_requirements": [
+        "防火棉必须为A级不燃材料",
+        "施工人员需佩戴防尘口罩和手套"
+      ],
+      "difficulty": "中",
+      "ai_notes": "防火棉修复相对简单，但材料等级必须达标。严禁用普通保温棉替代防火棉。"
+    },
+    {
+      "id": "FIRE-003",
+      "name": "防火密封胶老化更换",
+      "applicable_damages": ["防火密封胶开裂", "防火密封胶脱落", "防火密封胶失效"],
+      "process_steps": [
+        {
+          "step": 1,
+          "action": "旧胶清除",
+          "details": "清除老化、开裂、脱落的防火密封胶；清洁基材；确保无油污、无灰尘",
+          "duration_hours": 0.5,
+          "tools": ["铲刀", "清洁剂", "抹布"]
+        },
+        {
+          "step": 2,
+          "action": "施打新防火密封胶",
+          "details": "贴美纹纸保护周边；施打防火密封胶；刮平；撕除美纹纸",
+          "duration_hours": 0.5,
+          "tools": ["胶枪", "刮板", "美纹纸"],
+          "materials": { "name": "防火密封胶", "spec": "A级不燃，耐火极限≥1h", "unit": "支(600ml)", "unit_price_cny": 60 },
+          "precautions": ["必须使用专用防火密封胶，不可用耐候胶替代", "胶缝需连续、饱满"]
+        }
+      ],
+      "total_cost_per_meter_cny": 45,
+      "labor_cost_per_meter_cny": 20,
+      "material_cost_per_meter_cny": 18,
+      "equipment_cost_per_meter_cny": 7,
+      "quality_standards": [
+        "GB 23864-2009 防火封堵材料"
+      ],
+      "difficulty": "低",
+      "ai_notes": "防火密封胶更换工艺与普通密封胶类似，但材料必须为防火等级A级。"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2026-05-12",
+    "author": "FacadeFix Pro",
+    "notes": "防火封堵维修涉及消防安全，材料必须为A级不燃，施工后需消防检测验收。"
+  }
+}

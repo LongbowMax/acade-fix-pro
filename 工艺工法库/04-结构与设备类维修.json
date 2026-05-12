@@ -1,0 +1,46 @@
+{
+  "category": "结构与设备类维修",
+  "category_en": "Structural & Equipment Repair",
+  "description": "幕墙龙骨结构、开启扇、防雷系统、维护设备等结构性维修",
+  "subcategories": [
+    {
+      "id": "STRUCT-001",
+      "name": "幕墙开启扇维修更换",
+      "applicable_damages": ["五金件损坏", "窗扇变形", "密封条老化", "开启不灵活"],
+      "process_steps": [
+        { "step": 1, "action": "开启扇检查", "details": "检查铰链/合页/传动杆/锁点状态；检查窗扇变形；检查密封条", "duration_hours": 0.3 },
+        { "step": 2, "action": "五金件更换", "details": "更换损坏的铰链、传动杆、锁点、手柄；推荐品牌：好博(HOPPE)、丝吉利娅(SIEGENIA)、格屋(GU)", "duration_hours": 0.5, "materials": { "name": "开启扇五金套组", "unit": "套", "unit_price_cny": 180 } },
+        { "step": 3, "action": "密封条更换", "details": "更换三元乙丙(EPDM)密封条", "duration_hours": 0.3, "materials": { "name": "EPDM密封条", "unit": "米", "unit_price_cny": 8 } },
+        { "step": 4, "action": "调试与测试", "details": "调整开启角度、锁闭力度；检查气密性", "duration_hours": 0.2 }
+      ],
+      "total_cost_per_unit_cny": 220,
+      "difficulty": "低"
+    },
+    {
+      "id": "STRUCT-002",
+      "name": "防雷系统检测与修复",
+      "applicable_damages": ["防雷连接失效", "导体腐蚀", "电阻超标"],
+      "process_steps": [
+        { "step": 1, "action": "防雷检测", "details": "使用防雷检测仪测试幕墙防雷系统接地电阻；检查均压环连接；检查导体连续性", "duration_hours": 1, "tools": ["防雷检测仪", "接地电阻测试仪"] },
+        { "step": 2, "action": "导体修复/更换", "details": "更换腐蚀的连接导体；重新焊接/螺栓连接；确保导通电阻≤0.03Ω", "duration_hours": 1, "materials": { "name": "铜编织带(25×3mm)", "unit": "米", "unit_price_cny": 35 } },
+        { "step": 3, "action": "复测验收", "details": "修复后重新测试接地电阻和导通性", "duration_hours": 0.5 }
+      ],
+      "total_cost_per_point_cny": 150,
+      "quality_standards": ["GB 50057-2010 建筑物防雷设计规范", "JGJ/T 166-2016 建筑幕墙防雷技术规程"],
+      "difficulty": "中等"
+    },
+    {
+      "id": "STRUCT-003",
+      "name": "幕墙龙骨/支撑结构修复",
+      "applicable_damages": ["龙骨变形", "连接节点松动", "承重不足"],
+      "process_steps": [
+        { "step": 1, "action": "结构检测与评估", "details": "使用全站仪/激光测距仪检测龙骨垂直度/平整度偏差；检查焊缝；评估受力状态", "duration_hours": 2, "tools": ["全站仪", "超声波测厚仪", "焊缝探伤仪"] },
+        { "step": 2, "action": "变形矫正", "details": "轻微变形现场矫正；严重变形需加固或更换龙骨", "duration_hours": 2 },
+        { "step": 3, "action": "加固施工", "details": "增加支撑/加固件；补焊；防腐处理", "duration_hours": 2, "materials": { "name": "加固钢材", "unit": "kg", "unit_price_cny": 8 } }
+      ],
+      "total_cost_per_point_cny": 800,
+      "difficulty": "极高",
+      "ai_notes": "结构级维修需注册结构工程师审核方案，并需报建审批"
+    }
+  ]
+}

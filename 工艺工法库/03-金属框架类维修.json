@@ -1,0 +1,60 @@
+{
+  "category": "金属框架类维修",
+  "category_en": "Metal Frame Repair",
+  "description": "幕墙金属框架（铝型材、钢构、不锈钢）的腐蚀、变形、松动、焊缝开裂的修复工艺",
+  "subcategories": [
+    {
+      "id": "FRAME-001",
+      "name": "铝型材表面处理与防腐修复",
+      "applicable_damages": ["铝型材腐蚀", "阳极氧化层脱落", "喷涂层剥落", "氟碳漆老化"],
+      "process_steps": [
+        { "step": 1, "action": "表面状态评估", "details": "检查腐蚀程度、涂层附着力、剥落面积；拍照记录", "duration_hours": 0.3 },
+        { "step": 2, "action": "表面预处理", "details": "用砂纸/钢丝刷清除松动涂层和锈蚀产物；用脱脂剂清洁表面；对于严重腐蚀区域需打磨至基材", "duration_hours": 0.5, "tools": ["砂纸(240-800目)", "钢丝刷", "脱脂剂"], "materials": { "name": "脱脂清洗剂", "unit": "升", "unit_price_cny": 25 } },
+        { "step": 3, "action": "底漆涂装", "details": "喷涂环氧底漆/富锌底漆；确保覆盖率100%；膜厚25-35μm", "duration_hours": 0.4, "materials": { "name": "环氧底漆", "unit": "升", "unit_price_cny": 65, "coverage": "约10-12㎡/升" } },
+        { "step": 4, "action": "中间漆涂装", "details": "底漆干燥后喷涂环氧云铁中间漆；膜厚40-60μm", "duration_hours": 0.4, "materials": { "name": "环氧云铁中间漆", "unit": "升", "unit_price_cny": 55 } },
+        { "step": 5, "action": "面漆涂装", "details": "喷涂氟碳面漆(PVF2)或丙烯酸聚氨酯面漆；2-3道；总膜厚60-80μm；颜色需与原立面匹配", "duration_hours": 0.6, "materials": { "name": "氟碳面漆(PVF2)", "unit": "升", "unit_price_cny": 120, "ai_note": "颜色需提前调色确认" }, "precautions": ["施工环境温度5-35℃", "相对湿度<85%", "面漆喷涂需专业喷漆工操作"] },
+        { "step": 6, "action": "质量检查", "details": "检查膜厚(测厚仪)、附着力(划格法)、颜色均匀度", "duration_hours": 0.2, "tools": ["测厚仪", "附着力测试仪"] }
+      ],
+      "total_duration_per_m2_hours": 0.5,
+      "labor_cost_per_m2_cny": 65,
+      "material_cost_per_m2_cny": 45,
+      "total_cost_per_m2_cny": 110,
+      "quality_standards": ["GB/T 5237.1-2017 铝合金建筑型材", "AAMA 2605 高性能涂层规范", "JGJ/T 139-2020 铝合金幕墙工程"],
+      "difficulty": "中等",
+      "ai_notes": "氟碳漆涂层体系使用寿命15-25年，维修时需评估整体老化程度"
+    },
+    {
+      "id": "FRAME-002",
+      "name": "连接件/驳接系统维修更换",
+      "applicable_damages": ["连接螺栓松动", "驳接爪变形", "连接件锈蚀", "焊缝开裂"],
+      "process_steps": [
+        { "step": 1, "action": "连接状态全面检测", "details": "检查所有连接螺栓紧固状态；驳接爪/栓变形情况；焊缝完整性；必要时使用扭矩扳手抽检", "duration_hours": 1, "tools": ["扭矩扳手", "焊缝检测仪", "放大镜"] },
+        { "step": 2, "action": "松动螺栓紧固/更换", "details": "对松动螺栓按设计扭矩复紧；锈蚀螺栓更换为不锈钢螺栓；添加防松垫片", "duration_hours": 0.5, "materials": { "name": "不锈钢螺栓(M12)", "unit": "套", "unit_price_cny": 12 }, "precautions": ["扭矩值需按设计要求", "不可超扭矩导致滑丝"] },
+        { "step": 3, "action": "驳接爪/栓更换", "details": "如驳接件变形/损坏，需临时固定玻璃后拆除更换；新件需与原设计匹配", "duration_hours": 2, "materials": { "name": "驳接爪(ZA型)", "unit": "个", "unit_price_cny": 85, "ai_note": "型号繁多，需按原设计选型" } },
+        { "step": 4, "action": "焊缝修复", "details": "对于开裂焊缝，清除旧焊缝；重新焊接；打磨防腐处理；需持证焊工操作", "duration_hours": 1.5, "tools": ["电焊机/氩弧焊机", "角磨机"], "materials": { "name": "焊接材料", "unit": "kg", "unit_price_cny": 35 }, "precautions": ["焊工需持有对应资质", "焊后需进行无损检测"] }
+      ],
+      "total_duration_per_point_hours": 2,
+      "labor_cost_per_point_cny": 120,
+      "material_cost_per_point_cny": 80,
+      "total_cost_per_point_cny": 200,
+      "quality_standards": ["JGJ 102-2003 玻璃幕墙工程技术规范", "GB 50661-2011 钢结构焊接规范"],
+      "difficulty": "高",
+      "ai_notes": "连接系统涉及结构安全，维修方案中需标注安全等级和检测要求"
+    },
+    {
+      "id": "FRAME-003",
+      "name": "隐蔽式幕墙防水修复",
+      "applicable_damages": ["框架接缝渗漏", "排水通道堵塞", "防水层失效"],
+      "process_steps": [
+        { "step": 1, "action": "渗漏点定位", "details": "淋水试验确定渗漏位置；检查排水孔是否通畅；检查胶条/防水层状态", "duration_hours": 1, "tools": ["喷淋设备", "内窥镜(可选)"] },
+        { "step": 2, "action": "排水系统疏通", "details": "疏通幕墙排水孔/排水槽；清除堵塞物", "duration_hours": 0.5 },
+        { "step": 3, "action": "防水胶条更换", "details": "拆除老化/变形的EPDM/三元乙丙胶条；更换新胶条；确保压缩率在20-30%", "duration_hours": 0.5, "materials": { "name": "EPDM防水胶条", "unit": "米", "unit_price_cny": 18 } },
+        { "step": 4, "action": "防水增强处理", "details": "在关键接缝处施做聚氨酯防水涂料或丁基防水胶带", "duration_hours": 0.3, "materials": { "name": "聚氨酯防水涂料", "unit": "平方米", "unit_price_cny": 45 } },
+        { "step": 5, "action": "淋水试验复验", "details": "修复完成后重新进行淋水试验，确认无渗漏", "duration_hours": 0.5 }
+      ],
+      "total_cost_per_m2_cny": 85,
+      "quality_standards": ["GB 50242-2002 建筑给水排水及采暖工程施工质量验收规范"],
+      "difficulty": "中等"
+    }
+  ]
+}

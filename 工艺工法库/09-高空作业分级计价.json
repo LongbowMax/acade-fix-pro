@@ -1,0 +1,153 @@
+{
+  "category": "高空作业分级计价与保险",
+  "category_en": "High-Altitude Work Pricing & Insurance",
+  "description": "幕墙维修高空作业分级计价规则、设备租赁费用、保险费用、季节调整系数、地区系数。为AI报价引擎提供动态计价参数。",
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2026-05-12",
+    "base_region": "北京",
+    "currency": "CNY",
+    "notes": "基础人工单价按北京地区2026年市场水平。其他地区需乘以地区系数。"
+  },
+  "base_labor_cost": {
+    "description": "基础人工单价（地面作业，不含高空补贴）",
+    "general_worker_per_day_cny": 350,
+    "skilled_worker_per_day_cny": 450,
+    "senior_technician_per_day_cny": 600,
+    "engineer_per_day_cny": 800,
+    "work_hours_per_day": 8
+  },
+  "height_tiers": [
+    {
+      "tier": 1,
+      "name": "一级高空作业",
+      "height_range_m": "2-30",
+      "risk_level": "中",
+      "labor_multiplier": 1.3,
+      "equipment": {
+        "primary": "吊篮/脚手架",
+        "rental_per_day_cny": 180,
+        "setup_fee_cny": 200,
+        "notes": "常规吊篮即可满足"
+      },
+      "safety_requirements": [
+        "高空作业证",
+        "双钩安全带",
+        "吊篮需有检测报告"
+      ]
+    },
+    {
+      "tier": 2,
+      "name": "二级高空作业",
+      "height_range_m": "30-50",
+      "risk_level": "高",
+      "labor_multiplier": 1.6,
+      "equipment": {
+        "primary": "大型吊篮/擦窗机",
+        "rental_per_day_cny": 350,
+        "setup_fee_cny": 500,
+        "notes": "需擦窗机或大型吊篮，需提前报批"
+      },
+      "safety_requirements": [
+        "高空作业证",
+        "双钩安全带+防坠器",
+        "吊篮/擦窗机年检合格",
+        "风速限制≤5级"
+      ]
+    },
+    {
+      "tier": 3,
+      "name": "三级高空作业",
+      "height_range_m": "50-100",
+      "risk_level": "极高",
+      "labor_multiplier": 2.0,
+      "equipment": {
+        "primary": "擦窗机/塔吊辅助",
+        "rental_per_day_cny": 600,
+        "setup_fee_cny": 1200,
+        "notes": "需专业高空作业团队，需向安监部门报备"
+      },
+      "safety_requirements": [
+        "高空作业证+特种作业操作证",
+        "专业防坠系统",
+        "擦窗机年检合格",
+        "风速限制≤4级",
+        "下方需设置双层防护网+警戒区"
+      ]
+    },
+    {
+      "tier": 4,
+      "name": "特级高空作业",
+      "height_range_m": "100+",
+      "risk_level": "极高",
+      "labor_multiplier": 2.5,
+      "equipment": {
+        "primary": "专业擦窗机/悬吊平台",
+        "rental_per_day_cny": 1000,
+        "setup_fee_cny": 2500,
+        "notes": "需专业超高作业资质，需专项施工方案审批"
+      },
+      "safety_requirements": [
+        "高空作业证+特种作业操作证",
+        "专业防坠系统+救援预案",
+        "设备需有特种设备检测报告",
+        "风速限制≤4级",
+        "需专人地面监护+对讲系统",
+        "必须投保高空作业意外险"
+      ]
+    }
+  ],
+  "seasonal_adjustment": {
+    "description": "季节调整系数（影响人工和工期）",
+    "spring": { "months": [3, 4, 5], "labor_multiplier": 1.0, "duration_multiplier": 1.0, "notes": "最佳施工季节" },
+    "summer": { "months": [6, 7, 8], "labor_multiplier": 1.1, "duration_multiplier": 1.15, "notes": "高温补贴+午后停工" },
+    "autumn": { "months": [9, 10, 11], "labor_multiplier": 1.0, "duration_multiplier": 1.0, "notes": "次佳施工季节" },
+    "winter": { "months": [12, 1, 2], "labor_multiplier": 1.2, "duration_multiplier": 1.3, "notes": "低温+大风，密封胶固化慢，工效低" }
+  },
+  "insurance": {
+    "description": "保险费用（按项目计）",
+    "high_altitude_accident_insurance_per_person_cny": 1500,
+    "third_party_liability_insurance_rate": 0.003,
+    "project_all_risk_insurance_rate": 0.005,
+    "notes": "特级高空作业必须投保高空意外险；建议所有项目投保第三者责任险"
+  },
+  "regional_coefficients": {
+    "description": "地区系数（以北京为基准1.0）",
+    "regions": [
+      { "name": "北京", "coefficient": 1.0 },
+      { "name": "上海", "coefficient": 1.05 },
+      { "name": "广州/深圳", "coefficient": 1.0 },
+      { "name": "杭州/南京", "coefficient": 0.95 },
+      { "name": "成都/重庆", "coefficient": 0.85 },
+      { "name": "武汉/长沙", "coefficient": 0.85 },
+      { "name": "西安/郑州", "coefficient": 0.8 },
+      { "name": "其他城市", "coefficient": 0.75 }
+    ],
+    "notes": "地区系数主要反映人工成本和设备租赁成本的地区差异"
+  },
+  "other_costs": {
+    "description": "其他费用项",
+    "waste_disposal_per_ton_cny": 350,
+    "temporary_facilities_rate": 0.015,
+    "management_fee_rate": 0.08,
+    "profit_margin_rate": 0.12,
+    "tax_rate": 0.09,
+    "notes": "管理费=（人工+材料+设备）×费率；利润=直接成本×费率；税金=税前总价×9%"
+  },
+  "ai_pricing_formula": {
+    "description": "AI报价计算公式",
+    "formula": "项目报价 = Σ(各工艺直接成本) × 高空系数 × 季节系数 × 地区系数 + 保险 + 其他费用",
+    "direct_cost": "人工 + 材料 + 设备",
+    "labor_cost": "∑(各工序工时 × 对应工种日单价/8 × 高空系数)",
+    "steps": [
+      "1. 根据工艺库计算各维修项的直接成本（人工+材料+设备）",
+      "2. 根据建筑高度确定高空作业等级，乘以对应人工系数",
+      "3. 根据施工月份确定季节系数",
+      "4. 根据项目所在城市确定地区系数",
+      "5. 计算保险费用（高空意外险+第三者责任险）",
+      "6. 加上临时设施费、管理费、利润、税金",
+      "7. 输出分项报价和总报价"
+    ],
+    "example": "某30层建筑（90m）北京夏季更换密封胶1000m：人工=1000m×¥20×1.6(二级高空)=¥32,000；材料=1000m×¥15=¥15,000；设备=吊篮¥350×5天=¥1,750；小计=¥48,750；保险=¥1,500×4人=¥6,000；管理+利润+税≈¥12,000；总价≈¥66,750"
+  }
+}
