@@ -52,8 +52,8 @@ class ProposalGenerator {
     // 3. 生成施工方案
     const constructionPlan = this.buildConstructionPlan(matchedMethods, inspectionRecords);
     
-    // 4. 计算预算（含玻璃采购周期）
-    const quote = this.calculateQuote(projectInfo, matchedMethods);
+    // 4. 计算预算（含玻璃采购周期，传入勘查记录解析工程量）
+    const quote = this.calculateQuote(projectInfo, matchedMethods, inspectionRecords);
     
     // 5. 生成材料清单
     const materialList = this.buildMaterialList(matchedMethods);
@@ -196,40 +196,108 @@ class ProposalGenerator {
   }
 
   /**
-   * 计算预算
+   * 解析工程量字符串（如"约350米" → {value: 350, unit: 'm'}
    */
-  calculateQuote(projectInfo, methods) {
-    // 转换为pricing-engine需要的格式
+  parseQuantity(qtyStr) {
+    if (!qtyStr || typeof qtyStr !== 'string') return { value: 1, unit: '处' };
+    
+    // 提取数字（支持整数和小数）
+    const numMatch = qtyStr.match(/(\d+(?:\.\d+)?)/);
+    const value = numMatch ? parseFloat(numMatch[1]) : 1;
+    
+    // 推断单位
+    let unit = '处';
+    const str = qtyStr.toLowerCase();
+    if (str.includes('米') || str.includes('m')) unit = 'm';
+    else if (str.includes('㎡') || str.includes('平方') || str.includes('m2')) unit = '㎡';
+    else if (str.includes('块') || str.includes('扇') || str.includes('panel')) unit = '块/扇';
+    else if (str.includes('点') || str.includes('处') || str.includes('个')) unit = '处';
+    else if (str.includes('吨') || str.includes('t')) unit = '吨';
+    else if (str.includes('升') || str.includes('l')) unit = '升';
+    
+    return { value, unit };
+  }
+
+  /**
+   * 获取工法默认单位
+   */
+  getMethodDefaultUnit(method) {
+    if (method.total_cost_per_meter_cny !== undefined) return 'm';
+    if (method.total_cost_per_sqm_cny !== undefined) return '㎡';
+    if (method.total_cost_per_m2_cny !== undefined) return '㎡';
+    if (method.total_cost_per_panel_cny !== undefined) return '块/扇';
+    if (method.total_cost_per_repair_cny !== undefined) return '处';
+    if (method.total_cost_per_unit_cny !== undefined) return '处';
+    if (method.total_cost_per_detection_point_cny !== undefined) return '处';
+    return '处';
+  }
+
+  /**
+   * 计算预算
+   * 现在从勘查记录的 quantity 字段解析实际工程量
+   */
+  calculateQuote(projectInfo, methods, inspectionRecords) {
     const damages = [];
     const methodMap = new Map();
     
-    for (const m of methods) {
-      if (!methodMap.has(m.id)) {
-        methodMap.set(m.id, {
-          category: m.category,
-          subcategory_id: m.id,
-          quantity: 0,
-          unit: '处' // 默认按处计价
-        });
+    // 第一步：建立工法ID→勘查记录的映射，累加工程量
+    for (const record of inspectionRecords) {
+      const parsedQty = this.parseQuantity(record.quantity);
+      
+      for (const damage of record.damages) {
+        const method = methods.find(m => m.id === damage.id);
+        if (!method) continue;
+        
+        if (!methodMap.has(damage.id)) {
+          methodMap.set(damage.id, {
+            category: method.category,
+            subcategory_id: damage.id,
+            quantity: 0,
+            unit: this.getMethodDefaultUnit(method)
+          });
+        }
+        
+        const item = methodMap.get(damage.id);
+        
+        // 如果用户提供的单位与工法默认单位匹配，直接使用
+        // 否则按记录数累加（每处1个单位）
+        const userUnit = parsedQty.unit;
+        const defaultUnit = item.unit;
+        
+        // 单位匹配规则
+        const unitCompatible = (
+          (userUnit === 'm' && defaultUnit === 'm') ||
+          (userUnit === '㎡' && defaultUnit === '㎡') ||
+          (userUnit === '块/扇' && defaultUnit === '块/扇') ||
+          (userUnit === '处' && defaultUnit === '处') ||
+          (userUnit === '处' && defaultUnit === '块/扇') // 块/扇也可以用"处"表示
+        );
+        
+        if (unitCompatible && parsedQty.value > 0) {
+          // 使用用户提供的工程量
+          item.quantity += parsedQty.value;
+        } else {
+          // 单位不匹配或无法解析，按记录数估算
+          // 对于线性工程（米）默认每处3米，面积默认每处2㎡
+          if (defaultUnit === 'm') item.quantity += 3;
+          else if (defaultUnit === '㎡') item.quantity += 2;
+          else item.quantity += 1;
+        }
       }
-      methodMap.get(m.id).quantity++;
     }
-
-    // 尝试推断单位
-    for (const [id, item] of methodMap) {
-      const method = methods.find(m => m.id === id);
-      if (method) {
-        if (method.total_cost_per_meter_cny !== undefined) {
-          item.unit = 'm';
-          // 如果没有明确数量，估算
-          item.quantity = Math.max(item.quantity * 3, 1); // 假设每处3米
-        } else if (method.total_cost_per_sqm_cny !== undefined) {
-          item.unit = '㎡';
-          item.quantity = Math.max(item.quantity * 2, 1);
-        } else if (method.total_cost_per_panel_cny !== undefined) {
-          item.unit = '块/扇';
-        } else if (method.total_cost_per_repair_cny !== undefined) {
-          item.unit = '处';
+    
+    // 如果没有解析到任何工程量，回退到旧逻辑
+    if (methodMap.size === 0) {
+      for (const m of methods) {
+        if (!methodMap.has(m.id)) {
+          methodMap.set(m.id, {
+            category: m.category,
+            subcategory_id: m.id,
+            quantity: 1,
+            unit: this.getMethodDefaultUnit(m)
+          });
+        } else {
+          methodMap.get(m.id).quantity += 1;
         }
       }
     }

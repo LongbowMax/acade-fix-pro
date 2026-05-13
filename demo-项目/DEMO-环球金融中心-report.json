@@ -1,0 +1,4900 @@
+{
+  "metadata": {
+    "title": "上海环球金融中心幕墙综合维修工程方案报告",
+    "reportDate": "2026年5月13日",
+    "version": "1.0",
+    "generator": "FacadeFix Pro AI方案引擎"
+  },
+  "project": {
+    "projectName": "上海环球金融中心幕墙综合维修工程",
+    "city": "上海",
+    "buildingHeight": 492,
+    "curtainArea": 120000,
+    "curtainType": "隐框玻璃幕墙",
+    "buildingAge": 2008,
+    "month": 5,
+    "urgencyLevel": "standard",
+    "client": "上海环球金融中心有限公司",
+    "address": "浦东新区世纪大道100号"
+  },
+  "inspection": {
+    "totalRecords": 14,
+    "severityDistribution": {
+      "minor": 0,
+      "moderate": 7,
+      "severe": 4,
+      "critical": 3
+    },
+    "records": [
+      {
+        "location": "屋顶/设备层 东立面",
+        "damages": [
+          "密封胶老化/开裂",
+          "铝型材腐蚀"
+        ],
+        "severity": "moderate",
+        "quantity": "约120米",
+        "note": "擦窗机轨道周边密封胶长期受机械振动影响，老化速度比普通区域快30%"
+      },
+      {
+        "location": "90-100F 南立面",
+        "damages": [
+          "中空玻璃起雾/破裂",
+          "玻璃镀膜脱落"
+        ],
+        "severity": "severe",
+        "quantity": "8块玻璃/约150㎡镀膜区",
+        "note": "高空风压大，Low-E镀膜出现大面积脱落，影响建筑外观和节能效果"
+      },
+      {
+        "location": "90-100F 西立面",
+        "damages": [
+          "结构胶脱胶"
+        ],
+        "severity": "critical",
+        "quantity": "12处检测点",
+        "note": "⭕ 危急：西立面受季风影响最大，结构胶出现局部脱胶，存在玻璃坠落风险。需立即进行拉拔检测。"
+      },
+      {
+        "location": "70-90F 东立面",
+        "damages": [
+          "密封胶老化/开裂",
+          "防火封堵缺失"
+        ],
+        "severity": "severe",
+        "quantity": "密封胶约350米/防火封堵8处",
+        "note": "层间防火封堵材料老化脱落，存在消防隐患。密封胶多处龟裂，已有渗水记录。"
+      },
+      {
+        "location": "70-90F 北立面",
+        "damages": [
+          "玻璃镀膜脱落",
+          "连接件松动/锈蚀"
+        ],
+        "severity": "moderate",
+        "quantity": "约200㎡/连接件15处",
+        "note": "北立面日照较少，镀膜老化速度相对较慢，但连接件出现锈蚀需处理"
+      },
+      {
+        "location": "50-70F 南立面",
+        "damages": [
+          "密封胶老化/开裂",
+          "石材泛碱/污染"
+        ],
+        "severity": "moderate",
+        "quantity": "密封胶约280米/石材区约80㎡",
+        "note": "裙楼以上区域石材与玻璃交接处出现泛碱，密封胶多处开裂"
+      },
+      {
+        "location": "50-70F 东南转角",
+        "damages": [
+          "结构胶脱胶",
+          "中空玻璃起雾/破裂"
+        ],
+        "severity": "critical",
+        "quantity": "结构胶检测20点/玻璃3块",
+        "note": "⭕ 危急：转角区域应力集中，结构胶出现多处脱胶迹象，玻璃板块存在破裂风险"
+      },
+      {
+        "location": "30-50F 西立面",
+        "damages": [
+          "开启扇故障",
+          "密封胶老化/开裂"
+        ],
+        "severity": "moderate",
+        "quantity": "开启扇23扇/密封胶约400米",
+        "note": "开启扇五金件老化，开启不灵活，部分密封胶失效导致漏水"
+      },
+      {
+        "location": "30-50F 北立面",
+        "damages": [
+          "铝型材腐蚀",
+          "密封胶老化/开裂"
+        ],
+        "severity": "moderate",
+        "quantity": "铝型材约60米/密封胶约320米",
+        "note": "铝型材涂层剥落严重，需重新防腐处理"
+      },
+      {
+        "location": "10-30F 东立面",
+        "damages": [
+          "石材泛碱/污染",
+          "密封胶老化/开裂",
+          "铝型材腐蚀"
+        ],
+        "severity": "moderate",
+        "quantity": "石材约200㎡/密封胶约500米/铝型材约80米",
+        "note": "低层区域受地面污染影响，石材表面污染严重，需专业清洗和防护处理"
+      },
+      {
+        "location": "1-10F 南立面",
+        "damages": [
+          "中空玻璃起雾/破裂",
+          "密封胶老化/开裂",
+          "开启扇故障"
+        ],
+        "severity": "severe",
+        "quantity": "玻璃5块/密封胶约200米/开启扇12扇",
+        "note": "主入口人流量大，玻璃破损影响形象，需尽快更换。开启扇故障影响通风"
+      },
+      {
+        "location": "1-10F 裙楼",
+        "damages": [
+          "石材泛碱/污染",
+          "密封胶老化/开裂",
+          "幕墙清洗"
+        ],
+        "severity": "moderate",
+        "quantity": "石材约500㎡/密封胶约300米/清洗约8000㎡",
+        "note": "商业区外立面污染严重，需整体清洗。石材泛碱需专业处理。"
+      },
+      {
+        "location": "屋顶/设备层 全楼",
+        "damages": [
+          "防雷系统失效"
+        ],
+        "severity": "severe",
+        "quantity": "检测点50处",
+        "note": "防雷系统接地电阻超标，需全面检测和修复，涉及全楼安全"
+      },
+      {
+        "location": "全楼 全楼",
+        "damages": [
+          "防火封堵缺失"
+        ],
+        "severity": "critical",
+        "quantity": "约35处缺失/破损",
+        "note": "⭕ 危急：消防检查发现多处层间防火封堵缺失，存在严重消防隐患，需立即整改"
+      }
+    ]
+  },
+  "constructionPlan": [
+    {
+      "category": "结构胶安全类维修",
+      "methods": [
+        {
+          "recordId": 3,
+          "location": "90-100F 西立面 风洞试验区域",
+          "severity": "critical",
+          "category": "结构胶安全类维修",
+          "id": "STRUCT-SEAL-001",
+          "name": "结构胶粘结状态检测与评估",
+          "applicable_damages": [
+            "结构胶老化",
+            "结构胶脱胶",
+            "结构胶污染",
+            "隐框幕墙安全隐患"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "目视检查与资料调阅",
+              "details": "调阅幕墙竣工资料、结构胶品牌批号、相容性试验报告；检查胶缝外观是否有裂纹、变色、气泡、污染；检查胶缝宽度是否满足设计要求（≥玻璃厚度的1/2且≥7mm）",
+              "duration_hours": 1,
+              "tools": [
+                "检查尺",
+                "放大镜",
+                "照度仪",
+                "竣工图纸"
+              ],
+              "precautions": [
+                "结构胶设计使用年限通常为15-25年，超期必须检测"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "结构胶拉拔试验（现场抽样）",
+              "details": "按JGJ 102要求选取检测点（每100㎡不少于1点，不少于3点）；使用专用拉拔仪对结构胶粘结面进行拉拔试验；记录破坏模式（内聚破坏/粘结破坏/混合破坏）",
+              "duration_hours": 2,
+              "tools": [
+                "结构胶拉拔试验仪",
+                "数据采集器",
+                "标尺"
+              ],
+              "precautions": [
+                "拉拔速度控制在2±0.5mm/min",
+                "破坏模式为粘结破坏说明粘结失效",
+                "内聚破坏且内聚面积≥95%为合格"
+              ],
+              "ai_note": "拉拔试验为无损/微损检测，是最可靠的现场检测手段"
+            },
+            {
+              "step": 3,
+              "action": "超声波/红外热成像辅助检测（可选）",
+              "details": "使用超声波检测仪扫描胶缝内部空隙；使用红外热成像仪检测温度异常区域（脱胶区域热响应异常）",
+              "duration_hours": 1.5,
+              "tools": [
+                "超声波检测仪",
+                "红外热成像仪"
+              ],
+              "materials": {
+                "name": "耦合剂",
+                "unit": "升",
+                "unit_price_cny": 40
+              },
+              "ai_note": "非接触式检测，适用于大面积普查"
+            },
+            {
+              "step": 4,
+              "action": "取样实验室检测（必要时）",
+              "details": "对疑似失效区域取样送实验室；测试拉伸粘结强度、弹性恢复率、热老化性能",
+              "duration_hours": 0.5,
+              "precautions": [
+                "取样不可影响结构安全",
+                "实验室检测周期5-7个工作日"
+              ],
+              "materials": {
+                "name": "实验室检测费",
+                "unit": "组",
+                "unit_price_cny": 1500
+              }
+            },
+            {
+              "step": 5,
+              "action": "检测评估报告编制",
+              "details": "汇总检测数据；判定结构胶安全等级（A级安全/B级关注/C级危险）；提出维修建议",
+              "duration_hours": 2,
+              "ai_note": "报告需有检测单位资质盖章，C级需立即采取应急加固措施"
+            }
+          ],
+          "total_cost_per_detection_point_cny": 350,
+          "labor_cost_per_point_cny": 200,
+          "material_cost_per_point_cny": 50,
+          "equipment_cost_per_point_cny": 100,
+          "quality_standards": [
+            "GB 16776-2005 建筑用硅酮结构密封胶",
+            "JGJ 102-2003 玻璃幕墙工程技术规范",
+            "GB/T 21086-2007 建筑幕墙",
+            "T/CECS 669-2020 建筑幕墙结构密封胶拉拔试验方法"
+          ],
+          "safety_requirements": [
+            "检测人员需持有幕墙检测相关资质",
+            "高空检测必须佩戴双钩安全带",
+            "C级危险区域需设置警戒线并立即报告",
+            "检测报告需由注册工程师签字"
+          ],
+          "difficulty": "高",
+          "ai_notes": "结构胶检测是所有幕墙维修的第一步，建议每5年定期检测一次"
+        },
+        {
+          "recordId": 7,
+          "location": "50-70F 东南转角 第58-65层转角区域",
+          "severity": "critical",
+          "category": "结构胶安全类维修",
+          "id": "STRUCT-SEAL-001",
+          "name": "结构胶粘结状态检测与评估",
+          "applicable_damages": [
+            "结构胶老化",
+            "结构胶脱胶",
+            "结构胶污染",
+            "隐框幕墙安全隐患"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "目视检查与资料调阅",
+              "details": "调阅幕墙竣工资料、结构胶品牌批号、相容性试验报告；检查胶缝外观是否有裂纹、变色、气泡、污染；检查胶缝宽度是否满足设计要求（≥玻璃厚度的1/2且≥7mm）",
+              "duration_hours": 1,
+              "tools": [
+                "检查尺",
+                "放大镜",
+                "照度仪",
+                "竣工图纸"
+              ],
+              "precautions": [
+                "结构胶设计使用年限通常为15-25年，超期必须检测"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "结构胶拉拔试验（现场抽样）",
+              "details": "按JGJ 102要求选取检测点（每100㎡不少于1点，不少于3点）；使用专用拉拔仪对结构胶粘结面进行拉拔试验；记录破坏模式（内聚破坏/粘结破坏/混合破坏）",
+              "duration_hours": 2,
+              "tools": [
+                "结构胶拉拔试验仪",
+                "数据采集器",
+                "标尺"
+              ],
+              "precautions": [
+                "拉拔速度控制在2±0.5mm/min",
+                "破坏模式为粘结破坏说明粘结失效",
+                "内聚破坏且内聚面积≥95%为合格"
+              ],
+              "ai_note": "拉拔试验为无损/微损检测，是最可靠的现场检测手段"
+            },
+            {
+              "step": 3,
+              "action": "超声波/红外热成像辅助检测（可选）",
+              "details": "使用超声波检测仪扫描胶缝内部空隙；使用红外热成像仪检测温度异常区域（脱胶区域热响应异常）",
+              "duration_hours": 1.5,
+              "tools": [
+                "超声波检测仪",
+                "红外热成像仪"
+              ],
+              "materials": {
+                "name": "耦合剂",
+                "unit": "升",
+                "unit_price_cny": 40
+              },
+              "ai_note": "非接触式检测，适用于大面积普查"
+            },
+            {
+              "step": 4,
+              "action": "取样实验室检测（必要时）",
+              "details": "对疑似失效区域取样送实验室；测试拉伸粘结强度、弹性恢复率、热老化性能",
+              "duration_hours": 0.5,
+              "precautions": [
+                "取样不可影响结构安全",
+                "实验室检测周期5-7个工作日"
+              ],
+              "materials": {
+                "name": "实验室检测费",
+                "unit": "组",
+                "unit_price_cny": 1500
+              }
+            },
+            {
+              "step": 5,
+              "action": "检测评估报告编制",
+              "details": "汇总检测数据；判定结构胶安全等级（A级安全/B级关注/C级危险）；提出维修建议",
+              "duration_hours": 2,
+              "ai_note": "报告需有检测单位资质盖章，C级需立即采取应急加固措施"
+            }
+          ],
+          "total_cost_per_detection_point_cny": 350,
+          "labor_cost_per_point_cny": 200,
+          "material_cost_per_point_cny": 50,
+          "equipment_cost_per_point_cny": 100,
+          "quality_standards": [
+            "GB 16776-2005 建筑用硅酮结构密封胶",
+            "JGJ 102-2003 玻璃幕墙工程技术规范",
+            "GB/T 21086-2007 建筑幕墙",
+            "T/CECS 669-2020 建筑幕墙结构密封胶拉拔试验方法"
+          ],
+          "safety_requirements": [
+            "检测人员需持有幕墙检测相关资质",
+            "高空检测必须佩戴双钩安全带",
+            "C级危险区域需设置警戒线并立即报告",
+            "检测报告需由注册工程师签字"
+          ],
+          "difficulty": "高",
+          "ai_notes": "结构胶检测是所有幕墙维修的第一步，建议每5年定期检测一次"
+        }
+      ],
+      "consolidated": [
+        {
+          "recordId": 3,
+          "location": "90-100F 西立面 风洞试验区域",
+          "severity": "critical",
+          "category": "结构胶安全类维修",
+          "id": "STRUCT-SEAL-001",
+          "name": "结构胶粘结状态检测与评估",
+          "applicable_damages": [
+            "结构胶老化",
+            "结构胶脱胶",
+            "结构胶污染",
+            "隐框幕墙安全隐患"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "目视检查与资料调阅",
+              "details": "调阅幕墙竣工资料、结构胶品牌批号、相容性试验报告；检查胶缝外观是否有裂纹、变色、气泡、污染；检查胶缝宽度是否满足设计要求（≥玻璃厚度的1/2且≥7mm）",
+              "duration_hours": 1,
+              "tools": [
+                "检查尺",
+                "放大镜",
+                "照度仪",
+                "竣工图纸"
+              ],
+              "precautions": [
+                "结构胶设计使用年限通常为15-25年，超期必须检测"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "结构胶拉拔试验（现场抽样）",
+              "details": "按JGJ 102要求选取检测点（每100㎡不少于1点，不少于3点）；使用专用拉拔仪对结构胶粘结面进行拉拔试验；记录破坏模式（内聚破坏/粘结破坏/混合破坏）",
+              "duration_hours": 2,
+              "tools": [
+                "结构胶拉拔试验仪",
+                "数据采集器",
+                "标尺"
+              ],
+              "precautions": [
+                "拉拔速度控制在2±0.5mm/min",
+                "破坏模式为粘结破坏说明粘结失效",
+                "内聚破坏且内聚面积≥95%为合格"
+              ],
+              "ai_note": "拉拔试验为无损/微损检测，是最可靠的现场检测手段"
+            },
+            {
+              "step": 3,
+              "action": "超声波/红外热成像辅助检测（可选）",
+              "details": "使用超声波检测仪扫描胶缝内部空隙；使用红外热成像仪检测温度异常区域（脱胶区域热响应异常）",
+              "duration_hours": 1.5,
+              "tools": [
+                "超声波检测仪",
+                "红外热成像仪"
+              ],
+              "materials": {
+                "name": "耦合剂",
+                "unit": "升",
+                "unit_price_cny": 40
+              },
+              "ai_note": "非接触式检测，适用于大面积普查"
+            },
+            {
+              "step": 4,
+              "action": "取样实验室检测（必要时）",
+              "details": "对疑似失效区域取样送实验室；测试拉伸粘结强度、弹性恢复率、热老化性能",
+              "duration_hours": 0.5,
+              "precautions": [
+                "取样不可影响结构安全",
+                "实验室检测周期5-7个工作日"
+              ],
+              "materials": {
+                "name": "实验室检测费",
+                "unit": "组",
+                "unit_price_cny": 1500
+              }
+            },
+            {
+              "step": 5,
+              "action": "检测评估报告编制",
+              "details": "汇总检测数据；判定结构胶安全等级（A级安全/B级关注/C级危险）；提出维修建议",
+              "duration_hours": 2,
+              "ai_note": "报告需有检测单位资质盖章，C级需立即采取应急加固措施"
+            }
+          ],
+          "total_cost_per_detection_point_cny": 350,
+          "labor_cost_per_point_cny": 200,
+          "material_cost_per_point_cny": 50,
+          "equipment_cost_per_point_cny": 100,
+          "quality_standards": [
+            "GB 16776-2005 建筑用硅酮结构密封胶",
+            "JGJ 102-2003 玻璃幕墙工程技术规范",
+            "GB/T 21086-2007 建筑幕墙",
+            "T/CECS 669-2020 建筑幕墙结构密封胶拉拔试验方法"
+          ],
+          "safety_requirements": [
+            "检测人员需持有幕墙检测相关资质",
+            "高空检测必须佩戴双钩安全带",
+            "C级危险区域需设置警戒线并立即报告",
+            "检测报告需由注册工程师签字"
+          ],
+          "difficulty": "高",
+          "ai_notes": "结构胶检测是所有幕墙维修的第一步，建议每5年定期检测一次",
+          "locations": [
+            "90-100F 西立面 风洞试验区域",
+            "50-70F 东南转角 第58-65层转角区域"
+          ],
+          "count": 2
+        }
+      ]
+    },
+    {
+      "category": "结构与设备类维修",
+      "methods": [
+        {
+          "recordId": 8,
+          "location": "30-50F 西立面 第35-48层",
+          "severity": "moderate",
+          "category": "结构与设备类维修",
+          "id": "STRUCT-001",
+          "name": "幕墙开启扇维修更换",
+          "applicable_damages": [
+            "五金件损坏",
+            "窗扇变形",
+            "密封条老化",
+            "开启不灵活"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "开启扇检查",
+              "details": "检查铰链/合页/传动杆/锁点状态；检查窗扇变形；检查密封条",
+              "duration_hours": 0.3
+            },
+            {
+              "step": 2,
+              "action": "五金件更换",
+              "details": "更换损坏的铰链、传动杆、锁点、手柄；推荐品牌：好博(HOPPE)、丝吉利娅(SIEGENIA)、格屋(GU)",
+              "duration_hours": 0.5,
+              "materials": {
+                "name": "开启扇五金套组",
+                "unit": "套",
+                "unit_price_cny": 180
+              }
+            },
+            {
+              "step": 3,
+              "action": "密封条更换",
+              "details": "更换三元乙丙(EPDM)密封条",
+              "duration_hours": 0.3,
+              "materials": {
+                "name": "EPDM密封条",
+                "unit": "米",
+                "unit_price_cny": 8
+              }
+            },
+            {
+              "step": 4,
+              "action": "调试与测试",
+              "details": "调整开启角度、锁闭力度；检查气密性",
+              "duration_hours": 0.2
+            }
+          ],
+          "total_cost_per_unit_cny": 220,
+          "difficulty": "低"
+        },
+        {
+          "recordId": 11,
+          "location": "1-10F 南立面 裙楼主入口区域",
+          "severity": "severe",
+          "category": "结构与设备类维修",
+          "id": "STRUCT-001",
+          "name": "幕墙开启扇维修更换",
+          "applicable_damages": [
+            "五金件损坏",
+            "窗扇变形",
+            "密封条老化",
+            "开启不灵活"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "开启扇检查",
+              "details": "检查铰链/合页/传动杆/锁点状态；检查窗扇变形；检查密封条",
+              "duration_hours": 0.3
+            },
+            {
+              "step": 2,
+              "action": "五金件更换",
+              "details": "更换损坏的铰链、传动杆、锁点、手柄；推荐品牌：好博(HOPPE)、丝吉利娅(SIEGENIA)、格屋(GU)",
+              "duration_hours": 0.5,
+              "materials": {
+                "name": "开启扇五金套组",
+                "unit": "套",
+                "unit_price_cny": 180
+              }
+            },
+            {
+              "step": 3,
+              "action": "密封条更换",
+              "details": "更换三元乙丙(EPDM)密封条",
+              "duration_hours": 0.3,
+              "materials": {
+                "name": "EPDM密封条",
+                "unit": "米",
+                "unit_price_cny": 8
+              }
+            },
+            {
+              "step": 4,
+              "action": "调试与测试",
+              "details": "调整开启角度、锁闭力度；检查气密性",
+              "duration_hours": 0.2
+            }
+          ],
+          "total_cost_per_unit_cny": 220,
+          "difficulty": "低"
+        },
+        {
+          "recordId": 13,
+          "location": "屋顶/设备层 全楼 屋面防雷带及接地系统",
+          "severity": "severe",
+          "category": "结构与设备类维修",
+          "id": "STRUCT-002",
+          "name": "防雷系统检测与修复",
+          "applicable_damages": [
+            "防雷连接失效",
+            "导体腐蚀",
+            "电阻超标"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "防雷检测",
+              "details": "使用防雷检测仪测试幕墙防雷系统接地电阻；检查均压环连接；检查导体连续性",
+              "duration_hours": 1,
+              "tools": [
+                "防雷检测仪",
+                "接地电阻测试仪"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "导体修复/更换",
+              "details": "更换腐蚀的连接导体；重新焊接/螺栓连接；确保导通电阻≤0.03Ω",
+              "duration_hours": 1,
+              "materials": {
+                "name": "铜编织带(25×3mm)",
+                "unit": "米",
+                "unit_price_cny": 35
+              }
+            },
+            {
+              "step": 3,
+              "action": "复测验收",
+              "details": "修复后重新测试接地电阻和导通性",
+              "duration_hours": 0.5
+            }
+          ],
+          "total_cost_per_point_cny": 150,
+          "quality_standards": [
+            "GB 50057-2010 建筑物防雷设计规范",
+            "JGJ/T 166-2016 建筑幕墙防雷技术规程"
+          ],
+          "difficulty": "中等"
+        }
+      ],
+      "consolidated": [
+        {
+          "recordId": 8,
+          "location": "30-50F 西立面 第35-48层",
+          "severity": "moderate",
+          "category": "结构与设备类维修",
+          "id": "STRUCT-001",
+          "name": "幕墙开启扇维修更换",
+          "applicable_damages": [
+            "五金件损坏",
+            "窗扇变形",
+            "密封条老化",
+            "开启不灵活"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "开启扇检查",
+              "details": "检查铰链/合页/传动杆/锁点状态；检查窗扇变形；检查密封条",
+              "duration_hours": 0.3
+            },
+            {
+              "step": 2,
+              "action": "五金件更换",
+              "details": "更换损坏的铰链、传动杆、锁点、手柄；推荐品牌：好博(HOPPE)、丝吉利娅(SIEGENIA)、格屋(GU)",
+              "duration_hours": 0.5,
+              "materials": {
+                "name": "开启扇五金套组",
+                "unit": "套",
+                "unit_price_cny": 180
+              }
+            },
+            {
+              "step": 3,
+              "action": "密封条更换",
+              "details": "更换三元乙丙(EPDM)密封条",
+              "duration_hours": 0.3,
+              "materials": {
+                "name": "EPDM密封条",
+                "unit": "米",
+                "unit_price_cny": 8
+              }
+            },
+            {
+              "step": 4,
+              "action": "调试与测试",
+              "details": "调整开启角度、锁闭力度；检查气密性",
+              "duration_hours": 0.2
+            }
+          ],
+          "total_cost_per_unit_cny": 220,
+          "difficulty": "低",
+          "locations": [
+            "30-50F 西立面 第35-48层",
+            "1-10F 南立面 裙楼主入口区域"
+          ],
+          "count": 2
+        },
+        {
+          "recordId": 13,
+          "location": "屋顶/设备层 全楼 屋面防雷带及接地系统",
+          "severity": "severe",
+          "category": "结构与设备类维修",
+          "id": "STRUCT-002",
+          "name": "防雷系统检测与修复",
+          "applicable_damages": [
+            "防雷连接失效",
+            "导体腐蚀",
+            "电阻超标"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "防雷检测",
+              "details": "使用防雷检测仪测试幕墙防雷系统接地电阻；检查均压环连接；检查导体连续性",
+              "duration_hours": 1,
+              "tools": [
+                "防雷检测仪",
+                "接地电阻测试仪"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "导体修复/更换",
+              "details": "更换腐蚀的连接导体；重新焊接/螺栓连接；确保导通电阻≤0.03Ω",
+              "duration_hours": 1,
+              "materials": {
+                "name": "铜编织带(25×3mm)",
+                "unit": "米",
+                "unit_price_cny": 35
+              }
+            },
+            {
+              "step": 3,
+              "action": "复测验收",
+              "details": "修复后重新测试接地电阻和导通性",
+              "duration_hours": 0.5
+            }
+          ],
+          "total_cost_per_point_cny": 150,
+          "quality_standards": [
+            "GB 50057-2010 建筑物防雷设计规范",
+            "JGJ/T 166-2016 建筑幕墙防雷技术规程"
+          ],
+          "difficulty": "中等",
+          "locations": [
+            "屋顶/设备层 全楼 屋面防雷带及接地系统"
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "category": "玻璃类维修",
+      "methods": [
+        {
+          "recordId": 2,
+          "location": "90-100F 南立面 第88-95层间，观景层区域",
+          "severity": "severe",
+          "category": "玻璃类维修",
+          "id": "GLASS-001",
+          "name": "中空玻璃更换",
+          "applicable_damages": [
+            "玻璃破裂",
+            "玻璃炸裂",
+            "严重划伤",
+            "中空层失效"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "现场安全防护",
+              "details": "设置警戒区域，下方铺设防护网",
+              "duration_hours": 0.5,
+              "tools": [
+                "警戒带",
+                "防护网"
+              ],
+              "precautions": [
+                "必须佩戴双钩安全带",
+                "大风天气禁止作业"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "拆除旧玻璃",
+              "details": "拆除压块/固定件，使用多点位真空吸盘固定玻璃，缓慢降至安全位置",
+              "duration_hours": 1.5,
+              "tools": [
+                "真空吸盘",
+                "电钻",
+                "升降机"
+              ],
+              "precautions": [
+                "每块玻璃至少2人操作",
+                "严禁大风/雨天作业"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "安装新中空玻璃",
+              "details": "清理安装槽口，安装定位块，放置中空玻璃，调整平整度，安装压块/固定件",
+              "duration_hours": 2,
+              "tools": [
+                "水平仪",
+                "橡皮锤",
+                "定位块"
+              ],
+              "materials": {
+                "name": "中空玻璃",
+                "spec": "原规格匹配",
+                "unit": "块",
+                "unit_price_cny": 450
+              }
+            },
+            {
+              "step": 4,
+              "action": "密封处理",
+              "details": "施打耐候密封胶，胶缝饱满连续，刮平修边",
+              "duration_hours": 0.5,
+              "tools": [
+                "胶枪",
+                "刮板",
+                "美纹纸"
+              ],
+              "materials": {
+                "name": "中性硅酮耐候胶",
+                "unit": "支",
+                "unit_price_cny": 28
+              }
+            },
+            {
+              "step": 5,
+              "action": "验收",
+              "details": "检查玻璃平整度、密封质量、外观",
+              "duration_hours": 0.5
+            }
+          ],
+          "total_cost_per_panel_cny": 690,
+          "labor_cost_per_panel_cny": 240,
+          "material_cost_per_panel_cny": 450,
+          "difficulty": "高",
+          "quality_standards": [
+            "GB/T 21086-2007 建筑幕墙",
+            "JGJ 102-2003 玻璃幕墙工程技术规范"
+          ]
+        },
+        {
+          "recordId": 2,
+          "location": "90-100F 南立面 第88-95层间，观景层区域",
+          "severity": "severe",
+          "category": "玻璃类维修",
+          "id": "GLASS-002",
+          "name": "中空玻璃起雾修复",
+          "applicable_damages": [
+            "中空层起雾",
+            "中空层结露",
+            "密封条老化"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "检查起雾原因",
+              "details": "检查密封胶条是否老化、密封胶是否开裂、间隔条是否变形",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查镜",
+                "手电筒"
+              ],
+              "precautions": [
+                "判断是否为密封失效导致的起雾"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "密封胶修复",
+              "details": "如为密封胶问题，清除旧密封胶，重新施打密封胶",
+              "duration_hours": 1,
+              "tools": [
+                "胶枪",
+                "刮板"
+              ],
+              "materials": {
+                "name": "丁基密封胶",
+                "unit": "支",
+                "unit_price_cny": 25
+              }
+            },
+            {
+              "step": 3,
+              "action": "注气干燥（可选）",
+              "details": "对严重起雾的玻璃，可钻孔注气干燥后重新密封",
+              "duration_hours": 1,
+              "tools": [
+                "电钻",
+                "注气设备"
+              ],
+              "precautions": [
+                "此法为应急手段，效果有限",
+                "建议直接更换玻璃"
+              ]
+            }
+          ],
+          "total_cost_per_panel_cny": 150,
+          "labor_cost_per_panel_cny": 100,
+          "material_cost_per_panel_cny": 50,
+          "difficulty": "中",
+          "ai_notes": "起雾修复为临时措施，效果通常只能维持1-2年。建议直接更换中空玻璃。"
+        },
+        {
+          "recordId": 5,
+          "location": "70-90F 北立面 第72-85层，办公区外立面",
+          "severity": "moderate",
+          "category": "玻璃类维修",
+          "id": "GLASS-002",
+          "name": "中空玻璃起雾修复",
+          "applicable_damages": [
+            "中空层起雾",
+            "中空层结露",
+            "密封条老化"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "检查起雾原因",
+              "details": "检查密封胶条是否老化、密封胶是否开裂、间隔条是否变形",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查镜",
+                "手电筒"
+              ],
+              "precautions": [
+                "判断是否为密封失效导致的起雾"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "密封胶修复",
+              "details": "如为密封胶问题，清除旧密封胶，重新施打密封胶",
+              "duration_hours": 1,
+              "tools": [
+                "胶枪",
+                "刮板"
+              ],
+              "materials": {
+                "name": "丁基密封胶",
+                "unit": "支",
+                "unit_price_cny": 25
+              }
+            },
+            {
+              "step": 3,
+              "action": "注气干燥（可选）",
+              "details": "对严重起雾的玻璃，可钻孔注气干燥后重新密封",
+              "duration_hours": 1,
+              "tools": [
+                "电钻",
+                "注气设备"
+              ],
+              "precautions": [
+                "此法为应急手段，效果有限",
+                "建议直接更换玻璃"
+              ]
+            }
+          ],
+          "total_cost_per_panel_cny": 150,
+          "labor_cost_per_panel_cny": 100,
+          "material_cost_per_panel_cny": 50,
+          "difficulty": "中",
+          "ai_notes": "起雾修复为临时措施，效果通常只能维持1-2年。建议直接更换中空玻璃。"
+        },
+        {
+          "recordId": 7,
+          "location": "50-70F 东南转角 第58-65层转角区域",
+          "severity": "critical",
+          "category": "玻璃类维修",
+          "id": "GLASS-001",
+          "name": "中空玻璃更换",
+          "applicable_damages": [
+            "玻璃破裂",
+            "玻璃炸裂",
+            "严重划伤",
+            "中空层失效"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "现场安全防护",
+              "details": "设置警戒区域，下方铺设防护网",
+              "duration_hours": 0.5,
+              "tools": [
+                "警戒带",
+                "防护网"
+              ],
+              "precautions": [
+                "必须佩戴双钩安全带",
+                "大风天气禁止作业"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "拆除旧玻璃",
+              "details": "拆除压块/固定件，使用多点位真空吸盘固定玻璃，缓慢降至安全位置",
+              "duration_hours": 1.5,
+              "tools": [
+                "真空吸盘",
+                "电钻",
+                "升降机"
+              ],
+              "precautions": [
+                "每块玻璃至少2人操作",
+                "严禁大风/雨天作业"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "安装新中空玻璃",
+              "details": "清理安装槽口，安装定位块，放置中空玻璃，调整平整度，安装压块/固定件",
+              "duration_hours": 2,
+              "tools": [
+                "水平仪",
+                "橡皮锤",
+                "定位块"
+              ],
+              "materials": {
+                "name": "中空玻璃",
+                "spec": "原规格匹配",
+                "unit": "块",
+                "unit_price_cny": 450
+              }
+            },
+            {
+              "step": 4,
+              "action": "密封处理",
+              "details": "施打耐候密封胶，胶缝饱满连续，刮平修边",
+              "duration_hours": 0.5,
+              "tools": [
+                "胶枪",
+                "刮板",
+                "美纹纸"
+              ],
+              "materials": {
+                "name": "中性硅酮耐候胶",
+                "unit": "支",
+                "unit_price_cny": 28
+              }
+            },
+            {
+              "step": 5,
+              "action": "验收",
+              "details": "检查玻璃平整度、密封质量、外观",
+              "duration_hours": 0.5
+            }
+          ],
+          "total_cost_per_panel_cny": 690,
+          "labor_cost_per_panel_cny": 240,
+          "material_cost_per_panel_cny": 450,
+          "difficulty": "高",
+          "quality_standards": [
+            "GB/T 21086-2007 建筑幕墙",
+            "JGJ 102-2003 玻璃幕墙工程技术规范"
+          ]
+        },
+        {
+          "recordId": 11,
+          "location": "1-10F 南立面 裙楼主入口区域",
+          "severity": "severe",
+          "category": "玻璃类维修",
+          "id": "GLASS-001",
+          "name": "中空玻璃更换",
+          "applicable_damages": [
+            "玻璃破裂",
+            "玻璃炸裂",
+            "严重划伤",
+            "中空层失效"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "现场安全防护",
+              "details": "设置警戒区域，下方铺设防护网",
+              "duration_hours": 0.5,
+              "tools": [
+                "警戒带",
+                "防护网"
+              ],
+              "precautions": [
+                "必须佩戴双钩安全带",
+                "大风天气禁止作业"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "拆除旧玻璃",
+              "details": "拆除压块/固定件，使用多点位真空吸盘固定玻璃，缓慢降至安全位置",
+              "duration_hours": 1.5,
+              "tools": [
+                "真空吸盘",
+                "电钻",
+                "升降机"
+              ],
+              "precautions": [
+                "每块玻璃至少2人操作",
+                "严禁大风/雨天作业"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "安装新中空玻璃",
+              "details": "清理安装槽口，安装定位块，放置中空玻璃，调整平整度，安装压块/固定件",
+              "duration_hours": 2,
+              "tools": [
+                "水平仪",
+                "橡皮锤",
+                "定位块"
+              ],
+              "materials": {
+                "name": "中空玻璃",
+                "spec": "原规格匹配",
+                "unit": "块",
+                "unit_price_cny": 450
+              }
+            },
+            {
+              "step": 4,
+              "action": "密封处理",
+              "details": "施打耐候密封胶，胶缝饱满连续，刮平修边",
+              "duration_hours": 0.5,
+              "tools": [
+                "胶枪",
+                "刮板",
+                "美纹纸"
+              ],
+              "materials": {
+                "name": "中性硅酮耐候胶",
+                "unit": "支",
+                "unit_price_cny": 28
+              }
+            },
+            {
+              "step": 5,
+              "action": "验收",
+              "details": "检查玻璃平整度、密封质量、外观",
+              "duration_hours": 0.5
+            }
+          ],
+          "total_cost_per_panel_cny": 690,
+          "labor_cost_per_panel_cny": 240,
+          "material_cost_per_panel_cny": 450,
+          "difficulty": "高",
+          "quality_standards": [
+            "GB/T 21086-2007 建筑幕墙",
+            "JGJ 102-2003 玻璃幕墙工程技术规范"
+          ]
+        }
+      ],
+      "consolidated": [
+        {
+          "recordId": 2,
+          "location": "90-100F 南立面 第88-95层间，观景层区域",
+          "severity": "severe",
+          "category": "玻璃类维修",
+          "id": "GLASS-001",
+          "name": "中空玻璃更换",
+          "applicable_damages": [
+            "玻璃破裂",
+            "玻璃炸裂",
+            "严重划伤",
+            "中空层失效"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "现场安全防护",
+              "details": "设置警戒区域，下方铺设防护网",
+              "duration_hours": 0.5,
+              "tools": [
+                "警戒带",
+                "防护网"
+              ],
+              "precautions": [
+                "必须佩戴双钩安全带",
+                "大风天气禁止作业"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "拆除旧玻璃",
+              "details": "拆除压块/固定件，使用多点位真空吸盘固定玻璃，缓慢降至安全位置",
+              "duration_hours": 1.5,
+              "tools": [
+                "真空吸盘",
+                "电钻",
+                "升降机"
+              ],
+              "precautions": [
+                "每块玻璃至少2人操作",
+                "严禁大风/雨天作业"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "安装新中空玻璃",
+              "details": "清理安装槽口，安装定位块，放置中空玻璃，调整平整度，安装压块/固定件",
+              "duration_hours": 2,
+              "tools": [
+                "水平仪",
+                "橡皮锤",
+                "定位块"
+              ],
+              "materials": {
+                "name": "中空玻璃",
+                "spec": "原规格匹配",
+                "unit": "块",
+                "unit_price_cny": 450
+              }
+            },
+            {
+              "step": 4,
+              "action": "密封处理",
+              "details": "施打耐候密封胶，胶缝饱满连续，刮平修边",
+              "duration_hours": 0.5,
+              "tools": [
+                "胶枪",
+                "刮板",
+                "美纹纸"
+              ],
+              "materials": {
+                "name": "中性硅酮耐候胶",
+                "unit": "支",
+                "unit_price_cny": 28
+              }
+            },
+            {
+              "step": 5,
+              "action": "验收",
+              "details": "检查玻璃平整度、密封质量、外观",
+              "duration_hours": 0.5
+            }
+          ],
+          "total_cost_per_panel_cny": 690,
+          "labor_cost_per_panel_cny": 240,
+          "material_cost_per_panel_cny": 450,
+          "difficulty": "高",
+          "quality_standards": [
+            "GB/T 21086-2007 建筑幕墙",
+            "JGJ 102-2003 玻璃幕墙工程技术规范"
+          ],
+          "locations": [
+            "90-100F 南立面 第88-95层间，观景层区域",
+            "50-70F 东南转角 第58-65层转角区域",
+            "1-10F 南立面 裙楼主入口区域"
+          ],
+          "count": 3
+        },
+        {
+          "recordId": 2,
+          "location": "90-100F 南立面 第88-95层间，观景层区域",
+          "severity": "severe",
+          "category": "玻璃类维修",
+          "id": "GLASS-002",
+          "name": "中空玻璃起雾修复",
+          "applicable_damages": [
+            "中空层起雾",
+            "中空层结露",
+            "密封条老化"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "检查起雾原因",
+              "details": "检查密封胶条是否老化、密封胶是否开裂、间隔条是否变形",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查镜",
+                "手电筒"
+              ],
+              "precautions": [
+                "判断是否为密封失效导致的起雾"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "密封胶修复",
+              "details": "如为密封胶问题，清除旧密封胶，重新施打密封胶",
+              "duration_hours": 1,
+              "tools": [
+                "胶枪",
+                "刮板"
+              ],
+              "materials": {
+                "name": "丁基密封胶",
+                "unit": "支",
+                "unit_price_cny": 25
+              }
+            },
+            {
+              "step": 3,
+              "action": "注气干燥（可选）",
+              "details": "对严重起雾的玻璃，可钻孔注气干燥后重新密封",
+              "duration_hours": 1,
+              "tools": [
+                "电钻",
+                "注气设备"
+              ],
+              "precautions": [
+                "此法为应急手段，效果有限",
+                "建议直接更换玻璃"
+              ]
+            }
+          ],
+          "total_cost_per_panel_cny": 150,
+          "labor_cost_per_panel_cny": 100,
+          "material_cost_per_panel_cny": 50,
+          "difficulty": "中",
+          "ai_notes": "起雾修复为临时措施，效果通常只能维持1-2年。建议直接更换中空玻璃。",
+          "locations": [
+            "90-100F 南立面 第88-95层间，观景层区域",
+            "70-90F 北立面 第72-85层，办公区外立面"
+          ],
+          "count": 2
+        }
+      ]
+    },
+    {
+      "category": "密封胶类维修",
+      "methods": [
+        {
+          "recordId": 1,
+          "location": "屋顶/设备层 东立面 屋面擦窗机轨道周边",
+          "severity": "moderate",
+          "category": "密封胶类维修",
+          "id": "SEAL-001",
+          "name": "外墙硅酮密封胶更换",
+          "applicable_damages": [
+            "密封胶老化",
+            "密封胶开裂",
+            "密封胶脱落"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "施工前检查与准备",
+              "details": "检查接缝宽度、深度、清洁度；确认原密封胶类型；设置施工区域安全围挡",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查尺",
+                "记录表",
+                "围挡设施"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "旧密封胶清除",
+              "details": "使用专用割胶刀/铲刀小心切除老化密封胶，保留背衬材料（若完好）；控制切口深度至接缝底面以下2-3mm",
+              "duration_hours": 0.3,
+              "tools": [
+                "割胶刀",
+                "铲刀",
+                "美工刀"
+              ],
+              "precautions": [
+                "避免划伤基材表面",
+                "注意保护相邻完好密封胶"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "接缝清洁与干燥",
+              "details": "用压缩空气/毛刷清除灰尘颗粒；使用丙酮/专用清洁剂擦拭基材表面；确保接缝完全干燥",
+              "duration_hours": 0.3,
+              "tools": [
+                "压缩空气枪",
+                "毛刷",
+                "无纺布",
+                "丙酮清洁剂"
+              ],
+              "precautions": [
+                "清洁后禁止手指触摸",
+                "潮湿天气需使用除湿设备"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "背衬材料安装",
+              "details": "根据接缝宽度选择合适直径的闭孔泡沫棒（通常直径为接缝宽度的1.1-1.2倍）；压入接缝至设计深度（一般为宽度的50%-60%）",
+              "duration_hours": 0.2,
+              "materials": {
+                "name": "闭孔泡沫棒",
+                "spec": "PE泡沫棒，直径6-20mm可选",
+                "unit": "米",
+                "unit_price_cny": 3.5
+              }
+            },
+            {
+              "step": 5,
+              "action": "美纹纸贴附",
+              "details": "沿接缝两侧贴美纹纸，确保直线度和宽度一致",
+              "duration_hours": 0.15,
+              "materials": {
+                "name": "美纹纸",
+                "unit": "米",
+                "unit_price_cny": 0.8
+              }
+            },
+            {
+              "step": 6,
+              "action": "硅酮密封胶施打",
+              "details": "使用胶枪均匀连续注入密封胶，注胶速度均匀；确保密封胶充分填充接缝与基材接触；注胶后使用刮片/刮刀修整胶面至设计形状（凹面/平齐面）",
+              "duration_hours": 0.4,
+              "tools": [
+                "胶枪",
+                "刮片"
+              ],
+              "materials": {
+                "name": "硅酮耐候密封胶",
+                "spec": "中性硅酮，位移能力±25%及以上",
+                "brand_examples": [
+                  "之江",
+                  "白云",
+                  "安泰",
+                  "陶熙(Texaco)",
+                  "道康宁"
+                ],
+                "unit": "支 (300ml)",
+                "unit_price_cny": 28,
+                "usage_rate": "约15-20米/支（依接缝尺寸而定）"
+              },
+              "precautions": [
+                "温度5-35℃施工",
+                "基材无油无尘",
+                "注胶后24小时内不得淋水"
+              ]
+            },
+            {
+              "step": 7,
+              "action": "美纹纸撕除与养护",
+              "details": "注胶后立即撕除美纹纸；检查胶面平整度；养护期间避免淋水和污染",
+              "duration_hours": 0.15
+            }
+          ],
+          "total_duration_per_linear_meter_hours": 0.025,
+          "labor_cost_per_meter_cny": 18,
+          "material_cost_per_meter_cny": 12,
+          "total_cost_per_meter_cny": 30,
+          "quality_standards": [
+            "GB/T 14683-2017 硅酮和改性硅酮建筑密封胶",
+            "JGJ/T 235-2011 建筑幕墙工程施工质量验收规范",
+            "JC/T 881-2017 混凝土建筑接缝用密封胶"
+          ],
+          "safety_requirements": [
+            "高空作业必须佩戴安全带",
+            "使用吊篮/升降机需持证操作",
+            "恶劣天气停止施工"
+          ],
+          "applicable_curtain_wall_types": [
+            "明框幕墙",
+            "隐框幕墙",
+            "半隐框幕墙",
+            "点支式幕墙"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "成本数据基于2025年国内市场均价，需根据地区、季节动态调整"
+        },
+        {
+          "recordId": 4,
+          "location": "70-90F 东立面 第75-82层",
+          "severity": "severe",
+          "category": "密封胶类维修",
+          "id": "SEAL-001",
+          "name": "外墙硅酮密封胶更换",
+          "applicable_damages": [
+            "密封胶老化",
+            "密封胶开裂",
+            "密封胶脱落"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "施工前检查与准备",
+              "details": "检查接缝宽度、深度、清洁度；确认原密封胶类型；设置施工区域安全围挡",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查尺",
+                "记录表",
+                "围挡设施"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "旧密封胶清除",
+              "details": "使用专用割胶刀/铲刀小心切除老化密封胶，保留背衬材料（若完好）；控制切口深度至接缝底面以下2-3mm",
+              "duration_hours": 0.3,
+              "tools": [
+                "割胶刀",
+                "铲刀",
+                "美工刀"
+              ],
+              "precautions": [
+                "避免划伤基材表面",
+                "注意保护相邻完好密封胶"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "接缝清洁与干燥",
+              "details": "用压缩空气/毛刷清除灰尘颗粒；使用丙酮/专用清洁剂擦拭基材表面；确保接缝完全干燥",
+              "duration_hours": 0.3,
+              "tools": [
+                "压缩空气枪",
+                "毛刷",
+                "无纺布",
+                "丙酮清洁剂"
+              ],
+              "precautions": [
+                "清洁后禁止手指触摸",
+                "潮湿天气需使用除湿设备"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "背衬材料安装",
+              "details": "根据接缝宽度选择合适直径的闭孔泡沫棒（通常直径为接缝宽度的1.1-1.2倍）；压入接缝至设计深度（一般为宽度的50%-60%）",
+              "duration_hours": 0.2,
+              "materials": {
+                "name": "闭孔泡沫棒",
+                "spec": "PE泡沫棒，直径6-20mm可选",
+                "unit": "米",
+                "unit_price_cny": 3.5
+              }
+            },
+            {
+              "step": 5,
+              "action": "美纹纸贴附",
+              "details": "沿接缝两侧贴美纹纸，确保直线度和宽度一致",
+              "duration_hours": 0.15,
+              "materials": {
+                "name": "美纹纸",
+                "unit": "米",
+                "unit_price_cny": 0.8
+              }
+            },
+            {
+              "step": 6,
+              "action": "硅酮密封胶施打",
+              "details": "使用胶枪均匀连续注入密封胶，注胶速度均匀；确保密封胶充分填充接缝与基材接触；注胶后使用刮片/刮刀修整胶面至设计形状（凹面/平齐面）",
+              "duration_hours": 0.4,
+              "tools": [
+                "胶枪",
+                "刮片"
+              ],
+              "materials": {
+                "name": "硅酮耐候密封胶",
+                "spec": "中性硅酮，位移能力±25%及以上",
+                "brand_examples": [
+                  "之江",
+                  "白云",
+                  "安泰",
+                  "陶熙(Texaco)",
+                  "道康宁"
+                ],
+                "unit": "支 (300ml)",
+                "unit_price_cny": 28,
+                "usage_rate": "约15-20米/支（依接缝尺寸而定）"
+              },
+              "precautions": [
+                "温度5-35℃施工",
+                "基材无油无尘",
+                "注胶后24小时内不得淋水"
+              ]
+            },
+            {
+              "step": 7,
+              "action": "美纹纸撕除与养护",
+              "details": "注胶后立即撕除美纹纸；检查胶面平整度；养护期间避免淋水和污染",
+              "duration_hours": 0.15
+            }
+          ],
+          "total_duration_per_linear_meter_hours": 0.025,
+          "labor_cost_per_meter_cny": 18,
+          "material_cost_per_meter_cny": 12,
+          "total_cost_per_meter_cny": 30,
+          "quality_standards": [
+            "GB/T 14683-2017 硅酮和改性硅酮建筑密封胶",
+            "JGJ/T 235-2011 建筑幕墙工程施工质量验收规范",
+            "JC/T 881-2017 混凝土建筑接缝用密封胶"
+          ],
+          "safety_requirements": [
+            "高空作业必须佩戴安全带",
+            "使用吊篮/升降机需持证操作",
+            "恶劣天气停止施工"
+          ],
+          "applicable_curtain_wall_types": [
+            "明框幕墙",
+            "隐框幕墙",
+            "半隐框幕墙",
+            "点支式幕墙"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "成本数据基于2025年国内市场均价，需根据地区、季节动态调整"
+        },
+        {
+          "recordId": 6,
+          "location": "50-70F 南立面 第55-68层",
+          "severity": "moderate",
+          "category": "密封胶类维修",
+          "id": "SEAL-001",
+          "name": "外墙硅酮密封胶更换",
+          "applicable_damages": [
+            "密封胶老化",
+            "密封胶开裂",
+            "密封胶脱落"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "施工前检查与准备",
+              "details": "检查接缝宽度、深度、清洁度；确认原密封胶类型；设置施工区域安全围挡",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查尺",
+                "记录表",
+                "围挡设施"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "旧密封胶清除",
+              "details": "使用专用割胶刀/铲刀小心切除老化密封胶，保留背衬材料（若完好）；控制切口深度至接缝底面以下2-3mm",
+              "duration_hours": 0.3,
+              "tools": [
+                "割胶刀",
+                "铲刀",
+                "美工刀"
+              ],
+              "precautions": [
+                "避免划伤基材表面",
+                "注意保护相邻完好密封胶"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "接缝清洁与干燥",
+              "details": "用压缩空气/毛刷清除灰尘颗粒；使用丙酮/专用清洁剂擦拭基材表面；确保接缝完全干燥",
+              "duration_hours": 0.3,
+              "tools": [
+                "压缩空气枪",
+                "毛刷",
+                "无纺布",
+                "丙酮清洁剂"
+              ],
+              "precautions": [
+                "清洁后禁止手指触摸",
+                "潮湿天气需使用除湿设备"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "背衬材料安装",
+              "details": "根据接缝宽度选择合适直径的闭孔泡沫棒（通常直径为接缝宽度的1.1-1.2倍）；压入接缝至设计深度（一般为宽度的50%-60%）",
+              "duration_hours": 0.2,
+              "materials": {
+                "name": "闭孔泡沫棒",
+                "spec": "PE泡沫棒，直径6-20mm可选",
+                "unit": "米",
+                "unit_price_cny": 3.5
+              }
+            },
+            {
+              "step": 5,
+              "action": "美纹纸贴附",
+              "details": "沿接缝两侧贴美纹纸，确保直线度和宽度一致",
+              "duration_hours": 0.15,
+              "materials": {
+                "name": "美纹纸",
+                "unit": "米",
+                "unit_price_cny": 0.8
+              }
+            },
+            {
+              "step": 6,
+              "action": "硅酮密封胶施打",
+              "details": "使用胶枪均匀连续注入密封胶，注胶速度均匀；确保密封胶充分填充接缝与基材接触；注胶后使用刮片/刮刀修整胶面至设计形状（凹面/平齐面）",
+              "duration_hours": 0.4,
+              "tools": [
+                "胶枪",
+                "刮片"
+              ],
+              "materials": {
+                "name": "硅酮耐候密封胶",
+                "spec": "中性硅酮，位移能力±25%及以上",
+                "brand_examples": [
+                  "之江",
+                  "白云",
+                  "安泰",
+                  "陶熙(Texaco)",
+                  "道康宁"
+                ],
+                "unit": "支 (300ml)",
+                "unit_price_cny": 28,
+                "usage_rate": "约15-20米/支（依接缝尺寸而定）"
+              },
+              "precautions": [
+                "温度5-35℃施工",
+                "基材无油无尘",
+                "注胶后24小时内不得淋水"
+              ]
+            },
+            {
+              "step": 7,
+              "action": "美纹纸撕除与养护",
+              "details": "注胶后立即撕除美纹纸；检查胶面平整度；养护期间避免淋水和污染",
+              "duration_hours": 0.15
+            }
+          ],
+          "total_duration_per_linear_meter_hours": 0.025,
+          "labor_cost_per_meter_cny": 18,
+          "material_cost_per_meter_cny": 12,
+          "total_cost_per_meter_cny": 30,
+          "quality_standards": [
+            "GB/T 14683-2017 硅酮和改性硅酮建筑密封胶",
+            "JGJ/T 235-2011 建筑幕墙工程施工质量验收规范",
+            "JC/T 881-2017 混凝土建筑接缝用密封胶"
+          ],
+          "safety_requirements": [
+            "高空作业必须佩戴安全带",
+            "使用吊篮/升降机需持证操作",
+            "恶劣天气停止施工"
+          ],
+          "applicable_curtain_wall_types": [
+            "明框幕墙",
+            "隐框幕墙",
+            "半隐框幕墙",
+            "点支式幕墙"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "成本数据基于2025年国内市场均价，需根据地区、季节动态调整"
+        },
+        {
+          "recordId": 8,
+          "location": "30-50F 西立面 第35-48层",
+          "severity": "moderate",
+          "category": "密封胶类维修",
+          "id": "SEAL-001",
+          "name": "外墙硅酮密封胶更换",
+          "applicable_damages": [
+            "密封胶老化",
+            "密封胶开裂",
+            "密封胶脱落"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "施工前检查与准备",
+              "details": "检查接缝宽度、深度、清洁度；确认原密封胶类型；设置施工区域安全围挡",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查尺",
+                "记录表",
+                "围挡设施"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "旧密封胶清除",
+              "details": "使用专用割胶刀/铲刀小心切除老化密封胶，保留背衬材料（若完好）；控制切口深度至接缝底面以下2-3mm",
+              "duration_hours": 0.3,
+              "tools": [
+                "割胶刀",
+                "铲刀",
+                "美工刀"
+              ],
+              "precautions": [
+                "避免划伤基材表面",
+                "注意保护相邻完好密封胶"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "接缝清洁与干燥",
+              "details": "用压缩空气/毛刷清除灰尘颗粒；使用丙酮/专用清洁剂擦拭基材表面；确保接缝完全干燥",
+              "duration_hours": 0.3,
+              "tools": [
+                "压缩空气枪",
+                "毛刷",
+                "无纺布",
+                "丙酮清洁剂"
+              ],
+              "precautions": [
+                "清洁后禁止手指触摸",
+                "潮湿天气需使用除湿设备"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "背衬材料安装",
+              "details": "根据接缝宽度选择合适直径的闭孔泡沫棒（通常直径为接缝宽度的1.1-1.2倍）；压入接缝至设计深度（一般为宽度的50%-60%）",
+              "duration_hours": 0.2,
+              "materials": {
+                "name": "闭孔泡沫棒",
+                "spec": "PE泡沫棒，直径6-20mm可选",
+                "unit": "米",
+                "unit_price_cny": 3.5
+              }
+            },
+            {
+              "step": 5,
+              "action": "美纹纸贴附",
+              "details": "沿接缝两侧贴美纹纸，确保直线度和宽度一致",
+              "duration_hours": 0.15,
+              "materials": {
+                "name": "美纹纸",
+                "unit": "米",
+                "unit_price_cny": 0.8
+              }
+            },
+            {
+              "step": 6,
+              "action": "硅酮密封胶施打",
+              "details": "使用胶枪均匀连续注入密封胶，注胶速度均匀；确保密封胶充分填充接缝与基材接触；注胶后使用刮片/刮刀修整胶面至设计形状（凹面/平齐面）",
+              "duration_hours": 0.4,
+              "tools": [
+                "胶枪",
+                "刮片"
+              ],
+              "materials": {
+                "name": "硅酮耐候密封胶",
+                "spec": "中性硅酮，位移能力±25%及以上",
+                "brand_examples": [
+                  "之江",
+                  "白云",
+                  "安泰",
+                  "陶熙(Texaco)",
+                  "道康宁"
+                ],
+                "unit": "支 (300ml)",
+                "unit_price_cny": 28,
+                "usage_rate": "约15-20米/支（依接缝尺寸而定）"
+              },
+              "precautions": [
+                "温度5-35℃施工",
+                "基材无油无尘",
+                "注胶后24小时内不得淋水"
+              ]
+            },
+            {
+              "step": 7,
+              "action": "美纹纸撕除与养护",
+              "details": "注胶后立即撕除美纹纸；检查胶面平整度；养护期间避免淋水和污染",
+              "duration_hours": 0.15
+            }
+          ],
+          "total_duration_per_linear_meter_hours": 0.025,
+          "labor_cost_per_meter_cny": 18,
+          "material_cost_per_meter_cny": 12,
+          "total_cost_per_meter_cny": 30,
+          "quality_standards": [
+            "GB/T 14683-2017 硅酮和改性硅酮建筑密封胶",
+            "JGJ/T 235-2011 建筑幕墙工程施工质量验收规范",
+            "JC/T 881-2017 混凝土建筑接缝用密封胶"
+          ],
+          "safety_requirements": [
+            "高空作业必须佩戴安全带",
+            "使用吊篮/升降机需持证操作",
+            "恶劣天气停止施工"
+          ],
+          "applicable_curtain_wall_types": [
+            "明框幕墙",
+            "隐框幕墙",
+            "半隐框幕墙",
+            "点支式幕墙"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "成本数据基于2025年国内市场均价，需根据地区、季节动态调整"
+        },
+        {
+          "recordId": 9,
+          "location": "30-50F 北立面 第32-45层",
+          "severity": "moderate",
+          "category": "密封胶类维修",
+          "id": "SEAL-001",
+          "name": "外墙硅酮密封胶更换",
+          "applicable_damages": [
+            "密封胶老化",
+            "密封胶开裂",
+            "密封胶脱落"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "施工前检查与准备",
+              "details": "检查接缝宽度、深度、清洁度；确认原密封胶类型；设置施工区域安全围挡",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查尺",
+                "记录表",
+                "围挡设施"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "旧密封胶清除",
+              "details": "使用专用割胶刀/铲刀小心切除老化密封胶，保留背衬材料（若完好）；控制切口深度至接缝底面以下2-3mm",
+              "duration_hours": 0.3,
+              "tools": [
+                "割胶刀",
+                "铲刀",
+                "美工刀"
+              ],
+              "precautions": [
+                "避免划伤基材表面",
+                "注意保护相邻完好密封胶"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "接缝清洁与干燥",
+              "details": "用压缩空气/毛刷清除灰尘颗粒；使用丙酮/专用清洁剂擦拭基材表面；确保接缝完全干燥",
+              "duration_hours": 0.3,
+              "tools": [
+                "压缩空气枪",
+                "毛刷",
+                "无纺布",
+                "丙酮清洁剂"
+              ],
+              "precautions": [
+                "清洁后禁止手指触摸",
+                "潮湿天气需使用除湿设备"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "背衬材料安装",
+              "details": "根据接缝宽度选择合适直径的闭孔泡沫棒（通常直径为接缝宽度的1.1-1.2倍）；压入接缝至设计深度（一般为宽度的50%-60%）",
+              "duration_hours": 0.2,
+              "materials": {
+                "name": "闭孔泡沫棒",
+                "spec": "PE泡沫棒，直径6-20mm可选",
+                "unit": "米",
+                "unit_price_cny": 3.5
+              }
+            },
+            {
+              "step": 5,
+              "action": "美纹纸贴附",
+              "details": "沿接缝两侧贴美纹纸，确保直线度和宽度一致",
+              "duration_hours": 0.15,
+              "materials": {
+                "name": "美纹纸",
+                "unit": "米",
+                "unit_price_cny": 0.8
+              }
+            },
+            {
+              "step": 6,
+              "action": "硅酮密封胶施打",
+              "details": "使用胶枪均匀连续注入密封胶，注胶速度均匀；确保密封胶充分填充接缝与基材接触；注胶后使用刮片/刮刀修整胶面至设计形状（凹面/平齐面）",
+              "duration_hours": 0.4,
+              "tools": [
+                "胶枪",
+                "刮片"
+              ],
+              "materials": {
+                "name": "硅酮耐候密封胶",
+                "spec": "中性硅酮，位移能力±25%及以上",
+                "brand_examples": [
+                  "之江",
+                  "白云",
+                  "安泰",
+                  "陶熙(Texaco)",
+                  "道康宁"
+                ],
+                "unit": "支 (300ml)",
+                "unit_price_cny": 28,
+                "usage_rate": "约15-20米/支（依接缝尺寸而定）"
+              },
+              "precautions": [
+                "温度5-35℃施工",
+                "基材无油无尘",
+                "注胶后24小时内不得淋水"
+              ]
+            },
+            {
+              "step": 7,
+              "action": "美纹纸撕除与养护",
+              "details": "注胶后立即撕除美纹纸；检查胶面平整度；养护期间避免淋水和污染",
+              "duration_hours": 0.15
+            }
+          ],
+          "total_duration_per_linear_meter_hours": 0.025,
+          "labor_cost_per_meter_cny": 18,
+          "material_cost_per_meter_cny": 12,
+          "total_cost_per_meter_cny": 30,
+          "quality_standards": [
+            "GB/T 14683-2017 硅酮和改性硅酮建筑密封胶",
+            "JGJ/T 235-2011 建筑幕墙工程施工质量验收规范",
+            "JC/T 881-2017 混凝土建筑接缝用密封胶"
+          ],
+          "safety_requirements": [
+            "高空作业必须佩戴安全带",
+            "使用吊篮/升降机需持证操作",
+            "恶劣天气停止施工"
+          ],
+          "applicable_curtain_wall_types": [
+            "明框幕墙",
+            "隐框幕墙",
+            "半隐框幕墙",
+            "点支式幕墙"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "成本数据基于2025年国内市场均价，需根据地区、季节动态调整"
+        },
+        {
+          "recordId": 10,
+          "location": "10-30F 东立面 第15-28层",
+          "severity": "moderate",
+          "category": "密封胶类维修",
+          "id": "SEAL-001",
+          "name": "外墙硅酮密封胶更换",
+          "applicable_damages": [
+            "密封胶老化",
+            "密封胶开裂",
+            "密封胶脱落"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "施工前检查与准备",
+              "details": "检查接缝宽度、深度、清洁度；确认原密封胶类型；设置施工区域安全围挡",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查尺",
+                "记录表",
+                "围挡设施"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "旧密封胶清除",
+              "details": "使用专用割胶刀/铲刀小心切除老化密封胶，保留背衬材料（若完好）；控制切口深度至接缝底面以下2-3mm",
+              "duration_hours": 0.3,
+              "tools": [
+                "割胶刀",
+                "铲刀",
+                "美工刀"
+              ],
+              "precautions": [
+                "避免划伤基材表面",
+                "注意保护相邻完好密封胶"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "接缝清洁与干燥",
+              "details": "用压缩空气/毛刷清除灰尘颗粒；使用丙酮/专用清洁剂擦拭基材表面；确保接缝完全干燥",
+              "duration_hours": 0.3,
+              "tools": [
+                "压缩空气枪",
+                "毛刷",
+                "无纺布",
+                "丙酮清洁剂"
+              ],
+              "precautions": [
+                "清洁后禁止手指触摸",
+                "潮湿天气需使用除湿设备"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "背衬材料安装",
+              "details": "根据接缝宽度选择合适直径的闭孔泡沫棒（通常直径为接缝宽度的1.1-1.2倍）；压入接缝至设计深度（一般为宽度的50%-60%）",
+              "duration_hours": 0.2,
+              "materials": {
+                "name": "闭孔泡沫棒",
+                "spec": "PE泡沫棒，直径6-20mm可选",
+                "unit": "米",
+                "unit_price_cny": 3.5
+              }
+            },
+            {
+              "step": 5,
+              "action": "美纹纸贴附",
+              "details": "沿接缝两侧贴美纹纸，确保直线度和宽度一致",
+              "duration_hours": 0.15,
+              "materials": {
+                "name": "美纹纸",
+                "unit": "米",
+                "unit_price_cny": 0.8
+              }
+            },
+            {
+              "step": 6,
+              "action": "硅酮密封胶施打",
+              "details": "使用胶枪均匀连续注入密封胶，注胶速度均匀；确保密封胶充分填充接缝与基材接触；注胶后使用刮片/刮刀修整胶面至设计形状（凹面/平齐面）",
+              "duration_hours": 0.4,
+              "tools": [
+                "胶枪",
+                "刮片"
+              ],
+              "materials": {
+                "name": "硅酮耐候密封胶",
+                "spec": "中性硅酮，位移能力±25%及以上",
+                "brand_examples": [
+                  "之江",
+                  "白云",
+                  "安泰",
+                  "陶熙(Texaco)",
+                  "道康宁"
+                ],
+                "unit": "支 (300ml)",
+                "unit_price_cny": 28,
+                "usage_rate": "约15-20米/支（依接缝尺寸而定）"
+              },
+              "precautions": [
+                "温度5-35℃施工",
+                "基材无油无尘",
+                "注胶后24小时内不得淋水"
+              ]
+            },
+            {
+              "step": 7,
+              "action": "美纹纸撕除与养护",
+              "details": "注胶后立即撕除美纹纸；检查胶面平整度；养护期间避免淋水和污染",
+              "duration_hours": 0.15
+            }
+          ],
+          "total_duration_per_linear_meter_hours": 0.025,
+          "labor_cost_per_meter_cny": 18,
+          "material_cost_per_meter_cny": 12,
+          "total_cost_per_meter_cny": 30,
+          "quality_standards": [
+            "GB/T 14683-2017 硅酮和改性硅酮建筑密封胶",
+            "JGJ/T 235-2011 建筑幕墙工程施工质量验收规范",
+            "JC/T 881-2017 混凝土建筑接缝用密封胶"
+          ],
+          "safety_requirements": [
+            "高空作业必须佩戴安全带",
+            "使用吊篮/升降机需持证操作",
+            "恶劣天气停止施工"
+          ],
+          "applicable_curtain_wall_types": [
+            "明框幕墙",
+            "隐框幕墙",
+            "半隐框幕墙",
+            "点支式幕墙"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "成本数据基于2025年国内市场均价，需根据地区、季节动态调整"
+        },
+        {
+          "recordId": 11,
+          "location": "1-10F 南立面 裙楼主入口区域",
+          "severity": "severe",
+          "category": "密封胶类维修",
+          "id": "SEAL-001",
+          "name": "外墙硅酮密封胶更换",
+          "applicable_damages": [
+            "密封胶老化",
+            "密封胶开裂",
+            "密封胶脱落"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "施工前检查与准备",
+              "details": "检查接缝宽度、深度、清洁度；确认原密封胶类型；设置施工区域安全围挡",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查尺",
+                "记录表",
+                "围挡设施"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "旧密封胶清除",
+              "details": "使用专用割胶刀/铲刀小心切除老化密封胶，保留背衬材料（若完好）；控制切口深度至接缝底面以下2-3mm",
+              "duration_hours": 0.3,
+              "tools": [
+                "割胶刀",
+                "铲刀",
+                "美工刀"
+              ],
+              "precautions": [
+                "避免划伤基材表面",
+                "注意保护相邻完好密封胶"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "接缝清洁与干燥",
+              "details": "用压缩空气/毛刷清除灰尘颗粒；使用丙酮/专用清洁剂擦拭基材表面；确保接缝完全干燥",
+              "duration_hours": 0.3,
+              "tools": [
+                "压缩空气枪",
+                "毛刷",
+                "无纺布",
+                "丙酮清洁剂"
+              ],
+              "precautions": [
+                "清洁后禁止手指触摸",
+                "潮湿天气需使用除湿设备"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "背衬材料安装",
+              "details": "根据接缝宽度选择合适直径的闭孔泡沫棒（通常直径为接缝宽度的1.1-1.2倍）；压入接缝至设计深度（一般为宽度的50%-60%）",
+              "duration_hours": 0.2,
+              "materials": {
+                "name": "闭孔泡沫棒",
+                "spec": "PE泡沫棒，直径6-20mm可选",
+                "unit": "米",
+                "unit_price_cny": 3.5
+              }
+            },
+            {
+              "step": 5,
+              "action": "美纹纸贴附",
+              "details": "沿接缝两侧贴美纹纸，确保直线度和宽度一致",
+              "duration_hours": 0.15,
+              "materials": {
+                "name": "美纹纸",
+                "unit": "米",
+                "unit_price_cny": 0.8
+              }
+            },
+            {
+              "step": 6,
+              "action": "硅酮密封胶施打",
+              "details": "使用胶枪均匀连续注入密封胶，注胶速度均匀；确保密封胶充分填充接缝与基材接触；注胶后使用刮片/刮刀修整胶面至设计形状（凹面/平齐面）",
+              "duration_hours": 0.4,
+              "tools": [
+                "胶枪",
+                "刮片"
+              ],
+              "materials": {
+                "name": "硅酮耐候密封胶",
+                "spec": "中性硅酮，位移能力±25%及以上",
+                "brand_examples": [
+                  "之江",
+                  "白云",
+                  "安泰",
+                  "陶熙(Texaco)",
+                  "道康宁"
+                ],
+                "unit": "支 (300ml)",
+                "unit_price_cny": 28,
+                "usage_rate": "约15-20米/支（依接缝尺寸而定）"
+              },
+              "precautions": [
+                "温度5-35℃施工",
+                "基材无油无尘",
+                "注胶后24小时内不得淋水"
+              ]
+            },
+            {
+              "step": 7,
+              "action": "美纹纸撕除与养护",
+              "details": "注胶后立即撕除美纹纸；检查胶面平整度；养护期间避免淋水和污染",
+              "duration_hours": 0.15
+            }
+          ],
+          "total_duration_per_linear_meter_hours": 0.025,
+          "labor_cost_per_meter_cny": 18,
+          "material_cost_per_meter_cny": 12,
+          "total_cost_per_meter_cny": 30,
+          "quality_standards": [
+            "GB/T 14683-2017 硅酮和改性硅酮建筑密封胶",
+            "JGJ/T 235-2011 建筑幕墙工程施工质量验收规范",
+            "JC/T 881-2017 混凝土建筑接缝用密封胶"
+          ],
+          "safety_requirements": [
+            "高空作业必须佩戴安全带",
+            "使用吊篮/升降机需持证操作",
+            "恶劣天气停止施工"
+          ],
+          "applicable_curtain_wall_types": [
+            "明框幕墙",
+            "隐框幕墙",
+            "半隐框幕墙",
+            "点支式幕墙"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "成本数据基于2025年国内市场均价，需根据地区、季节动态调整"
+        },
+        {
+          "recordId": 12,
+          "location": "1-10F 裙楼 底层商业区周圈",
+          "severity": "moderate",
+          "category": "密封胶类维修",
+          "id": "SEAL-001",
+          "name": "外墙硅酮密封胶更换",
+          "applicable_damages": [
+            "密封胶老化",
+            "密封胶开裂",
+            "密封胶脱落"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "施工前检查与准备",
+              "details": "检查接缝宽度、深度、清洁度；确认原密封胶类型；设置施工区域安全围挡",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查尺",
+                "记录表",
+                "围挡设施"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "旧密封胶清除",
+              "details": "使用专用割胶刀/铲刀小心切除老化密封胶，保留背衬材料（若完好）；控制切口深度至接缝底面以下2-3mm",
+              "duration_hours": 0.3,
+              "tools": [
+                "割胶刀",
+                "铲刀",
+                "美工刀"
+              ],
+              "precautions": [
+                "避免划伤基材表面",
+                "注意保护相邻完好密封胶"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "接缝清洁与干燥",
+              "details": "用压缩空气/毛刷清除灰尘颗粒；使用丙酮/专用清洁剂擦拭基材表面；确保接缝完全干燥",
+              "duration_hours": 0.3,
+              "tools": [
+                "压缩空气枪",
+                "毛刷",
+                "无纺布",
+                "丙酮清洁剂"
+              ],
+              "precautions": [
+                "清洁后禁止手指触摸",
+                "潮湿天气需使用除湿设备"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "背衬材料安装",
+              "details": "根据接缝宽度选择合适直径的闭孔泡沫棒（通常直径为接缝宽度的1.1-1.2倍）；压入接缝至设计深度（一般为宽度的50%-60%）",
+              "duration_hours": 0.2,
+              "materials": {
+                "name": "闭孔泡沫棒",
+                "spec": "PE泡沫棒，直径6-20mm可选",
+                "unit": "米",
+                "unit_price_cny": 3.5
+              }
+            },
+            {
+              "step": 5,
+              "action": "美纹纸贴附",
+              "details": "沿接缝两侧贴美纹纸，确保直线度和宽度一致",
+              "duration_hours": 0.15,
+              "materials": {
+                "name": "美纹纸",
+                "unit": "米",
+                "unit_price_cny": 0.8
+              }
+            },
+            {
+              "step": 6,
+              "action": "硅酮密封胶施打",
+              "details": "使用胶枪均匀连续注入密封胶，注胶速度均匀；确保密封胶充分填充接缝与基材接触；注胶后使用刮片/刮刀修整胶面至设计形状（凹面/平齐面）",
+              "duration_hours": 0.4,
+              "tools": [
+                "胶枪",
+                "刮片"
+              ],
+              "materials": {
+                "name": "硅酮耐候密封胶",
+                "spec": "中性硅酮，位移能力±25%及以上",
+                "brand_examples": [
+                  "之江",
+                  "白云",
+                  "安泰",
+                  "陶熙(Texaco)",
+                  "道康宁"
+                ],
+                "unit": "支 (300ml)",
+                "unit_price_cny": 28,
+                "usage_rate": "约15-20米/支（依接缝尺寸而定）"
+              },
+              "precautions": [
+                "温度5-35℃施工",
+                "基材无油无尘",
+                "注胶后24小时内不得淋水"
+              ]
+            },
+            {
+              "step": 7,
+              "action": "美纹纸撕除与养护",
+              "details": "注胶后立即撕除美纹纸；检查胶面平整度；养护期间避免淋水和污染",
+              "duration_hours": 0.15
+            }
+          ],
+          "total_duration_per_linear_meter_hours": 0.025,
+          "labor_cost_per_meter_cny": 18,
+          "material_cost_per_meter_cny": 12,
+          "total_cost_per_meter_cny": 30,
+          "quality_standards": [
+            "GB/T 14683-2017 硅酮和改性硅酮建筑密封胶",
+            "JGJ/T 235-2011 建筑幕墙工程施工质量验收规范",
+            "JC/T 881-2017 混凝土建筑接缝用密封胶"
+          ],
+          "safety_requirements": [
+            "高空作业必须佩戴安全带",
+            "使用吊篮/升降机需持证操作",
+            "恶劣天气停止施工"
+          ],
+          "applicable_curtain_wall_types": [
+            "明框幕墙",
+            "隐框幕墙",
+            "半隐框幕墙",
+            "点支式幕墙"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "成本数据基于2025年国内市场均价，需根据地区、季节动态调整"
+        }
+      ],
+      "consolidated": [
+        {
+          "recordId": 1,
+          "location": "屋顶/设备层 东立面 屋面擦窗机轨道周边",
+          "severity": "moderate",
+          "category": "密封胶类维修",
+          "id": "SEAL-001",
+          "name": "外墙硅酮密封胶更换",
+          "applicable_damages": [
+            "密封胶老化",
+            "密封胶开裂",
+            "密封胶脱落"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "施工前检查与准备",
+              "details": "检查接缝宽度、深度、清洁度；确认原密封胶类型；设置施工区域安全围挡",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查尺",
+                "记录表",
+                "围挡设施"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "旧密封胶清除",
+              "details": "使用专用割胶刀/铲刀小心切除老化密封胶，保留背衬材料（若完好）；控制切口深度至接缝底面以下2-3mm",
+              "duration_hours": 0.3,
+              "tools": [
+                "割胶刀",
+                "铲刀",
+                "美工刀"
+              ],
+              "precautions": [
+                "避免划伤基材表面",
+                "注意保护相邻完好密封胶"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "接缝清洁与干燥",
+              "details": "用压缩空气/毛刷清除灰尘颗粒；使用丙酮/专用清洁剂擦拭基材表面；确保接缝完全干燥",
+              "duration_hours": 0.3,
+              "tools": [
+                "压缩空气枪",
+                "毛刷",
+                "无纺布",
+                "丙酮清洁剂"
+              ],
+              "precautions": [
+                "清洁后禁止手指触摸",
+                "潮湿天气需使用除湿设备"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "背衬材料安装",
+              "details": "根据接缝宽度选择合适直径的闭孔泡沫棒（通常直径为接缝宽度的1.1-1.2倍）；压入接缝至设计深度（一般为宽度的50%-60%）",
+              "duration_hours": 0.2,
+              "materials": {
+                "name": "闭孔泡沫棒",
+                "spec": "PE泡沫棒，直径6-20mm可选",
+                "unit": "米",
+                "unit_price_cny": 3.5
+              }
+            },
+            {
+              "step": 5,
+              "action": "美纹纸贴附",
+              "details": "沿接缝两侧贴美纹纸，确保直线度和宽度一致",
+              "duration_hours": 0.15,
+              "materials": {
+                "name": "美纹纸",
+                "unit": "米",
+                "unit_price_cny": 0.8
+              }
+            },
+            {
+              "step": 6,
+              "action": "硅酮密封胶施打",
+              "details": "使用胶枪均匀连续注入密封胶，注胶速度均匀；确保密封胶充分填充接缝与基材接触；注胶后使用刮片/刮刀修整胶面至设计形状（凹面/平齐面）",
+              "duration_hours": 0.4,
+              "tools": [
+                "胶枪",
+                "刮片"
+              ],
+              "materials": {
+                "name": "硅酮耐候密封胶",
+                "spec": "中性硅酮，位移能力±25%及以上",
+                "brand_examples": [
+                  "之江",
+                  "白云",
+                  "安泰",
+                  "陶熙(Texaco)",
+                  "道康宁"
+                ],
+                "unit": "支 (300ml)",
+                "unit_price_cny": 28,
+                "usage_rate": "约15-20米/支（依接缝尺寸而定）"
+              },
+              "precautions": [
+                "温度5-35℃施工",
+                "基材无油无尘",
+                "注胶后24小时内不得淋水"
+              ]
+            },
+            {
+              "step": 7,
+              "action": "美纹纸撕除与养护",
+              "details": "注胶后立即撕除美纹纸；检查胶面平整度；养护期间避免淋水和污染",
+              "duration_hours": 0.15
+            }
+          ],
+          "total_duration_per_linear_meter_hours": 0.025,
+          "labor_cost_per_meter_cny": 18,
+          "material_cost_per_meter_cny": 12,
+          "total_cost_per_meter_cny": 30,
+          "quality_standards": [
+            "GB/T 14683-2017 硅酮和改性硅酮建筑密封胶",
+            "JGJ/T 235-2011 建筑幕墙工程施工质量验收规范",
+            "JC/T 881-2017 混凝土建筑接缝用密封胶"
+          ],
+          "safety_requirements": [
+            "高空作业必须佩戴安全带",
+            "使用吊篮/升降机需持证操作",
+            "恶劣天气停止施工"
+          ],
+          "applicable_curtain_wall_types": [
+            "明框幕墙",
+            "隐框幕墙",
+            "半隐框幕墙",
+            "点支式幕墙"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "成本数据基于2025年国内市场均价，需根据地区、季节动态调整",
+          "locations": [
+            "屋顶/设备层 东立面 屋面擦窗机轨道周边",
+            "70-90F 东立面 第75-82层",
+            "50-70F 南立面 第55-68层",
+            "30-50F 西立面 第35-48层",
+            "30-50F 北立面 第32-45层",
+            "10-30F 东立面 第15-28层",
+            "1-10F 南立面 裙楼主入口区域",
+            "1-10F 裙楼 底层商业区周圈"
+          ],
+          "count": 8
+        }
+      ]
+    },
+    {
+      "category": "防火封堵类维修",
+      "methods": [
+        {
+          "recordId": 4,
+          "location": "70-90F 东立面 第75-82层",
+          "severity": "severe",
+          "category": "防火封堵类维修",
+          "id": "FIRE-001",
+          "name": "层间防火封堵系统检测与修复",
+          "applicable_damages": [
+            "防火封堵缺失",
+            "防火封堵老化",
+            "层间窜烟风险",
+            "消防验收不合格"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "防火封堵现状普查",
+              "details": "逐层检查幕墙层间防火封堵完整性；检查防火封堵板、防火棉、防火密封胶是否齐全；记录缺失、脱落、老化区域",
+              "duration_hours": 2,
+              "tools": [
+                "检查镜",
+                "探照灯",
+                "拍照设备",
+                "检查记录表"
+              ],
+              "precautions": [
+                "层间防火封堵是消防强制要求，缺失即为重大隐患",
+                "检查需覆盖所有楼层，不可抽样"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "防火封堵构造拆除（局部）",
+              "details": "拆除失效的防火封堵材料（防火板、岩棉、密封胶）；清理基层；检查楼板与幕墙间隙尺寸",
+              "duration_hours": 1.5,
+              "tools": [
+                "铲刀",
+                "切割工具",
+                "吸尘器"
+              ],
+              "precautions": [
+                "拆除时不得破坏周边完好封堵",
+                "粉尘防护必须到位"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "防火封堵材料安装",
+              "details": "按设计要求填充防火岩棉（密度≥100kg/m³）；安装防火封堵板（如防火板、防火包）；封堵缝隙≥100mm时加设承托板",
+              "duration_hours": 2,
+              "tools": [
+                "切割工具",
+                "压条",
+                "固定件"
+              ],
+              "materials": [
+                {
+                  "name": "防火岩棉板",
+                  "spec": "A级不燃，密度≥100kg/m³",
+                  "unit": "㎡",
+                  "unit_price_cny": 45
+                },
+                {
+                  "name": "防火封堵板",
+                  "spec": "如防火板/防火包",
+                  "unit": "㎡",
+                  "unit_price_cny": 80
+                },
+                {
+                  "name": "承托钢板",
+                  "spec": "镀锌钢板，厚度≥1.5mm",
+                  "unit": "m",
+                  "unit_price_cny": 25
+                }
+              ],
+              "precautions": [
+                "防火材料必须有型式检验报告和防火等级证明",
+                "填充需密实，不可留空隙",
+                "承托板固定需牢固"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "防火密封胶施打",
+              "details": "在防火封堵与玻璃/铝框接触面施打防火密封胶；胶缝连续、饱满、无气泡",
+              "duration_hours": 1,
+              "tools": [
+                "胶枪",
+                "刮板",
+                "美纹纸"
+              ],
+              "materials": {
+                "name": "防火密封胶",
+                "spec": "A级不燃，耐火极限≥1h",
+                "unit": "支(600ml)",
+                "unit_price_cny": 60
+              },
+              "precautions": [
+                "防火密封胶必须有防火检测报告",
+                "不可与普通耐候胶混用"
+              ]
+            },
+            {
+              "step": 5,
+              "action": "防火封堵验收与检测",
+              "details": "邀请消防检测机构进行防火封堵性能检测；检查耐火极限是否达标；出具检测报告",
+              "duration_hours": 1,
+              "precautions": [
+                "必须通过消防验收",
+                "留存检测报告备查"
+              ]
+            }
+          ],
+          "total_cost_per_meter_cny": 280,
+          "labor_cost_per_meter_cny": 120,
+          "material_cost_per_meter_cny": 100,
+          "equipment_cost_per_meter_cny": 60,
+          "quality_standards": [
+            "GB 23864-2009 防火封堵材料",
+            "GB 50016-2014 建筑设计防火规范",
+            "GB/T 9978 建筑构件耐火试验方法",
+            "JGJ 102-2003 玻璃幕墙工程技术规范（防火条款）"
+          ],
+          "safety_requirements": [
+            "施工人员需了解防火材料特性",
+            "防火材料必须为A级不燃材料",
+            "施工后必须通过消防检测",
+            "检测报告需存档备查"
+          ],
+          "difficulty": "高",
+          "ai_notes": "防火封堵是消防验收的必查项，缺失或不合格将直接导致消防验收失败。维修后必须邀请有资质的消防检测机构验收。"
+        },
+        {
+          "recordId": 14,
+          "location": "全楼 全楼 层间防火封堵系统",
+          "severity": "critical",
+          "category": "防火封堵类维修",
+          "id": "FIRE-001",
+          "name": "层间防火封堵系统检测与修复",
+          "applicable_damages": [
+            "防火封堵缺失",
+            "防火封堵老化",
+            "层间窜烟风险",
+            "消防验收不合格"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "防火封堵现状普查",
+              "details": "逐层检查幕墙层间防火封堵完整性；检查防火封堵板、防火棉、防火密封胶是否齐全；记录缺失、脱落、老化区域",
+              "duration_hours": 2,
+              "tools": [
+                "检查镜",
+                "探照灯",
+                "拍照设备",
+                "检查记录表"
+              ],
+              "precautions": [
+                "层间防火封堵是消防强制要求，缺失即为重大隐患",
+                "检查需覆盖所有楼层，不可抽样"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "防火封堵构造拆除（局部）",
+              "details": "拆除失效的防火封堵材料（防火板、岩棉、密封胶）；清理基层；检查楼板与幕墙间隙尺寸",
+              "duration_hours": 1.5,
+              "tools": [
+                "铲刀",
+                "切割工具",
+                "吸尘器"
+              ],
+              "precautions": [
+                "拆除时不得破坏周边完好封堵",
+                "粉尘防护必须到位"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "防火封堵材料安装",
+              "details": "按设计要求填充防火岩棉（密度≥100kg/m³）；安装防火封堵板（如防火板、防火包）；封堵缝隙≥100mm时加设承托板",
+              "duration_hours": 2,
+              "tools": [
+                "切割工具",
+                "压条",
+                "固定件"
+              ],
+              "materials": [
+                {
+                  "name": "防火岩棉板",
+                  "spec": "A级不燃，密度≥100kg/m³",
+                  "unit": "㎡",
+                  "unit_price_cny": 45
+                },
+                {
+                  "name": "防火封堵板",
+                  "spec": "如防火板/防火包",
+                  "unit": "㎡",
+                  "unit_price_cny": 80
+                },
+                {
+                  "name": "承托钢板",
+                  "spec": "镀锌钢板，厚度≥1.5mm",
+                  "unit": "m",
+                  "unit_price_cny": 25
+                }
+              ],
+              "precautions": [
+                "防火材料必须有型式检验报告和防火等级证明",
+                "填充需密实，不可留空隙",
+                "承托板固定需牢固"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "防火密封胶施打",
+              "details": "在防火封堵与玻璃/铝框接触面施打防火密封胶；胶缝连续、饱满、无气泡",
+              "duration_hours": 1,
+              "tools": [
+                "胶枪",
+                "刮板",
+                "美纹纸"
+              ],
+              "materials": {
+                "name": "防火密封胶",
+                "spec": "A级不燃，耐火极限≥1h",
+                "unit": "支(600ml)",
+                "unit_price_cny": 60
+              },
+              "precautions": [
+                "防火密封胶必须有防火检测报告",
+                "不可与普通耐候胶混用"
+              ]
+            },
+            {
+              "step": 5,
+              "action": "防火封堵验收与检测",
+              "details": "邀请消防检测机构进行防火封堵性能检测；检查耐火极限是否达标；出具检测报告",
+              "duration_hours": 1,
+              "precautions": [
+                "必须通过消防验收",
+                "留存检测报告备查"
+              ]
+            }
+          ],
+          "total_cost_per_meter_cny": 280,
+          "labor_cost_per_meter_cny": 120,
+          "material_cost_per_meter_cny": 100,
+          "equipment_cost_per_meter_cny": 60,
+          "quality_standards": [
+            "GB 23864-2009 防火封堵材料",
+            "GB 50016-2014 建筑设计防火规范",
+            "GB/T 9978 建筑构件耐火试验方法",
+            "JGJ 102-2003 玻璃幕墙工程技术规范（防火条款）"
+          ],
+          "safety_requirements": [
+            "施工人员需了解防火材料特性",
+            "防火材料必须为A级不燃材料",
+            "施工后必须通过消防检测",
+            "检测报告需存档备查"
+          ],
+          "difficulty": "高",
+          "ai_notes": "防火封堵是消防验收的必查项，缺失或不合格将直接导致消防验收失败。维修后必须邀请有资质的消防检测机构验收。"
+        }
+      ],
+      "consolidated": [
+        {
+          "recordId": 4,
+          "location": "70-90F 东立面 第75-82层",
+          "severity": "severe",
+          "category": "防火封堵类维修",
+          "id": "FIRE-001",
+          "name": "层间防火封堵系统检测与修复",
+          "applicable_damages": [
+            "防火封堵缺失",
+            "防火封堵老化",
+            "层间窜烟风险",
+            "消防验收不合格"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "防火封堵现状普查",
+              "details": "逐层检查幕墙层间防火封堵完整性；检查防火封堵板、防火棉、防火密封胶是否齐全；记录缺失、脱落、老化区域",
+              "duration_hours": 2,
+              "tools": [
+                "检查镜",
+                "探照灯",
+                "拍照设备",
+                "检查记录表"
+              ],
+              "precautions": [
+                "层间防火封堵是消防强制要求，缺失即为重大隐患",
+                "检查需覆盖所有楼层，不可抽样"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "防火封堵构造拆除（局部）",
+              "details": "拆除失效的防火封堵材料（防火板、岩棉、密封胶）；清理基层；检查楼板与幕墙间隙尺寸",
+              "duration_hours": 1.5,
+              "tools": [
+                "铲刀",
+                "切割工具",
+                "吸尘器"
+              ],
+              "precautions": [
+                "拆除时不得破坏周边完好封堵",
+                "粉尘防护必须到位"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "防火封堵材料安装",
+              "details": "按设计要求填充防火岩棉（密度≥100kg/m³）；安装防火封堵板（如防火板、防火包）；封堵缝隙≥100mm时加设承托板",
+              "duration_hours": 2,
+              "tools": [
+                "切割工具",
+                "压条",
+                "固定件"
+              ],
+              "materials": [
+                {
+                  "name": "防火岩棉板",
+                  "spec": "A级不燃，密度≥100kg/m³",
+                  "unit": "㎡",
+                  "unit_price_cny": 45
+                },
+                {
+                  "name": "防火封堵板",
+                  "spec": "如防火板/防火包",
+                  "unit": "㎡",
+                  "unit_price_cny": 80
+                },
+                {
+                  "name": "承托钢板",
+                  "spec": "镀锌钢板，厚度≥1.5mm",
+                  "unit": "m",
+                  "unit_price_cny": 25
+                }
+              ],
+              "precautions": [
+                "防火材料必须有型式检验报告和防火等级证明",
+                "填充需密实，不可留空隙",
+                "承托板固定需牢固"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "防火密封胶施打",
+              "details": "在防火封堵与玻璃/铝框接触面施打防火密封胶；胶缝连续、饱满、无气泡",
+              "duration_hours": 1,
+              "tools": [
+                "胶枪",
+                "刮板",
+                "美纹纸"
+              ],
+              "materials": {
+                "name": "防火密封胶",
+                "spec": "A级不燃，耐火极限≥1h",
+                "unit": "支(600ml)",
+                "unit_price_cny": 60
+              },
+              "precautions": [
+                "防火密封胶必须有防火检测报告",
+                "不可与普通耐候胶混用"
+              ]
+            },
+            {
+              "step": 5,
+              "action": "防火封堵验收与检测",
+              "details": "邀请消防检测机构进行防火封堵性能检测；检查耐火极限是否达标；出具检测报告",
+              "duration_hours": 1,
+              "precautions": [
+                "必须通过消防验收",
+                "留存检测报告备查"
+              ]
+            }
+          ],
+          "total_cost_per_meter_cny": 280,
+          "labor_cost_per_meter_cny": 120,
+          "material_cost_per_meter_cny": 100,
+          "equipment_cost_per_meter_cny": 60,
+          "quality_standards": [
+            "GB 23864-2009 防火封堵材料",
+            "GB 50016-2014 建筑设计防火规范",
+            "GB/T 9978 建筑构件耐火试验方法",
+            "JGJ 102-2003 玻璃幕墙工程技术规范（防火条款）"
+          ],
+          "safety_requirements": [
+            "施工人员需了解防火材料特性",
+            "防火材料必须为A级不燃材料",
+            "施工后必须通过消防检测",
+            "检测报告需存档备查"
+          ],
+          "difficulty": "高",
+          "ai_notes": "防火封堵是消防验收的必查项，缺失或不合格将直接导致消防验收失败。维修后必须邀请有资质的消防检测机构验收。",
+          "locations": [
+            "70-90F 东立面 第75-82层",
+            "全楼 全楼 层间防火封堵系统"
+          ],
+          "count": 2
+        }
+      ]
+    },
+    {
+      "category": "金属框架类维修",
+      "methods": [
+        {
+          "recordId": 1,
+          "location": "屋顶/设备层 东立面 屋面擦窗机轨道周边",
+          "severity": "moderate",
+          "category": "金属框架类维修",
+          "id": "FRAME-001",
+          "name": "铝型材表面处理与防腐修复",
+          "applicable_damages": [
+            "铝型材腐蚀",
+            "阳极氧化层脱落",
+            "喷涂层剥落",
+            "氟碳漆老化"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "表面状态评估",
+              "details": "检查腐蚀程度、涂层附着力、剥落面积；拍照记录",
+              "duration_hours": 0.3
+            },
+            {
+              "step": 2,
+              "action": "表面预处理",
+              "details": "用砂纸/钢丝刷清除松动涂层和锈蚀产物；用脱脂剂清洁表面；对于严重腐蚀区域需打磨至基材",
+              "duration_hours": 0.5,
+              "tools": [
+                "砂纸(240-800目)",
+                "钢丝刷",
+                "脱脂剂"
+              ],
+              "materials": {
+                "name": "脱脂清洗剂",
+                "unit": "升",
+                "unit_price_cny": 25
+              }
+            },
+            {
+              "step": 3,
+              "action": "底漆涂装",
+              "details": "喷涂环氧底漆/富锌底漆；确保覆盖率100%；膜厚25-35μm",
+              "duration_hours": 0.4,
+              "materials": {
+                "name": "环氧底漆",
+                "unit": "升",
+                "unit_price_cny": 65,
+                "coverage": "约10-12㎡/升"
+              }
+            },
+            {
+              "step": 4,
+              "action": "中间漆涂装",
+              "details": "底漆干燥后喷涂环氧云铁中间漆；膜厚40-60μm",
+              "duration_hours": 0.4,
+              "materials": {
+                "name": "环氧云铁中间漆",
+                "unit": "升",
+                "unit_price_cny": 55
+              }
+            },
+            {
+              "step": 5,
+              "action": "面漆涂装",
+              "details": "喷涂氟碳面漆(PVF2)或丙烯酸聚氨酯面漆；2-3道；总膜厚60-80μm；颜色需与原立面匹配",
+              "duration_hours": 0.6,
+              "materials": {
+                "name": "氟碳面漆(PVF2)",
+                "unit": "升",
+                "unit_price_cny": 120,
+                "ai_note": "颜色需提前调色确认"
+              },
+              "precautions": [
+                "施工环境温度5-35℃",
+                "相对湿度<85%",
+                "面漆喷涂需专业喷漆工操作"
+              ]
+            },
+            {
+              "step": 6,
+              "action": "质量检查",
+              "details": "检查膜厚(测厚仪)、附着力(划格法)、颜色均匀度",
+              "duration_hours": 0.2,
+              "tools": [
+                "测厚仪",
+                "附着力测试仪"
+              ]
+            }
+          ],
+          "total_duration_per_m2_hours": 0.5,
+          "labor_cost_per_m2_cny": 65,
+          "material_cost_per_m2_cny": 45,
+          "total_cost_per_m2_cny": 110,
+          "quality_standards": [
+            "GB/T 5237.1-2017 铝合金建筑型材",
+            "AAMA 2605 高性能涂层规范",
+            "JGJ/T 139-2020 铝合金幕墙工程"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "氟碳漆涂层体系使用寿命15-25年，维修时需评估整体老化程度"
+        },
+        {
+          "recordId": 5,
+          "location": "70-90F 北立面 第72-85层，办公区外立面",
+          "severity": "moderate",
+          "category": "金属框架类维修",
+          "id": "FRAME-002",
+          "name": "连接件/驳接系统维修更换",
+          "applicable_damages": [
+            "连接螺栓松动",
+            "驳接爪变形",
+            "连接件锈蚀",
+            "焊缝开裂"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "连接状态全面检测",
+              "details": "检查所有连接螺栓紧固状态；驳接爪/栓变形情况；焊缝完整性；必要时使用扭矩扳手抽检",
+              "duration_hours": 1,
+              "tools": [
+                "扭矩扳手",
+                "焊缝检测仪",
+                "放大镜"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "松动螺栓紧固/更换",
+              "details": "对松动螺栓按设计扭矩复紧；锈蚀螺栓更换为不锈钢螺栓；添加防松垫片",
+              "duration_hours": 0.5,
+              "materials": {
+                "name": "不锈钢螺栓(M12)",
+                "unit": "套",
+                "unit_price_cny": 12
+              },
+              "precautions": [
+                "扭矩值需按设计要求",
+                "不可超扭矩导致滑丝"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "驳接爪/栓更换",
+              "details": "如驳接件变形/损坏，需临时固定玻璃后拆除更换；新件需与原设计匹配",
+              "duration_hours": 2,
+              "materials": {
+                "name": "驳接爪(ZA型)",
+                "unit": "个",
+                "unit_price_cny": 85,
+                "ai_note": "型号繁多，需按原设计选型"
+              }
+            },
+            {
+              "step": 4,
+              "action": "焊缝修复",
+              "details": "对于开裂焊缝，清除旧焊缝；重新焊接；打磨防腐处理；需持证焊工操作",
+              "duration_hours": 1.5,
+              "tools": [
+                "电焊机/氩弧焊机",
+                "角磨机"
+              ],
+              "materials": {
+                "name": "焊接材料",
+                "unit": "kg",
+                "unit_price_cny": 35
+              },
+              "precautions": [
+                "焊工需持有对应资质",
+                "焊后需进行无损检测"
+              ]
+            }
+          ],
+          "total_duration_per_point_hours": 2,
+          "labor_cost_per_point_cny": 120,
+          "material_cost_per_point_cny": 80,
+          "total_cost_per_point_cny": 200,
+          "quality_standards": [
+            "JGJ 102-2003 玻璃幕墙工程技术规范",
+            "GB 50661-2011 钢结构焊接规范"
+          ],
+          "difficulty": "高",
+          "ai_notes": "连接系统涉及结构安全，维修方案中需标注安全等级和检测要求"
+        },
+        {
+          "recordId": 9,
+          "location": "30-50F 北立面 第32-45层",
+          "severity": "moderate",
+          "category": "金属框架类维修",
+          "id": "FRAME-001",
+          "name": "铝型材表面处理与防腐修复",
+          "applicable_damages": [
+            "铝型材腐蚀",
+            "阳极氧化层脱落",
+            "喷涂层剥落",
+            "氟碳漆老化"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "表面状态评估",
+              "details": "检查腐蚀程度、涂层附着力、剥落面积；拍照记录",
+              "duration_hours": 0.3
+            },
+            {
+              "step": 2,
+              "action": "表面预处理",
+              "details": "用砂纸/钢丝刷清除松动涂层和锈蚀产物；用脱脂剂清洁表面；对于严重腐蚀区域需打磨至基材",
+              "duration_hours": 0.5,
+              "tools": [
+                "砂纸(240-800目)",
+                "钢丝刷",
+                "脱脂剂"
+              ],
+              "materials": {
+                "name": "脱脂清洗剂",
+                "unit": "升",
+                "unit_price_cny": 25
+              }
+            },
+            {
+              "step": 3,
+              "action": "底漆涂装",
+              "details": "喷涂环氧底漆/富锌底漆；确保覆盖率100%；膜厚25-35μm",
+              "duration_hours": 0.4,
+              "materials": {
+                "name": "环氧底漆",
+                "unit": "升",
+                "unit_price_cny": 65,
+                "coverage": "约10-12㎡/升"
+              }
+            },
+            {
+              "step": 4,
+              "action": "中间漆涂装",
+              "details": "底漆干燥后喷涂环氧云铁中间漆；膜厚40-60μm",
+              "duration_hours": 0.4,
+              "materials": {
+                "name": "环氧云铁中间漆",
+                "unit": "升",
+                "unit_price_cny": 55
+              }
+            },
+            {
+              "step": 5,
+              "action": "面漆涂装",
+              "details": "喷涂氟碳面漆(PVF2)或丙烯酸聚氨酯面漆；2-3道；总膜厚60-80μm；颜色需与原立面匹配",
+              "duration_hours": 0.6,
+              "materials": {
+                "name": "氟碳面漆(PVF2)",
+                "unit": "升",
+                "unit_price_cny": 120,
+                "ai_note": "颜色需提前调色确认"
+              },
+              "precautions": [
+                "施工环境温度5-35℃",
+                "相对湿度<85%",
+                "面漆喷涂需专业喷漆工操作"
+              ]
+            },
+            {
+              "step": 6,
+              "action": "质量检查",
+              "details": "检查膜厚(测厚仪)、附着力(划格法)、颜色均匀度",
+              "duration_hours": 0.2,
+              "tools": [
+                "测厚仪",
+                "附着力测试仪"
+              ]
+            }
+          ],
+          "total_duration_per_m2_hours": 0.5,
+          "labor_cost_per_m2_cny": 65,
+          "material_cost_per_m2_cny": 45,
+          "total_cost_per_m2_cny": 110,
+          "quality_standards": [
+            "GB/T 5237.1-2017 铝合金建筑型材",
+            "AAMA 2605 高性能涂层规范",
+            "JGJ/T 139-2020 铝合金幕墙工程"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "氟碳漆涂层体系使用寿命15-25年，维修时需评估整体老化程度"
+        },
+        {
+          "recordId": 10,
+          "location": "10-30F 东立面 第15-28层",
+          "severity": "moderate",
+          "category": "金属框架类维修",
+          "id": "FRAME-001",
+          "name": "铝型材表面处理与防腐修复",
+          "applicable_damages": [
+            "铝型材腐蚀",
+            "阳极氧化层脱落",
+            "喷涂层剥落",
+            "氟碳漆老化"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "表面状态评估",
+              "details": "检查腐蚀程度、涂层附着力、剥落面积；拍照记录",
+              "duration_hours": 0.3
+            },
+            {
+              "step": 2,
+              "action": "表面预处理",
+              "details": "用砂纸/钢丝刷清除松动涂层和锈蚀产物；用脱脂剂清洁表面；对于严重腐蚀区域需打磨至基材",
+              "duration_hours": 0.5,
+              "tools": [
+                "砂纸(240-800目)",
+                "钢丝刷",
+                "脱脂剂"
+              ],
+              "materials": {
+                "name": "脱脂清洗剂",
+                "unit": "升",
+                "unit_price_cny": 25
+              }
+            },
+            {
+              "step": 3,
+              "action": "底漆涂装",
+              "details": "喷涂环氧底漆/富锌底漆；确保覆盖率100%；膜厚25-35μm",
+              "duration_hours": 0.4,
+              "materials": {
+                "name": "环氧底漆",
+                "unit": "升",
+                "unit_price_cny": 65,
+                "coverage": "约10-12㎡/升"
+              }
+            },
+            {
+              "step": 4,
+              "action": "中间漆涂装",
+              "details": "底漆干燥后喷涂环氧云铁中间漆；膜厚40-60μm",
+              "duration_hours": 0.4,
+              "materials": {
+                "name": "环氧云铁中间漆",
+                "unit": "升",
+                "unit_price_cny": 55
+              }
+            },
+            {
+              "step": 5,
+              "action": "面漆涂装",
+              "details": "喷涂氟碳面漆(PVF2)或丙烯酸聚氨酯面漆；2-3道；总膜厚60-80μm；颜色需与原立面匹配",
+              "duration_hours": 0.6,
+              "materials": {
+                "name": "氟碳面漆(PVF2)",
+                "unit": "升",
+                "unit_price_cny": 120,
+                "ai_note": "颜色需提前调色确认"
+              },
+              "precautions": [
+                "施工环境温度5-35℃",
+                "相对湿度<85%",
+                "面漆喷涂需专业喷漆工操作"
+              ]
+            },
+            {
+              "step": 6,
+              "action": "质量检查",
+              "details": "检查膜厚(测厚仪)、附着力(划格法)、颜色均匀度",
+              "duration_hours": 0.2,
+              "tools": [
+                "测厚仪",
+                "附着力测试仪"
+              ]
+            }
+          ],
+          "total_duration_per_m2_hours": 0.5,
+          "labor_cost_per_m2_cny": 65,
+          "material_cost_per_m2_cny": 45,
+          "total_cost_per_m2_cny": 110,
+          "quality_standards": [
+            "GB/T 5237.1-2017 铝合金建筑型材",
+            "AAMA 2605 高性能涂层规范",
+            "JGJ/T 139-2020 铝合金幕墙工程"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "氟碳漆涂层体系使用寿命15-25年，维修时需评估整体老化程度"
+        }
+      ],
+      "consolidated": [
+        {
+          "recordId": 1,
+          "location": "屋顶/设备层 东立面 屋面擦窗机轨道周边",
+          "severity": "moderate",
+          "category": "金属框架类维修",
+          "id": "FRAME-001",
+          "name": "铝型材表面处理与防腐修复",
+          "applicable_damages": [
+            "铝型材腐蚀",
+            "阳极氧化层脱落",
+            "喷涂层剥落",
+            "氟碳漆老化"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "表面状态评估",
+              "details": "检查腐蚀程度、涂层附着力、剥落面积；拍照记录",
+              "duration_hours": 0.3
+            },
+            {
+              "step": 2,
+              "action": "表面预处理",
+              "details": "用砂纸/钢丝刷清除松动涂层和锈蚀产物；用脱脂剂清洁表面；对于严重腐蚀区域需打磨至基材",
+              "duration_hours": 0.5,
+              "tools": [
+                "砂纸(240-800目)",
+                "钢丝刷",
+                "脱脂剂"
+              ],
+              "materials": {
+                "name": "脱脂清洗剂",
+                "unit": "升",
+                "unit_price_cny": 25
+              }
+            },
+            {
+              "step": 3,
+              "action": "底漆涂装",
+              "details": "喷涂环氧底漆/富锌底漆；确保覆盖率100%；膜厚25-35μm",
+              "duration_hours": 0.4,
+              "materials": {
+                "name": "环氧底漆",
+                "unit": "升",
+                "unit_price_cny": 65,
+                "coverage": "约10-12㎡/升"
+              }
+            },
+            {
+              "step": 4,
+              "action": "中间漆涂装",
+              "details": "底漆干燥后喷涂环氧云铁中间漆；膜厚40-60μm",
+              "duration_hours": 0.4,
+              "materials": {
+                "name": "环氧云铁中间漆",
+                "unit": "升",
+                "unit_price_cny": 55
+              }
+            },
+            {
+              "step": 5,
+              "action": "面漆涂装",
+              "details": "喷涂氟碳面漆(PVF2)或丙烯酸聚氨酯面漆；2-3道；总膜厚60-80μm；颜色需与原立面匹配",
+              "duration_hours": 0.6,
+              "materials": {
+                "name": "氟碳面漆(PVF2)",
+                "unit": "升",
+                "unit_price_cny": 120,
+                "ai_note": "颜色需提前调色确认"
+              },
+              "precautions": [
+                "施工环境温度5-35℃",
+                "相对湿度<85%",
+                "面漆喷涂需专业喷漆工操作"
+              ]
+            },
+            {
+              "step": 6,
+              "action": "质量检查",
+              "details": "检查膜厚(测厚仪)、附着力(划格法)、颜色均匀度",
+              "duration_hours": 0.2,
+              "tools": [
+                "测厚仪",
+                "附着力测试仪"
+              ]
+            }
+          ],
+          "total_duration_per_m2_hours": 0.5,
+          "labor_cost_per_m2_cny": 65,
+          "material_cost_per_m2_cny": 45,
+          "total_cost_per_m2_cny": 110,
+          "quality_standards": [
+            "GB/T 5237.1-2017 铝合金建筑型材",
+            "AAMA 2605 高性能涂层规范",
+            "JGJ/T 139-2020 铝合金幕墙工程"
+          ],
+          "difficulty": "中等",
+          "ai_notes": "氟碳漆涂层体系使用寿命15-25年，维修时需评估整体老化程度",
+          "locations": [
+            "屋顶/设备层 东立面 屋面擦窗机轨道周边",
+            "30-50F 北立面 第32-45层",
+            "10-30F 东立面 第15-28层"
+          ],
+          "count": 3
+        },
+        {
+          "recordId": 5,
+          "location": "70-90F 北立面 第72-85层，办公区外立面",
+          "severity": "moderate",
+          "category": "金属框架类维修",
+          "id": "FRAME-002",
+          "name": "连接件/驳接系统维修更换",
+          "applicable_damages": [
+            "连接螺栓松动",
+            "驳接爪变形",
+            "连接件锈蚀",
+            "焊缝开裂"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "连接状态全面检测",
+              "details": "检查所有连接螺栓紧固状态；驳接爪/栓变形情况；焊缝完整性；必要时使用扭矩扳手抽检",
+              "duration_hours": 1,
+              "tools": [
+                "扭矩扳手",
+                "焊缝检测仪",
+                "放大镜"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "松动螺栓紧固/更换",
+              "details": "对松动螺栓按设计扭矩复紧；锈蚀螺栓更换为不锈钢螺栓；添加防松垫片",
+              "duration_hours": 0.5,
+              "materials": {
+                "name": "不锈钢螺栓(M12)",
+                "unit": "套",
+                "unit_price_cny": 12
+              },
+              "precautions": [
+                "扭矩值需按设计要求",
+                "不可超扭矩导致滑丝"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "驳接爪/栓更换",
+              "details": "如驳接件变形/损坏，需临时固定玻璃后拆除更换；新件需与原设计匹配",
+              "duration_hours": 2,
+              "materials": {
+                "name": "驳接爪(ZA型)",
+                "unit": "个",
+                "unit_price_cny": 85,
+                "ai_note": "型号繁多，需按原设计选型"
+              }
+            },
+            {
+              "step": 4,
+              "action": "焊缝修复",
+              "details": "对于开裂焊缝，清除旧焊缝；重新焊接；打磨防腐处理；需持证焊工操作",
+              "duration_hours": 1.5,
+              "tools": [
+                "电焊机/氩弧焊机",
+                "角磨机"
+              ],
+              "materials": {
+                "name": "焊接材料",
+                "unit": "kg",
+                "unit_price_cny": 35
+              },
+              "precautions": [
+                "焊工需持有对应资质",
+                "焊后需进行无损检测"
+              ]
+            }
+          ],
+          "total_duration_per_point_hours": 2,
+          "labor_cost_per_point_cny": 120,
+          "material_cost_per_point_cny": 80,
+          "total_cost_per_point_cny": 200,
+          "quality_standards": [
+            "JGJ 102-2003 玻璃幕墙工程技术规范",
+            "GB 50661-2011 钢结构焊接规范"
+          ],
+          "difficulty": "高",
+          "ai_notes": "连接系统涉及结构安全，维修方案中需标注安全等级和检测要求",
+          "locations": [
+            "70-90F 北立面 第72-85层，办公区外立面"
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "category": "石材/金属板类维修",
+      "methods": [
+        {
+          "recordId": 6,
+          "location": "50-70F 南立面 第55-68层",
+          "severity": "moderate",
+          "category": "石材/金属板类维修",
+          "id": "PANEL-001",
+          "name": "石材泛碱与污染清洗",
+          "applicable_damages": [
+            "石材泛碱",
+            "石材污染",
+            "石材水斑",
+            "石材锈斑"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "污染类型诊断",
+              "details": "判断污染类型（泛碱/水斑/锈斑/油污/生物污染）；确定污染深度和范围；选择对应清洗方案",
+              "duration_hours": 0.5,
+              "tools": [
+                "pH试纸",
+                "放大灯",
+                "拍照记录"
+              ],
+              "precautions": [
+                "不同污染类型需不同清洗剂，不可混用",
+                "先做小样测试，确认无损伤后再大面积施工"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "清洗施工",
+              "details": "泛碱：用中性石材清洗剂+软毛刷清洗，清水冲洗；水斑：专用水斑清除剂处理；锈斑：草酸类除锈剂（谨慎使用，先做试验）；生物污染：稀释漂白水+防霉剂",
+              "duration_hours": 1.5,
+              "tools": [
+                "软毛刷",
+                "喷壶",
+                "海绵",
+                "刮水板",
+                "高压水枪(低压档)"
+              ],
+              "materials": [
+                {
+                  "name": "中性石材清洗剂",
+                  "unit": "升",
+                  "unit_price_cny": 35
+                },
+                {
+                  "name": "水斑清除剂",
+                  "unit": "升",
+                  "unit_price_cny": 65
+                },
+                {
+                  "name": "石材除锈剂",
+                  "unit": "升",
+                  "unit_price_cny": 50
+                },
+                {
+                  "name": "防霉剂",
+                  "unit": "升",
+                  "unit_price_cny": 40
+                }
+              ],
+              "precautions": [
+                "禁止使用强酸强碱清洗石材",
+                "清洗后需充分干燥",
+                "室外作业需避开大风天气"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "干燥与防护",
+              "details": "自然干燥或辅助风干；待完全干燥后施打石材防护剂（防水/防污型）",
+              "duration_hours": 1,
+              "tools": [
+                "喷壶",
+                "毛刷"
+              ],
+              "materials": {
+                "name": "石材防护剂",
+                "spec": "渗透型，不改变石材外观",
+                "unit": "升",
+                "unit_price_cny": 80
+              },
+              "precautions": [
+                "防护剂需与石材类型匹配",
+                "防护后需养护24h以上"
+              ]
+            }
+          ],
+          "total_cost_per_sqm_cny": 85,
+          "labor_cost_per_sqm_cny": 40,
+          "material_cost_per_sqm_cny": 35,
+          "equipment_cost_per_sqm_cny": 10,
+          "quality_standards": [
+            "GB/T 21086-2007 建筑幕墙",
+            "JGJ 133-2001 金属与石材幕墙工程技术规范"
+          ],
+          "safety_requirements": [
+            "清洗剂需避免接触皮肤和眼睛",
+            "高空清洗需佩戴安全带",
+            "严禁使用强酸强碱，防止石材损伤"
+          ],
+          "difficulty": "中",
+          "ai_notes": "石材清洗关键在于先诊断污染类型，再选对应清洗剂。错误清洗剂可能永久损伤石材。"
+        },
+        {
+          "recordId": 10,
+          "location": "10-30F 东立面 第15-28层",
+          "severity": "moderate",
+          "category": "石材/金属板类维修",
+          "id": "PANEL-001",
+          "name": "石材泛碱与污染清洗",
+          "applicable_damages": [
+            "石材泛碱",
+            "石材污染",
+            "石材水斑",
+            "石材锈斑"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "污染类型诊断",
+              "details": "判断污染类型（泛碱/水斑/锈斑/油污/生物污染）；确定污染深度和范围；选择对应清洗方案",
+              "duration_hours": 0.5,
+              "tools": [
+                "pH试纸",
+                "放大灯",
+                "拍照记录"
+              ],
+              "precautions": [
+                "不同污染类型需不同清洗剂，不可混用",
+                "先做小样测试，确认无损伤后再大面积施工"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "清洗施工",
+              "details": "泛碱：用中性石材清洗剂+软毛刷清洗，清水冲洗；水斑：专用水斑清除剂处理；锈斑：草酸类除锈剂（谨慎使用，先做试验）；生物污染：稀释漂白水+防霉剂",
+              "duration_hours": 1.5,
+              "tools": [
+                "软毛刷",
+                "喷壶",
+                "海绵",
+                "刮水板",
+                "高压水枪(低压档)"
+              ],
+              "materials": [
+                {
+                  "name": "中性石材清洗剂",
+                  "unit": "升",
+                  "unit_price_cny": 35
+                },
+                {
+                  "name": "水斑清除剂",
+                  "unit": "升",
+                  "unit_price_cny": 65
+                },
+                {
+                  "name": "石材除锈剂",
+                  "unit": "升",
+                  "unit_price_cny": 50
+                },
+                {
+                  "name": "防霉剂",
+                  "unit": "升",
+                  "unit_price_cny": 40
+                }
+              ],
+              "precautions": [
+                "禁止使用强酸强碱清洗石材",
+                "清洗后需充分干燥",
+                "室外作业需避开大风天气"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "干燥与防护",
+              "details": "自然干燥或辅助风干；待完全干燥后施打石材防护剂（防水/防污型）",
+              "duration_hours": 1,
+              "tools": [
+                "喷壶",
+                "毛刷"
+              ],
+              "materials": {
+                "name": "石材防护剂",
+                "spec": "渗透型，不改变石材外观",
+                "unit": "升",
+                "unit_price_cny": 80
+              },
+              "precautions": [
+                "防护剂需与石材类型匹配",
+                "防护后需养护24h以上"
+              ]
+            }
+          ],
+          "total_cost_per_sqm_cny": 85,
+          "labor_cost_per_sqm_cny": 40,
+          "material_cost_per_sqm_cny": 35,
+          "equipment_cost_per_sqm_cny": 10,
+          "quality_standards": [
+            "GB/T 21086-2007 建筑幕墙",
+            "JGJ 133-2001 金属与石材幕墙工程技术规范"
+          ],
+          "safety_requirements": [
+            "清洗剂需避免接触皮肤和眼睛",
+            "高空清洗需佩戴安全带",
+            "严禁使用强酸强碱，防止石材损伤"
+          ],
+          "difficulty": "中",
+          "ai_notes": "石材清洗关键在于先诊断污染类型，再选对应清洗剂。错误清洗剂可能永久损伤石材。"
+        },
+        {
+          "recordId": 12,
+          "location": "1-10F 裙楼 底层商业区周圈",
+          "severity": "moderate",
+          "category": "石材/金属板类维修",
+          "id": "PANEL-001",
+          "name": "石材泛碱与污染清洗",
+          "applicable_damages": [
+            "石材泛碱",
+            "石材污染",
+            "石材水斑",
+            "石材锈斑"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "污染类型诊断",
+              "details": "判断污染类型（泛碱/水斑/锈斑/油污/生物污染）；确定污染深度和范围；选择对应清洗方案",
+              "duration_hours": 0.5,
+              "tools": [
+                "pH试纸",
+                "放大灯",
+                "拍照记录"
+              ],
+              "precautions": [
+                "不同污染类型需不同清洗剂，不可混用",
+                "先做小样测试，确认无损伤后再大面积施工"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "清洗施工",
+              "details": "泛碱：用中性石材清洗剂+软毛刷清洗，清水冲洗；水斑：专用水斑清除剂处理；锈斑：草酸类除锈剂（谨慎使用，先做试验）；生物污染：稀释漂白水+防霉剂",
+              "duration_hours": 1.5,
+              "tools": [
+                "软毛刷",
+                "喷壶",
+                "海绵",
+                "刮水板",
+                "高压水枪(低压档)"
+              ],
+              "materials": [
+                {
+                  "name": "中性石材清洗剂",
+                  "unit": "升",
+                  "unit_price_cny": 35
+                },
+                {
+                  "name": "水斑清除剂",
+                  "unit": "升",
+                  "unit_price_cny": 65
+                },
+                {
+                  "name": "石材除锈剂",
+                  "unit": "升",
+                  "unit_price_cny": 50
+                },
+                {
+                  "name": "防霉剂",
+                  "unit": "升",
+                  "unit_price_cny": 40
+                }
+              ],
+              "precautions": [
+                "禁止使用强酸强碱清洗石材",
+                "清洗后需充分干燥",
+                "室外作业需避开大风天气"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "干燥与防护",
+              "details": "自然干燥或辅助风干；待完全干燥后施打石材防护剂（防水/防污型）",
+              "duration_hours": 1,
+              "tools": [
+                "喷壶",
+                "毛刷"
+              ],
+              "materials": {
+                "name": "石材防护剂",
+                "spec": "渗透型，不改变石材外观",
+                "unit": "升",
+                "unit_price_cny": 80
+              },
+              "precautions": [
+                "防护剂需与石材类型匹配",
+                "防护后需养护24h以上"
+              ]
+            }
+          ],
+          "total_cost_per_sqm_cny": 85,
+          "labor_cost_per_sqm_cny": 40,
+          "material_cost_per_sqm_cny": 35,
+          "equipment_cost_per_sqm_cny": 10,
+          "quality_standards": [
+            "GB/T 21086-2007 建筑幕墙",
+            "JGJ 133-2001 金属与石材幕墙工程技术规范"
+          ],
+          "safety_requirements": [
+            "清洗剂需避免接触皮肤和眼睛",
+            "高空清洗需佩戴安全带",
+            "严禁使用强酸强碱，防止石材损伤"
+          ],
+          "difficulty": "中",
+          "ai_notes": "石材清洗关键在于先诊断污染类型，再选对应清洗剂。错误清洗剂可能永久损伤石材。"
+        }
+      ],
+      "consolidated": [
+        {
+          "recordId": 6,
+          "location": "50-70F 南立面 第55-68层",
+          "severity": "moderate",
+          "category": "石材/金属板类维修",
+          "id": "PANEL-001",
+          "name": "石材泛碱与污染清洗",
+          "applicable_damages": [
+            "石材泛碱",
+            "石材污染",
+            "石材水斑",
+            "石材锈斑"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "污染类型诊断",
+              "details": "判断污染类型（泛碱/水斑/锈斑/油污/生物污染）；确定污染深度和范围；选择对应清洗方案",
+              "duration_hours": 0.5,
+              "tools": [
+                "pH试纸",
+                "放大灯",
+                "拍照记录"
+              ],
+              "precautions": [
+                "不同污染类型需不同清洗剂，不可混用",
+                "先做小样测试，确认无损伤后再大面积施工"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "清洗施工",
+              "details": "泛碱：用中性石材清洗剂+软毛刷清洗，清水冲洗；水斑：专用水斑清除剂处理；锈斑：草酸类除锈剂（谨慎使用，先做试验）；生物污染：稀释漂白水+防霉剂",
+              "duration_hours": 1.5,
+              "tools": [
+                "软毛刷",
+                "喷壶",
+                "海绵",
+                "刮水板",
+                "高压水枪(低压档)"
+              ],
+              "materials": [
+                {
+                  "name": "中性石材清洗剂",
+                  "unit": "升",
+                  "unit_price_cny": 35
+                },
+                {
+                  "name": "水斑清除剂",
+                  "unit": "升",
+                  "unit_price_cny": 65
+                },
+                {
+                  "name": "石材除锈剂",
+                  "unit": "升",
+                  "unit_price_cny": 50
+                },
+                {
+                  "name": "防霉剂",
+                  "unit": "升",
+                  "unit_price_cny": 40
+                }
+              ],
+              "precautions": [
+                "禁止使用强酸强碱清洗石材",
+                "清洗后需充分干燥",
+                "室外作业需避开大风天气"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "干燥与防护",
+              "details": "自然干燥或辅助风干；待完全干燥后施打石材防护剂（防水/防污型）",
+              "duration_hours": 1,
+              "tools": [
+                "喷壶",
+                "毛刷"
+              ],
+              "materials": {
+                "name": "石材防护剂",
+                "spec": "渗透型，不改变石材外观",
+                "unit": "升",
+                "unit_price_cny": 80
+              },
+              "precautions": [
+                "防护剂需与石材类型匹配",
+                "防护后需养护24h以上"
+              ]
+            }
+          ],
+          "total_cost_per_sqm_cny": 85,
+          "labor_cost_per_sqm_cny": 40,
+          "material_cost_per_sqm_cny": 35,
+          "equipment_cost_per_sqm_cny": 10,
+          "quality_standards": [
+            "GB/T 21086-2007 建筑幕墙",
+            "JGJ 133-2001 金属与石材幕墙工程技术规范"
+          ],
+          "safety_requirements": [
+            "清洗剂需避免接触皮肤和眼睛",
+            "高空清洗需佩戴安全带",
+            "严禁使用强酸强碱，防止石材损伤"
+          ],
+          "difficulty": "中",
+          "ai_notes": "石材清洗关键在于先诊断污染类型，再选对应清洗剂。错误清洗剂可能永久损伤石材。",
+          "locations": [
+            "50-70F 南立面 第55-68层",
+            "10-30F 东立面 第15-28层",
+            "1-10F 裙楼 底层商业区周圈"
+          ],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "category": "特殊维修",
+      "methods": [
+        {
+          "recordId": 12,
+          "location": "1-10F 裙楼 底层商业区周圈",
+          "severity": "moderate",
+          "category": "特殊维修",
+          "id": "SPECIAL-003",
+          "name": "幕墙清洗保养",
+          "applicable_damages": [
+            "幕墙积尘",
+            "幕墙污染",
+            "外观老化",
+            "定期保养"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "清洗前检查",
+              "details": "检查幕墙整体状况；记录已有损伤（避免清洗后扯皮）；确认清洗方式（水洗/干洗/化学洗）",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查记录表",
+                "拍照设备"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "清洗作业",
+              "details": "常规积尘：高压水枪（中低压）+中性清洗剂；顽固污染：专用幕墙清洗剂+软毛刷；严禁使用强酸强碱",
+              "duration_hours": 2,
+              "tools": [
+                "高压清洗机",
+                "软毛刷",
+                "伸缩杆",
+                "清洗剂喷壶"
+              ],
+              "materials": [
+                {
+                  "name": "中性幕墙清洗剂",
+                  "unit": "升",
+                  "unit_price_cny": 25
+                },
+                {
+                  "name": "去离子水",
+                  "unit": "吨",
+                  "unit_price_cny": 15
+                }
+              ],
+              "precautions": [
+                "水压不可过高，避免损伤密封胶",
+                "避免水渗入室内",
+                "大风天气禁止作业"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "干燥与检查",
+              "details": "自然干燥或辅助风干；检查清洗效果；复查是否有新增损伤",
+              "duration_hours": 0.5,
+              "tools": [
+                "干布",
+                "检查镜"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "保养建议",
+              "details": "根据检查结果提出保养建议；建议下次清洗时间；报告需修复的损伤",
+              "duration_hours": 0.5,
+              "ai_note": "建议每年清洗1-2次，沿海地区需增加频次"
+            }
+          ],
+          "total_cost_per_sqm_cny": 25,
+          "labor_cost_per_sqm_cny": 15,
+          "material_cost_per_sqm_cny": 5,
+          "equipment_cost_per_sqm_cny": 5,
+          "quality_standards": [
+            "JGJ 168-2009 建筑幕墙清洗维护技术规程"
+          ],
+          "safety_requirements": [
+            "清洗人员需持有高空作业证",
+            "清洗设备需定期安全检查",
+            "下方需设置警戒区域"
+          ],
+          "difficulty": "低",
+          "ai_notes": "幕墙清洗是常规保养服务，但需注意已有损伤的识别和记录，避免纠纷。"
+        }
+      ],
+      "consolidated": [
+        {
+          "recordId": 12,
+          "location": "1-10F 裙楼 底层商业区周圈",
+          "severity": "moderate",
+          "category": "特殊维修",
+          "id": "SPECIAL-003",
+          "name": "幕墙清洗保养",
+          "applicable_damages": [
+            "幕墙积尘",
+            "幕墙污染",
+            "外观老化",
+            "定期保养"
+          ],
+          "process_steps": [
+            {
+              "step": 1,
+              "action": "清洗前检查",
+              "details": "检查幕墙整体状况；记录已有损伤（避免清洗后扯皮）；确认清洗方式（水洗/干洗/化学洗）",
+              "duration_hours": 0.5,
+              "tools": [
+                "检查记录表",
+                "拍照设备"
+              ]
+            },
+            {
+              "step": 2,
+              "action": "清洗作业",
+              "details": "常规积尘：高压水枪（中低压）+中性清洗剂；顽固污染：专用幕墙清洗剂+软毛刷；严禁使用强酸强碱",
+              "duration_hours": 2,
+              "tools": [
+                "高压清洗机",
+                "软毛刷",
+                "伸缩杆",
+                "清洗剂喷壶"
+              ],
+              "materials": [
+                {
+                  "name": "中性幕墙清洗剂",
+                  "unit": "升",
+                  "unit_price_cny": 25
+                },
+                {
+                  "name": "去离子水",
+                  "unit": "吨",
+                  "unit_price_cny": 15
+                }
+              ],
+              "precautions": [
+                "水压不可过高，避免损伤密封胶",
+                "避免水渗入室内",
+                "大风天气禁止作业"
+              ]
+            },
+            {
+              "step": 3,
+              "action": "干燥与检查",
+              "details": "自然干燥或辅助风干；检查清洗效果；复查是否有新增损伤",
+              "duration_hours": 0.5,
+              "tools": [
+                "干布",
+                "检查镜"
+              ]
+            },
+            {
+              "step": 4,
+              "action": "保养建议",
+              "details": "根据检查结果提出保养建议；建议下次清洗时间；报告需修复的损伤",
+              "duration_hours": 0.5,
+              "ai_note": "建议每年清洗1-2次，沿海地区需增加频次"
+            }
+          ],
+          "total_cost_per_sqm_cny": 25,
+          "labor_cost_per_sqm_cny": 15,
+          "material_cost_per_sqm_cny": 5,
+          "equipment_cost_per_sqm_cny": 5,
+          "quality_standards": [
+            "JGJ 168-2009 建筑幕墙清洗维护技术规程"
+          ],
+          "safety_requirements": [
+            "清洗人员需持有高空作业证",
+            "清洗设备需定期安全检查",
+            "下方需设置警戒区域"
+          ],
+          "difficulty": "低",
+          "ai_notes": "幕墙清洗是常规保养服务，但需注意已有损伤的识别和记录，避免纠纷。",
+          "locations": [
+            "1-10F 裙楼 底层商业区周圈"
+          ],
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "schedule": {
+    "totalDays": 30,
+    "phases": [
+      {
+        "phase": "材料采购与准备",
+        "startDay": 1,
+        "endDay": 14,
+        "duration": 14,
+        "methods": [
+          "玻璃及材料下单",
+          "供应商确认",
+          "材料进场检验"
+        ],
+        "description": "玻璃采购周期14天，需提前下单"
+      },
+      {
+        "phase": "结构胶安全类维修",
+        "startDay": 15,
+        "endDay": 16,
+        "duration": 2,
+        "methods": [
+          "结构胶粘结状态检测与评估"
+        ],
+        "description": "结构安全检测与修复，优先处理以防止玻璃坠落风险"
+      },
+      {
+        "phase": "结构与设备类维修",
+        "startDay": 17,
+        "endDay": 18,
+        "duration": 2,
+        "methods": [
+          "幕墙开启扇维修更换",
+          "防雷系统检测与修复"
+        ],
+        "description": "开启扇、防雷系统、龙骨等结构性维修"
+      },
+      {
+        "phase": "玻璃类维修",
+        "startDay": 19,
+        "endDay": 21,
+        "duration": 3,
+        "methods": [
+          "中空玻璃更换",
+          "中空玻璃起雾修复"
+        ],
+        "description": "玻璃更换、起雾修复、镀膜修复"
+      },
+      {
+        "phase": "密封胶类维修",
+        "startDay": 22,
+        "endDay": 23,
+        "duration": 2,
+        "methods": [
+          "外墙硅酮密封胶更换"
+        ],
+        "description": "密封胶清除与重新施打，解决漏水问题"
+      },
+      {
+        "phase": "防火封堵类维修",
+        "startDay": 24,
+        "endDay": 25,
+        "duration": 2,
+        "methods": [
+          "层间防火封堵系统检测与修复"
+        ],
+        "description": "防火封堵系统检测与修复，确保消防安全"
+      },
+      {
+        "phase": "金属框架类维修",
+        "startDay": 26,
+        "endDay": 27,
+        "duration": 2,
+        "methods": [
+          "铝型材表面处理与防腐修复",
+          "连接件/驳接系统维修更换"
+        ],
+        "description": "铝型材防腐、连接件更换、防水修复"
+      },
+      {
+        "phase": "石材/金属板类维修",
+        "startDay": 28,
+        "endDay": 29,
+        "duration": 2,
+        "methods": [
+          "石材泛碱与污染清洗"
+        ],
+        "description": "石材清洗、空鼓修复、金属板涂层翻新"
+      },
+      {
+        "phase": "特殊维修",
+        "startDay": 30,
+        "endDay": 30,
+        "duration": 1,
+        "methods": [
+          "幕墙清洗保养"
+        ],
+        "description": "清洗保养、节能改造、灾后修复"
+      }
+    ]
+  },
+  "materials": {
+    "totalItems": 29,
+    "items": [
+      {
+        "name": "闭孔泡沫棒",
+        "spec": "PE泡沫棒，直径6-20mm可选",
+        "unit": "米",
+        "unitPrice": 3.5,
+        "quantity": 8,
+        "brands": []
+      },
+      {
+        "name": "美纹纸",
+        "spec": "",
+        "unit": "米",
+        "unitPrice": 0.8,
+        "quantity": 8,
+        "brands": []
+      },
+      {
+        "name": "硅酮耐候密封胶",
+        "spec": "中性硅酮，位移能力±25%及以上",
+        "unit": "支 (300ml)",
+        "unitPrice": 28,
+        "quantity": 8,
+        "brands": [
+          "之江",
+          "白云",
+          "安泰",
+          "陶熙(Texaco)",
+          "道康宁"
+        ]
+      },
+      {
+        "name": "脱脂清洗剂",
+        "spec": "",
+        "unit": "升",
+        "unitPrice": 25,
+        "quantity": 3,
+        "brands": []
+      },
+      {
+        "name": "环氧底漆",
+        "spec": "",
+        "unit": "升",
+        "unitPrice": 65,
+        "quantity": 3,
+        "brands": []
+      },
+      {
+        "name": "环氧云铁中间漆",
+        "spec": "",
+        "unit": "升",
+        "unitPrice": 55,
+        "quantity": 3,
+        "brands": []
+      },
+      {
+        "name": "氟碳面漆(PVF2)",
+        "spec": "",
+        "unit": "升",
+        "unitPrice": 120,
+        "quantity": 3,
+        "brands": []
+      },
+      {
+        "name": "中空玻璃",
+        "spec": "原规格匹配",
+        "unit": "块",
+        "unitPrice": 450,
+        "quantity": 3,
+        "brands": []
+      },
+      {
+        "name": "中性硅酮耐候胶",
+        "spec": "",
+        "unit": "支",
+        "unitPrice": 28,
+        "quantity": 3,
+        "brands": []
+      },
+      {
+        "name": "丁基密封胶",
+        "spec": "",
+        "unit": "支",
+        "unitPrice": 25,
+        "quantity": 2,
+        "brands": []
+      },
+      {
+        "name": "耦合剂",
+        "spec": "",
+        "unit": "升",
+        "unitPrice": 40,
+        "quantity": 2,
+        "brands": []
+      },
+      {
+        "name": "实验室检测费",
+        "spec": "",
+        "unit": "组",
+        "unitPrice": 1500,
+        "quantity": 2,
+        "brands": []
+      },
+      {
+        "name": "防火岩棉板",
+        "spec": "A级不燃，密度≥100kg/m³",
+        "unit": "㎡",
+        "unitPrice": 45,
+        "quantity": 2,
+        "brands": []
+      },
+      {
+        "name": "防火封堵板",
+        "spec": "如防火板/防火包",
+        "unit": "㎡",
+        "unitPrice": 80,
+        "quantity": 2,
+        "brands": []
+      },
+      {
+        "name": "承托钢板",
+        "spec": "镀锌钢板，厚度≥1.5mm",
+        "unit": "m",
+        "unitPrice": 25,
+        "quantity": 2,
+        "brands": []
+      },
+      {
+        "name": "防火密封胶",
+        "spec": "A级不燃，耐火极限≥1h",
+        "unit": "支(600ml)",
+        "unitPrice": 60,
+        "quantity": 2,
+        "brands": []
+      },
+      {
+        "name": "不锈钢螺栓(M12)",
+        "spec": "",
+        "unit": "套",
+        "unitPrice": 12,
+        "quantity": 1,
+        "brands": []
+      },
+      {
+        "name": "驳接爪(ZA型)",
+        "spec": "",
+        "unit": "个",
+        "unitPrice": 85,
+        "quantity": 1,
+        "brands": []
+      },
+      {
+        "name": "焊接材料",
+        "spec": "",
+        "unit": "kg",
+        "unitPrice": 35,
+        "quantity": 1,
+        "brands": []
+      },
+      {
+        "name": "中性石材清洗剂",
+        "spec": "",
+        "unit": "升",
+        "unitPrice": 35,
+        "quantity": 3,
+        "brands": []
+      },
+      {
+        "name": "水斑清除剂",
+        "spec": "",
+        "unit": "升",
+        "unitPrice": 65,
+        "quantity": 3,
+        "brands": []
+      },
+      {
+        "name": "石材除锈剂",
+        "spec": "",
+        "unit": "升",
+        "unitPrice": 50,
+        "quantity": 3,
+        "brands": []
+      },
+      {
+        "name": "防霉剂",
+        "spec": "",
+        "unit": "升",
+        "unitPrice": 40,
+        "quantity": 3,
+        "brands": []
+      },
+      {
+        "name": "石材防护剂",
+        "spec": "渗透型，不改变石材外观",
+        "unit": "升",
+        "unitPrice": 80,
+        "quantity": 3,
+        "brands": []
+      },
+      {
+        "name": "开启扇五金套组",
+        "spec": "",
+        "unit": "套",
+        "unitPrice": 180,
+        "quantity": 2,
+        "brands": []
+      },
+      {
+        "name": "EPDM密封条",
+        "spec": "",
+        "unit": "米",
+        "unitPrice": 8,
+        "quantity": 2,
+        "brands": []
+      },
+      {
+        "name": "中性幕墙清洗剂",
+        "spec": "",
+        "unit": "升",
+        "unitPrice": 25,
+        "quantity": 1,
+        "brands": []
+      },
+      {
+        "name": "去离子水",
+        "spec": "",
+        "unit": "吨",
+        "unitPrice": 15,
+        "quantity": 1,
+        "brands": []
+      },
+      {
+        "name": "铜编织带(25×3mm)",
+        "spec": "",
+        "unit": "米",
+        "unitPrice": 35,
+        "quantity": 1,
+        "brands": []
+      }
+    ]
+  },
+  "budget": {
+    "project_info": {
+      "city": "上海",
+      "buildingHeight": 492,
+      "month": 5,
+      "urgencyLevel": "standard"
+    },
+    "pricing_parameters": {
+      "height_tier": {
+        "tier": 4,
+        "name": "特级高空作业",
+        "height_range_m": "100+",
+        "risk_level": "极高",
+        "labor_multiplier": 2.5,
+        "equipment": {
+          "primary": "专业擦窗机/悬吊平台",
+          "rental_per_day_cny": 1000,
+          "setup_fee_cny": 2500,
+          "notes": "需专业超高作业资质，需专项施工方案审批"
+        },
+        "safety_requirements": [
+          "高空作业证+特种作业操作证",
+          "专业防坠系统+救援预案",
+          "设备需有特种设备检测报告",
+          "风速限制≤4级",
+          "需专人地面监护+对讲系统",
+          "必须投保高空作业意外险"
+        ]
+      },
+      "season": {
+        "name": "spring",
+        "labor": 1,
+        "duration": 1
+      },
+      "region_coefficient": 1.05
+    },
+    "procurement": {
+      "has_glass_items": true,
+      "max_procurement_days": 14,
+      "standard_lead_time": 7,
+      "delay_days": 7,
+      "delay_cost": 8400,
+      "urgency_premium": 0,
+      "total_procurement_impact": 8400,
+      "urgency_level": "standard",
+      "assessments": [
+        {
+          "subcategory_id": "GLASS-001",
+          "glass_type": "普通中空玻璃（白玻）",
+          "procurement_cycle": "7-14天",
+          "max_days": 14,
+          "reliability": "中",
+          "urgency_premium": 0,
+          "alternative_measures": [
+            "联系本地中空玻璃加工厂加急排产（加急费10-20%）",
+            "拆用同项目其他区域可替换玻璃（如已拆除的旧玻璃经检测可用）",
+            "临时安装普通单片玻璃+密封处理（仅限非结构部位，需尽快更换）"
+          ]
+        },
+        {
+          "subcategory_id": "GLASS-002",
+          "glass_type": "普通中空玻璃（白玻）",
+          "procurement_cycle": "7-14天",
+          "max_days": 14,
+          "reliability": "中",
+          "urgency_premium": 0,
+          "alternative_measures": [
+            "联系本地中空玻璃加工厂加急排产（加急费10-20%）",
+            "拆用同项目其他区域可替换玻璃（如已拆除的旧玻璃经检测可用）",
+            "临时安装普通单片玻璃+密封处理（仅限非结构部位，需尽快更换）"
+          ]
+        }
+      ],
+      "risk_factors": [
+        {
+          "factor": "尺寸非标",
+          "impact": "周期延长50-100%",
+          "mitigation": "尽可能在设计阶段采用标准板尺寸；维修时测量精确到±2mm"
+        },
+        {
+          "factor": "颜色/膜系匹配",
+          "impact": "Low-E膜不同批次可能存在色差",
+          "mitigation": "要求厂家提供同批次产品；大面积更换时整面更换避免色差"
+        },
+        {
+          "factor": "节假日停工",
+          "impact": "春节前后工厂停工15-30天",
+          "mitigation": "年前提前30天下单；合同中约定节假日顺延条款"
+        },
+        {
+          "factor": "环保限产",
+          "impact": "北方采暖季（11月-次年3月）玻璃厂可能限产",
+          "mitigation": "选择南方厂家；提前锁定产能"
+        },
+        {
+          "factor": "物流运输",
+          "impact": "超大板玻璃需专车运输，偏远地区运费高",
+          "mitigation": "选择就近厂家；提前规划运输路线（限高/限宽）"
+        },
+        {
+          "factor": "原材料涨价",
+          "impact": "纯碱、石英砂价格波动影响玻璃价格",
+          "mitigation": "合同中约定价格调整机制；提前锁定价格"
+        }
+      ]
+    },
+    "items": [
+      {
+        "subcategory_id": "SEAL-001",
+        "subcategory_name": "外墙硅酮密封胶更换",
+        "quantity": 1538,
+        "unit": "m",
+        "base_cost": 30,
+        "labor_cost": 18,
+        "material_cost": 12,
+        "equipment_cost": 0,
+        "height_multiplier": 2.5,
+        "season_multiplier": 1,
+        "adjusted_labor": 45,
+        "direct_cost": 57,
+        "subtotal": 87666,
+        "region_coefficient": 1.05,
+        "subtotal_with_region": 92049.3
+      },
+      {
+        "subcategory_id": "FRAME-001",
+        "subcategory_name": "铝型材表面处理与防腐修复",
+        "quantity": 6,
+        "unit": "㎡",
+        "base_cost": 110,
+        "labor_cost": 65,
+        "material_cost": 45,
+        "equipment_cost": 0,
+        "height_multiplier": 2.5,
+        "season_multiplier": 1,
+        "adjusted_labor": 162.5,
+        "direct_cost": 207.5,
+        "subtotal": 1245,
+        "region_coefficient": 1.05,
+        "subtotal_with_region": 1307.25
+      },
+      {
+        "subcategory_id": "GLASS-001",
+        "subcategory_name": "中空玻璃更换",
+        "quantity": 22,
+        "unit": "块/扇",
+        "base_cost": 690,
+        "labor_cost": 240,
+        "material_cost": 450,
+        "equipment_cost": 0,
+        "height_multiplier": 2.5,
+        "season_multiplier": 1,
+        "adjusted_labor": 600,
+        "direct_cost": 1050,
+        "subtotal": 23100,
+        "region_coefficient": 1.05,
+        "subtotal_with_region": 24255
+      },
+      {
+        "subcategory_id": "GLASS-002",
+        "subcategory_name": "中空玻璃起雾修复",
+        "quantity": 2,
+        "unit": "块/扇",
+        "base_cost": 150,
+        "labor_cost": 100,
+        "material_cost": 50,
+        "equipment_cost": 0,
+        "height_multiplier": 2.5,
+        "season_multiplier": 1,
+        "adjusted_labor": 250,
+        "direct_cost": 300,
+        "subtotal": 600,
+        "region_coefficient": 1.05,
+        "subtotal_with_region": 630
+      },
+      {
+        "subcategory_id": "STRUCT-SEAL-001",
+        "subcategory_name": "结构胶粘结状态检测与评估",
+        "quantity": 13,
+        "unit": "处",
+        "base_cost": 350,
+        "labor_cost": 200,
+        "material_cost": 50,
+        "equipment_cost": 100,
+        "height_multiplier": 2.5,
+        "season_multiplier": 1,
+        "adjusted_labor": 500,
+        "direct_cost": 650,
+        "subtotal": 8450,
+        "region_coefficient": 1.05,
+        "subtotal_with_region": 8872.5
+      },
+      {
+        "subcategory_id": "FIRE-001",
+        "subcategory_name": "层间防火封堵系统检测与修复",
+        "quantity": 353,
+        "unit": "m",
+        "base_cost": 280,
+        "labor_cost": 120,
+        "material_cost": 100,
+        "equipment_cost": 60,
+        "height_multiplier": 2.5,
+        "season_multiplier": 1,
+        "adjusted_labor": 300,
+        "direct_cost": 460,
+        "subtotal": 162380,
+        "region_coefficient": 1.05,
+        "subtotal_with_region": 170499
+      },
+      {
+        "subcategory_id": "FRAME-002",
+        "subcategory_name": "连接件/驳接系统维修更换",
+        "quantity": 1,
+        "unit": "处",
+        "base_cost": 0,
+        "labor_cost": 0,
+        "material_cost": 0,
+        "equipment_cost": 0,
+        "height_multiplier": 2.5,
+        "season_multiplier": 1,
+        "adjusted_labor": 0,
+        "direct_cost": 0,
+        "subtotal": 0,
+        "region_coefficient": 1.05,
+        "subtotal_with_region": 0
+      },
+      {
+        "subcategory_id": "PANEL-001",
+        "subcategory_name": "石材泛碱与污染清洗",
+        "quantity": 6,
+        "unit": "㎡",
+        "base_cost": 85,
+        "labor_cost": 40,
+        "material_cost": 35,
+        "equipment_cost": 10,
+        "height_multiplier": 2.5,
+        "season_multiplier": 1,
+        "adjusted_labor": 100,
+        "direct_cost": 145,
+        "subtotal": 870,
+        "region_coefficient": 1.05,
+        "subtotal_with_region": 913.5
+      },
+      {
+        "subcategory_id": "STRUCT-001",
+        "subcategory_name": "幕墙开启扇维修更换",
+        "quantity": 2,
+        "unit": "处",
+        "base_cost": 220,
+        "labor_cost": 0,
+        "material_cost": 0,
+        "equipment_cost": 0,
+        "height_multiplier": 2.5,
+        "season_multiplier": 1,
+        "adjusted_labor": 0,
+        "direct_cost": 220,
+        "subtotal": 440,
+        "region_coefficient": 1.05,
+        "subtotal_with_region": 462
+      },
+      {
+        "subcategory_id": "SPECIAL-003",
+        "subcategory_name": "幕墙清洗保养",
+        "quantity": 2,
+        "unit": "㎡",
+        "base_cost": 25,
+        "labor_cost": 15,
+        "material_cost": 5,
+        "equipment_cost": 5,
+        "height_multiplier": 2.5,
+        "season_multiplier": 1,
+        "adjusted_labor": 37.5,
+        "direct_cost": 47.5,
+        "subtotal": 95,
+        "region_coefficient": 1.05,
+        "subtotal_with_region": 99.75
+      },
+      {
+        "subcategory_id": "STRUCT-002",
+        "subcategory_name": "防雷系统检测与修复",
+        "quantity": 50,
+        "unit": "处",
+        "base_cost": 0,
+        "labor_cost": 0,
+        "material_cost": 0,
+        "equipment_cost": 0,
+        "height_multiplier": 2.5,
+        "season_multiplier": 1,
+        "adjusted_labor": 0,
+        "direct_cost": 0,
+        "subtotal": 0,
+        "region_coefficient": 1.05,
+        "subtotal_with_region": 0
+      }
+    ],
+    "summary": {
+      "total_direct_cost": 299088,
+      "insurance": {
+        "high_altitude": 91500,
+        "third_party": 897,
+        "total": 92397
+      },
+      "temporary_facilities": 4486,
+      "management_fee": 23927,
+      "profit": 35891,
+      "procurement_impact": 8400,
+      "subtotal_before_tax": 464190,
+      "tax": 41777,
+      "grand_total": 505967
+    }
+  },
+  "envAssessment": {
+    "assessed": true,
+    "buildingHeight": 492,
+    "modules": [
+      {
+        "module": "高空作业设备可达性",
+        "recommendation": "自带擦窗机为主，特种吊篮/专业高空作业团队",
+        "risk_level": "高"
+      }
+    ]
+  },
+  "qualityStandards": [
+    "GB/T 14683-2017 硅酮和改性硅酮建筑密封胶",
+    "JGJ/T 235-2011 建筑幕墙工程施工质量验收规范",
+    "JC/T 881-2017 混凝土建筑接缝用密封胶",
+    "GB/T 5237.1-2017 铝合金建筑型材",
+    "AAMA 2605 高性能涂层规范",
+    "JGJ/T 139-2020 铝合金幕墙工程",
+    "GB/T 21086-2007 建筑幕墙",
+    "JGJ 102-2003 玻璃幕墙工程技术规范",
+    "GB 16776-2005 建筑用硅酮结构密封胶",
+    "T/CECS 669-2020 建筑幕墙结构密封胶拉拔试验方法",
+    "GB 23864-2009 防火封堵材料",
+    "GB 50016-2014 建筑设计防火规范",
+    "GB/T 9978 建筑构件耐火试验方法",
+    "JGJ 102-2003 玻璃幕墙工程技术规范（防火条款）",
+    "GB 50661-2011 钢结构焊接规范",
+    "JGJ 133-2001 金属与石材幕墙工程技术规范",
+    "JGJ 168-2009 建筑幕墙清洗维护技术规程",
+    "GB 50057-2010 建筑物防雷设计规范",
+    "JGJ/T 166-2016 建筑幕墙防雷技术规程"
+  ],
+  "safetyRequirements": [
+    "高空作业必须佩戴安全带",
+    "使用吊篮/升降机需持证操作",
+    "恶劣天气停止施工",
+    "检测人员需持有幕墙检测相关资质",
+    "高空检测必须佩戴双钩安全带",
+    "C级危险区域需设置警戒线并立即报告",
+    "检测报告需由注册工程师签字",
+    "施工人员需了解防火材料特性",
+    "防火材料必须为A级不燃材料",
+    "施工后必须通过消防检测",
+    "检测报告需存档备查",
+    "清洗剂需避免接触皮肤和眼睛",
+    "高空清洗需佩戴安全带",
+    "严禁使用强酸强碱，防止石材损伤",
+    "清洗人员需持有高空作业证",
+    "清洗设备需定期安全检查",
+    "下方需设置警戒区域"
+  ]
+}
