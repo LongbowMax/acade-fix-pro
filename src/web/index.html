@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FacadeFix Pro — 幕墙维修智能方案平台</title>
+<script src="damage-db.js"></script>
 <style>
-/* ===== Design Tokens ===== */
 :root {
   --bg-deep: #0f172a;
   --bg-surface: #1e293b;
@@ -19,13 +19,12 @@
   --accent-glow: rgba(245, 158, 11, 0.25);
   --success: #10b981;
   --danger: #ef4444;
+  --warning: #f59e0b;
   --border: #334155;
   --radius: 12px;
   --shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
   --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
-/* ===== Reset & Base ===== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
@@ -36,8 +35,6 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
-
-/* ===== Background Pattern ===== */
 body::before {
   content: "";
   position: fixed; inset: 0; z-index: -1;
@@ -46,15 +43,7 @@ body::before {
     radial-gradient(ellipse at 80% 80%, rgba(16,185,129,0.04) 0%, transparent 50%);
   pointer-events: none;
 }
-
-/* ===== Typography ===== */
-h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
-h2 { font-size: clamp(1.25rem, 3vw, 1.75rem); font-weight: 600; }
-h3 { font-size: 1.125rem; font-weight: 600; }
-.label { font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); }
-
-/* ===== Layout ===== */
-.container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
+.container { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem; }
 header {
   display: flex; align-items: center; gap: 1rem;
   padding-bottom: 2rem; margin-bottom: 2rem;
@@ -67,16 +56,16 @@ header {
   font-size: 1.5rem; font-weight: 700;
   box-shadow: 0 0 24px var(--accent-glow);
 }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; }
 .tagline { color: var(--text-muted); font-size: 0.95rem; margin-top: 0.25rem; }
 
-/* ===== Grid ===== */
-.grid-2 { display: grid; gap: 1.5rem; }
-@media (min-width: 768px) {
-  .grid-2 { grid-template-columns: 1fr 1fr; }
+/* Grid Layout */
+.main-grid { display: grid; gap: 1.5rem; }
+@media (min-width: 1024px) {
+  .main-grid { grid-template-columns: 1fr 380px; }
 }
-.grid-3 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 
-/* ===== Cards ===== */
+/* Cards */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -84,13 +73,13 @@ header {
   padding: 1.5rem;
   transition: var(--transition);
 }
-.card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .card-title {
   display: flex; align-items: center; gap: 0.5rem;
   color: var(--accent); font-weight: 600; margin-bottom: 1.25rem;
+  font-size: 1.1rem;
 }
 
-/* ===== Forms ===== */
+/* Forms */
 .form-group { margin-bottom: 1.25rem; }
 .form-group:last-child { margin-bottom: 0; }
 label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; color: var(--text-secondary); font-weight: 500; }
@@ -112,68 +101,102 @@ input:focus, select:focus, textarea:focus {
 input::placeholder, textarea::placeholder { color: var(--text-muted); }
 select option { background: var(--bg-surface); color: var(--text-primary); }
 
-/* ===== Inspection Record System ===== */
-.inspection-tabs {
-  display: flex; gap: 0.5rem; margin-bottom: 1rem;
-}
-.inspection-tab {
-  padding: 0.5rem 1rem; border-radius: 8px;
-  background: var(--bg-input); border: 1px solid var(--border);
-  color: var(--text-secondary); font-size: 0.875rem; cursor: pointer;
-  transition: var(--transition);
-}
-.inspection-tab.active {
-  background: var(--accent); color: #fff; border-color: var(--accent);
+/* Compact grid for basic info */
+.grid-2 { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+.grid-3 { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 768px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
 }
 
-/* Quick facade grid */
-.facade-grid {
-  display: grid;
-  grid-template-columns: auto repeat(4, 1fr);
-  gap: 2px;
-  background: var(--border);
-  border-radius: 8px;
+/* ===== DAMAGE SELECTION ===== */
+.damage-category {
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   overflow: hidden;
-  margin-bottom: 1rem;
 }
-.facade-label {
-  background: var(--bg-surface);
-  padding: 0.5rem;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  display: grid; place-items: center;
-}
-.facade-cell {
-  background: var(--bg-input);
-  min-height: 40px;
+.damage-category-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: rgba(245,158,11,0.08);
   cursor: pointer;
   transition: var(--transition);
-  position: relative;
 }
-.facade-cell:hover { background: rgba(245,158,11,0.15); }
-.facade-cell.has-issue { background: rgba(239,68,68,0.2); }
-.facade-cell.has-issue::after {
-  content: '!'; position: absolute; top: 2px; right: 4px;
-  color: var(--danger); font-size: 0.7rem; font-weight: 700;
+.damage-category-header:hover { background: rgba(245,158,11,0.15); }
+.damage-category-header.collapsed { background: var(--bg-input); }
+.damage-category-title {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-weight: 600; font-size: 0.9rem;
 }
-.facade-cell.selected { background: var(--accent); }
+.damage-category-count {
+  font-size: 0.75rem; color: var(--text-muted);
+  background: var(--bg-surface); padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+.damage-category-body {
+  padding: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.5rem;
+}
+.damage-category-body.collapsed { display: none; }
 
-/* Inspection record list */
-.inspection-list { display: flex; flex-direction: column; gap: 0.75rem; }
-.inspection-item {
+.damage-item {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.85rem;
+}
+.damage-item:hover { border-color: var(--accent); }
+.damage-item.selected {
+  border-color: var(--accent);
+  background: rgba(245,158,11,0.1);
+}
+.damage-item input[type="checkbox"] {
+  width: 18px; height: 18px; flex-shrink: 0;
+  accent-color: var(--accent);
+}
+.damage-item-info { flex: 1; min-width: 0; }
+.damage-item-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.damage-item-meta { font-size: 0.75rem; color: var(--text-muted); }
+
+/* Quantity input for selected damage */
+.damage-qty-row {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: rgba(245,158,11,0.05);
+  border-radius: 6px;
+  margin-top: 0.25rem;
+}
+.damage-qty-row input {
+  width: 80px; padding: 0.3rem 0.5rem;
+  font-size: 0.85rem; text-align: right;
+}
+.damage-qty-row .unit-label {
+  font-size: 0.8rem; color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ===== INSPECTION RECORDS ===== */
+.record-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.record-item {
   background: var(--bg-input);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 1rem;
   transition: var(--transition);
 }
-.inspection-item:hover { border-color: var(--accent); }
-.inspection-header {
+.record-item:hover { border-color: var(--accent); }
+.record-header {
   display: flex; justify-content: space-between; align-items: flex-start;
   margin-bottom: 0.75rem;
 }
-.inspection-location {
-  display: flex; gap: 0.5rem; flex-wrap: wrap;
+.record-location-tags {
+  display: flex; gap: 0.4rem; flex-wrap: wrap;
 }
 .location-tag {
   background: rgba(59,130,246,0.15); color: #60a5fa;
@@ -184,40 +207,35 @@ select option { background: var(--bg-surface); color: var(--text-primary); }
   padding: 0.2rem 0.6rem; border-radius: 4px;
   font-size: 0.75rem; font-weight: 600;
 }
-.severity-minor { background: rgba(16,185,129,0.15); color: var(--success); }
-.severity-moderate { background: rgba(245,158,11,0.15); color: var(--accent); }
-.severity-severe { background: rgba(239,68,68,0.15); color: var(--danger); }
-.severity-critical { background: rgba(220,38,38,0.25); color: #fca5a5; }
+.sev-minor { background: rgba(16,185,129,0.15); color: var(--success); }
+.sev-moderate { background: rgba(245,158,11,0.15); color: var(--accent); }
+.sev-severe { background: rgba(239,68,68,0.15); color: var(--danger); }
+.sev-critical { background: rgba(220,38,38,0.25); color: #fca5a5; }
 
-.inspection-body {
-  display: grid; grid-template-columns: 1fr auto; gap: 1rem;
-  align-items: start;
+.record-damages { margin-bottom: 0.5rem; }
+.record-damage-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
 }
-.inspection-damages {
-  display: flex; flex-wrap: wrap; gap: 0.4rem;
+.record-damage-row:last-child { border-bottom: none; }
+.record-damage-name { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.record-damage-qty { font-size: 0.8rem; color: var(--text-muted); }
+
+.record-note {
+  font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;
+  padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.05);
 }
-.damage-tag {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  padding: 0.25rem 0.6rem;
-  border-radius: 4px;
-  font-size: 0.8rem;
+.record-actions {
+  display: flex; justify-content: flex-end; gap: 0.5rem;
+  margin-top: 0.75rem;
 }
-.inspection-meta {
-  text-align: right;
+.record-actions button {
+  background: transparent; border: none; cursor: pointer;
   font-size: 0.8rem; color: var(--text-muted);
 }
-.inspection-photos {
-  display: flex; gap: 0.5rem; margin-top: 0.75rem;
-}
-.photo-thumb {
-  width: 48px; height: 48px; border-radius: 6px;
-  background: var(--bg-surface); border: 1px solid var(--border);
-  display: grid; place-items: center; font-size: 1.2rem;
-  cursor: pointer;
-}
+.record-actions button:hover { color: var(--accent); }
 
-/* Add record button */
+/* Add Record Button */
 .btn-add {
   display: flex; align-items: center; justify-content: center; gap: 0.5rem;
   width: 100%; padding: 0.75rem;
@@ -228,103 +246,7 @@ select option { background: var(--bg-surface); color: var(--text-primary); }
 }
 .btn-add:hover { border-color: var(--accent); color: var(--accent); }
 
-/* Modal */
-.modal-overlay {
-  display: none; position: fixed; inset: 0; z-index: 200;
-  background: rgba(15,23,42,0.85); backdrop-filter: blur(4px);
-  place-items: center; padding: 1rem;
-}
-.modal-overlay.active { display: grid; }
-.modal {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  width: 100%; max-width: 560px;
-  max-height: 90vh; overflow-y: auto;
-  padding: 1.5rem;
-}
-.modal-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.25rem; }
-.modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
-.modal-damage-select {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem;
-}
-.modal-damage-option {
-  padding: 0.5rem; border-radius: 6px;
-  background: var(--bg-input); border: 1px solid var(--border);
-  font-size: 0.85rem; cursor: pointer; transition: var(--transition);
-}
-.modal-damage-option:hover { border-color: var(--accent); }
-.modal-damage-option.selected {
-  background: rgba(245,158,11,0.15); border-color: var(--accent); color: var(--accent);
-}
-.modal-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
-.modal-actions .btn { flex: 1; }
-.btn-secondary {
-  background: var(--bg-input); color: var(--text-primary);
-  border: 1px solid var(--border);
-}
-.btn-secondary:hover { background: var(--bg-surface); }
-
-/* ===== Koudai Search ===== */
-.koudai-search { position: relative; margin-bottom: 1.5rem; }
-.koudai-search-input {
-  width: 100%; padding: 0.875rem 1rem 0.875rem 2.5rem;
-  background: var(--bg-input); border: 1px solid var(--border);
-  border-radius: 10px; color: var(--text-primary); font-size: 1rem;
-  transition: var(--transition); outline: none;
-}
-.koudai-search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
-.koudai-search-icon { position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
-.koudai-dropdown {
-  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 50;
-  background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: 10px; max-height: 320px; overflow-y: auto;
-  box-shadow: var(--shadow); display: none;
-}
-.koudai-dropdown.active { display: block; }
-.koudai-item {
-  padding: 0.875rem 1rem; cursor: pointer; transition: var(--transition);
-  border-bottom: 1px solid var(--border);
-}
-.koudai-item:last-child { border-bottom: none; }
-.koudai-item:hover { background: rgba(245,158,11,0.08); }
-.koudai-item-name { font-weight: 600; font-size: 0.95rem; }
-.koudai-item-addr { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
-.koudai-item-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
-.koudai-badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.7rem; margin-right: 0.4rem; }
-.koudai-badge-area { background: rgba(16,185,129,0.15); color: var(--success); }
-.koudai-badge-height { background: rgba(59,130,246,0.15); color: #60a5fa; }
-.koudai-badge-year { background: rgba(245,158,11,0.15); color: var(--accent); }
-.koudai-loading { padding: 1rem; text-align: center; color: var(--text-muted); }
-.koudai-empty { padding: 1.5rem; text-align: center; color: var(--text-muted); }
-
-/* ===== Photo Upload ===== */
-.upload-zone {
-  border: 2px dashed var(--border);
-  border-radius: var(--radius);
-  padding: 2rem;
-  text-align: center;
-  cursor: pointer;
-  transition: var(--transition);
-  color: var(--text-muted);
-}
-.upload-zone:hover { border-color: var(--accent); color: var(--text-primary); }
-.upload-zone .icon { font-size: 2rem; margin-bottom: 0.5rem; }
-.preview-grid {
-  display: grid; gap: 0.75rem;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  margin-top: 1rem;
-}
-.preview-thumb {
-  aspect-ratio: 1;
-  border-radius: 8px;
-  background: var(--bg-input);
-  display: grid; place-items: center;
-  font-size: 2rem; color: var(--text-muted);
-  border: 1px solid var(--border);
-}
-
-/* ===== Buttons ===== */
+/* Buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   padding: 0.875rem 2rem;
@@ -337,52 +259,57 @@ select option { background: var(--bg-surface); color: var(--text-primary); }
   color: #fff;
   box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
 }
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5);
-}
-.btn-primary:active { transform: translateY(0); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5); }
 .btn-block { width: 100%; }
+.btn-secondary {
+  background: var(--bg-input); color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+.btn-sm { padding: 0.5rem 1rem; font-size: 0.85rem; }
 
-/* ===== Quote Preview ===== */
+/* Modal */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(15,23,42,0.9); backdrop-filter: blur(6px);
+  place-items: start center; padding: 2rem 1rem;
+  overflow-y: auto;
+}
+.modal-overlay.active { display: grid; }
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%; max-width: 800px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+.modal-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.25rem; }
+.modal-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; justify-content: flex-end; }
+
+/* Quote Panel */
 .quote-panel {
   position: sticky; top: 2rem;
-  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
 }
-.quote-summary {
-  display: flex; flex-direction: column; gap: 0.75rem;
-}
+.quote-summary { display: flex; flex-direction: column; gap: 0.5rem; }
 .quote-row {
   display: flex; justify-content: space-between;
-  font-size: 0.9rem; color: var(--text-secondary);
+  font-size: 0.85rem; color: var(--text-secondary);
+  padding: 0.35rem 0;
 }
 .quote-row.total {
-  padding-top: 1rem; margin-top: 0.5rem;
+  padding-top: 0.75rem; margin-top: 0.5rem;
   border-top: 2px solid var(--border);
-  font-size: 1.25rem; font-weight: 700; color: var(--accent);
+  font-size: 1.1rem; font-weight: 700; color: var(--accent);
 }
-.quote-breakdown {
-  margin-top: 1rem; padding-top: 1rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.8rem; color: var(--text-muted);
+.quote-grand {
+  font-size: 1.5rem; font-weight: 800; color: var(--accent);
+  text-align: center; padding: 1rem 0;
 }
 
-/* ===== Animations ===== */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.card { animation: fadeIn 0.4s ease both; }
-.card:nth-child(1) { animation-delay: 0.05s; }
-.card:nth-child(2) { animation-delay: 0.1s; }
-.card:nth-child(3) { animation-delay: 0.15s; }
-
-/* ===== Loading ===== */
+/* Loading */
 .loading {
-  display: none;
-  position: fixed; inset: 0; z-index: 100;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(4px);
+  display: none; position: fixed; inset: 0; z-index: 100;
+  background: rgba(15, 23, 42, 0.9);
   place-items: center;
 }
 .loading.active { display: grid; }
@@ -394,13 +321,53 @@ select option { background: var(--bg-surface); color: var(--text-primary); }
   animation: spin 1s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-.loading-text { margin-top: 1rem; color: var(--text-secondary); }
 
-/* ===== Footer ===== */
-footer {
-  text-align: center; padding: 3rem 0 1rem;
-  color: var(--text-muted); font-size: 0.85rem;
+/* Photo upload */
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-muted);
+  font-size: 0.9rem;
 }
+.upload-zone:hover { border-color: var(--accent); color: var(--text-primary); }
+
+/* Koudai Search */
+.koudai-search { position: relative; margin-bottom: 1.5rem; }
+.koudai-search-input {
+  width: 100%; padding: 0.875rem 1rem 0.875rem 2.5rem;
+  background: var(--bg-input); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text-primary); font-size: 1rem;
+  outline: none;
+}
+.koudai-search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.koudai-search-icon { position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+.koudai-dropdown {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 50;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 10px; max-height: 320px; overflow-y: auto;
+  box-shadow: var(--shadow); display: none;
+}
+.koudai-dropdown.active { display: block; }
+.koudai-item { padding: 0.875rem 1rem; cursor: pointer; border-bottom: 1px solid var(--border); }
+.koudai-item:last-child { border-bottom: none; }
+.koudai-item:hover { background: rgba(245,158,11,0.08); }
+.koudai-item-name { font-weight: 600; }
+.koudai-item-addr { font-size: 0.8rem; color: var(--text-muted); }
+.koudai-item-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+.koudai-badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.7rem; margin-right: 0.4rem; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card { animation: fadeIn 0.4s ease both; }
+
+footer { text-align: center; padding: 3rem 0 1rem; color: var(--text-muted); font-size: 0.85rem; }
 </style>
 </head>
 <body>
@@ -408,7 +375,7 @@ footer {
 <div class="loading" id="loading">
   <div style="text-align:center">
     <div class="spinner"></div>
-    <div class="loading-text">AI 正在分析病害并生成方案…</div>
+    <div style="margin-top:1rem;color:var(--text-secondary)">AI 正在分析病害并生成方案…</div>
   </div>
 </div>
 
@@ -418,579 +385,474 @@ footer {
     <div class="logo">🛡</div>
     <div>
       <h1>FacadeFix Pro</h1>
-      <div class="tagline">幕墙维修智能方案平台 — 录入项目信息，AI 自动生成维修方案与精细化报价</div>
+      <div class="tagline">幕墙维修智能方案平台 — 全工艺工法覆盖，精细化工程量录入</div>
     </div>
   </header>
 
-  <form id="projectForm" onsubmit="return false;">
-    <div class="grid-2">
+  <div class="main-grid">
 
-      <!-- LEFT: Project Info & Damages -->
-      <div style="display:flex;flex-direction:column;gap:1.5rem">
+    <!-- LEFT: Project Info & Damage Entry -->
+    <div style="display:flex;flex-direction:column;gap:1.5rem">
 
-        <!-- Basic Info -->
-        <section class="card" style="animation-delay:0.05s">
-          <div class="card-title">📋 项目基本信息</div>
+      <!-- Basic Info -->
+      <section class="card" style="animation-delay:0.05s">
+        <div class="card-title">📋 项目基本信息</div>
 
-          <!-- 口袋幕墙搜索 -->
-          <div class="koudai-search">
-            <div class="koudai-search-icon">🔍</div>
-            <input type="text" class="koudai-search-input" id="koudaiSearch"
-                   placeholder="搜索口袋幕墙数据库（建筑名称 / 地址 / 区域）..."
-                   autocomplete="off">
-            <div class="koudai-dropdown" id="koudaiDropdown">
-              <div class="koudai-loading">输入至少2个字符开始搜索...</div>
-            </div>
+        <div class="koudai-search">
+          <div class="koudai-search-icon">🔍</div>
+          <input type="text" class="koudai-search-input" id="koudaiSearch"
+                 placeholder="搜索口袋幕墙数据库（建筑名称 / 地址 / 区域）..." autocomplete="off">
+          <div class="koudai-dropdown" id="koudaiDropdown"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>项目名称</label>
+            <input type="text" id="projectName" placeholder="如：环球金融中心幕墙维修">
           </div>
-
-          <div class="grid-2">
-            <div class="form-group">
-              <label for="projectName">项目名称</label>
-              <input type="text" id="projectName" placeholder="如：华融大厦幕墙维修" value="">
-            </div>
-            <div class="form-group">
-              <label for="clientName">业主单位</label>
-              <input type="text" id="clientName" placeholder="如：华融置业有限公司">
-            </div>
-            <div class="form-group">
-              <label for="city">所在城市</label>
-              <select id="city">
-                <option value="北京" selected>北京</option>
-                <option value="上海">上海</option>
-                <option value="广州">广州</option>
-                <option value="深圳">深圳</option>
-                <option value="杭州">杭州</option>
-                <option value="南京">南京</option>
-                <option value="成都">成都</option>
-                <option value="重庆">重庆</option>
-                <option value="武汉">武汉</option>
-                <option value="西安">西安</option>
-                <option value="其他城市">其他城市</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="buildingHeight">建筑高度 (m)</label>
-              <input type="number" id="buildingHeight" placeholder="如：120" value="120" min="2">
-            </div>
-            <div class="form-group">
-              <label for="curtainArea">幕墙面积 (㎡)</label>
-              <input type="number" id="curtainArea" placeholder="如：18000" value="18000">
-            </div>
-            <div class="form-group">
-              <label for="curtainType">幕墙类型</label>
-              <select id="curtainType">
-                <option value="隐框玻璃幕墙">隐框玻璃幕墙</option>
-                <option value="半隐框玻璃幕墙">半隐框玻璃幕墙</option>
-                <option value="明框玻璃幕墙" selected>明框玻璃幕墙</option>
-                <option value="点式玻璃幕墙">点式玻璃幕墙</option>
-                <option value="石材幕墙">石材幕墙</option>
-                <option value="金属板幕墙">金属板幕墙</option>
-                <option value="组合幕墙">组合幕墙</option>
-              </select>
-            </div>
+          <div class="form-group">
+            <label>业主单位</label>
+            <input type="text" id="clientName" placeholder="如：上海环球金融中心有限公司">
           </div>
-          <div class="form-group" style="margin-top:1rem">
-            <label for="buildingAge">建筑竣工年份</label>
-            <input type="number" id="buildingAge" placeholder="如：2008" value="2008" min="1970">
+          <div class="form-group">
+            <label>所在城市</label>
+            <select id="city">
+              <option value="北京">北京</option>
+              <option value="上海" selected>上海</option>
+              <option value="广州">广州</option>
+              <option value="深圳">深圳</option>
+              <option value="杭州">杭州</option>
+              <option value="南京">南京</option>
+              <option value="成都">成都</option>
+              <option value="重庆">重庆</option>
+              <option value="武汉">武汉</option>
+              <option value="西安">西安</option>
+            </select>
           </div>
-        </section>
-
-        <!-- Damage Assessment -->
-        <section class="card" style="animation-delay:0.1s">
-          <div class="card-title">🔍 现场病害勘查</div>
-
-          <div class="inspection-tabs">
-            <div class="inspection-tab active" onclick="switchTab('scan')" id="tab-scan">📐 快速扫描</div>
-            <div class="inspection-tab" onclick="switchTab('records')" id="tab-records">📋 详细记录 <span id="recordCount" style="opacity:0.7">(0)</span></div>
+          <div class="form-group">
+            <label>建筑高度 (m)</label>
+            <input type="number" id="buildingHeight" placeholder="如：492" value="492">
           </div>
-
-          <!-- Quick Scan View -->
-          <div id="view-scan">
-            <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.75rem">
-              点击立面网格快速标记问题区域，然后在「详细记录」中补充具体信息
-            </div>
-            <div class="facade-grid" id="facadeGrid">
-              <!-- Generated by JS: rows=floors, cols=elevations -->
-            </div>
-            <div style="display:flex;gap:1rem;margin-top:0.75rem;font-size:0.8rem;color:var(--text-muted)">
-              <span>🟩 正常</span>
-              <span>🟨 轻微问题</span>
-              <span>🟥 严重问题</span>
-              <span>🟧 已标记待记录</span>
-            </div>
+          <div class="form-group">
+            <label>幕墙面积 (㎡)</label>
+            <input type="number" id="curtainArea" placeholder="如：120000" value="120000">
           </div>
-
-          <!-- Detailed Records View -->
-          <div id="view-records" style="display:none">
-            <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.75rem">
-              每一条记录对应一个勘查点位，支持多病害、多照片、严重程度分级
-            </div>
-            <div class="inspection-list" id="inspectionList">
-              <!-- Records generated by JS -->
-            </div>
-            <button type="button" class="btn-add" onclick="openInspectionModal()">
-              ➕ 添加勘查记录
-            </button>
+          <div class="form-group">
+            <label>幕墙类型</label>
+            <select id="curtainType">
+              <option value="隐框玻璃幕墙" selected>隐框玻璃幕墙</option>
+              <option value="半隐框玻璃幕墙">半隐框玻璃幕墙</option>
+              <option value="明框玻璃幕墙">明框玻璃幕墙</option>
+              <option value="点式玻璃幕墙">点式玻璃幕墙</option>
+              <option value="石材幕墙">石材幕墙</option>
+              <option value="金属板幕墙">金属板幕墙</option>
+              <option value="组合幕墙">组合幕墙</option>
+            </select>
           </div>
+        </div>
+        <div class="form-group" style="margin-top:0.5rem">
+          <label>建筑竣工年份</label>
+          <input type="number" id="buildingAge" placeholder="如：2008" value="2008">
+        </div>
+      </section>
 
-          <div class="form-group" style="margin-top:1.5rem">
-            <label for="damageDesc">整体勘查备注</label>
-            <textarea id="damageDesc" rows="2" placeholder="记录现场环境、特殊工况、业主特殊要求等"></textarea>
+      <!-- Damage Entry -->
+      <section class="card" style="animation-delay:0.1s">
+        <div class="card-title">🔍 现场病害勘查录入</div>
+
+        <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem">
+          1. 先选择位置 → 2. 勾选病害类型 → 3. 输入工程量 → 4. 保存记录<br>
+          支持<strong>一个位置多选多种病害</strong>，每种病害独立工程量
+        </div>
+
+        <div class="grid-3" style="margin-bottom:1rem">
+          <div class="form-group" style="margin-bottom:0">
+            <label>楼层范围</label>
+            <select id="entryFloor">
+              <option value="屋顶/设备层">屋顶/设备层</option>
+              <option value="90-100F">90-100F</option>
+              <option value="70-90F">70-90F</option>
+              <option value="50-70F">50-70F</option>
+              <option value="30-50F">30-50F</option>
+              <option value="10-30F">10-30F</option>
+              <option value="1-10F">1-10F</option>
+              <option value="裙楼">裙楼</option>
+              <option value="全楼" selected>全楼</option>
+            </select>
           </div>
-        </section>
-
-        <!-- Photo Upload -->
-        <section class="card" style="animation-delay:0.15s">
-          <div class="card-title">📷 现场照片</div>
-          <div class="upload-zone" onclick="document.getElementById('photos').click()">
-            <div class="icon">📤</div>
-            <div>点击上传现场照片（支持 JPG / PNG）</div>
-            <div style="font-size:0.8rem;margin-top:0.5rem">AI 将自动识别病害类型与程度</div>
+          <div class="form-group" style="margin-bottom:0">
+            <label>朝向/立面</label>
+            <select id="entryElevation">
+              <option value="东立面">东立面</option>
+              <option value="南立面">南立面</option>
+              <option value="西立面">西立面</option>
+              <option value="北立面">北立面</option>
+              <option value="东南转角">东南转角</option>
+              <option value="西南转角">西南转角</option>
+              <option value="东北转角">东北转角</option>
+              <option value="西北转角">西北转角</option>
+              <option value="全楼" selected>全楼</option>
+            </select>
           </div>
-          <input type="file" id="photos" multiple accept="image/*" style="display:none">
-          <div class="preview-grid" id="previewGrid"></div>
-        </section>
+          <div class="form-group" style="margin-bottom:0">
+            <label>严重程度</label>
+            <select id="entrySeverity">
+              <option value="minor">⚪ 轻微</option>
+              <option value="moderate" selected>🟡 一般</option>
+              <option value="severe">🔴 严重</option>
+              <option value="critical">⭕ 危急</option>
+            </select>
+          </div>
+        </div>
 
-        <button type="button" class="btn btn-primary btn-block" id="generateBtn" onclick="generateProposal()">
-          ⚡ 生成智能维修方案
+        <div class="form-group">
+          <label>具体位置描述（可选）</label>
+          <input type="text" id="entryLocation" placeholder="如：第15-20块玻璃间、擦窗机轨道周边">
+        </div>
+
+        <div class="form-group">
+          <label>选择病害类型（可多选，每种需输入工程量）</label>
+          <div id="damageCategories"></div>
+        </div>
+
+        <div class="form-group">
+          <label>备注</label>
+          <textarea id="entryNote" rows="2" placeholder="特殊工况、周边环境、业主意见等"></textarea>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" onclick="saveEntry()">
+          ➕ 保存勘查记录
         </button>
-      </div>
+      </section>
 
-      <!-- RIGHT: Quote Preview -->
-      <div>
-        <div class="card quote-panel" style="animation-delay:0.2s">
-          <div class="card-title">💰 AI 报价预览</div>
-          <div id="quoteContent">
-            <div style="text-align:center;padding:2rem 0;color:var(--text-muted)">
-              <div style="font-size:3rem;margin-bottom:1rem">📊</div>
-              <div>填写左侧项目信息并选择病害后<br>AI 将实时计算维修报价</div>
-            </div>
+      <!-- Records List -->
+      <section class="card" style="animation-delay:0.15s">
+        <div class="card-title">📋 勘查记录列表 <span id="recordCount" style="color:var(--text-muted);font-size:0.85rem">(0)</span></div>
+        <div class="record-list" id="recordList"></div>
+      </section>
+
+      <!-- Photos -->
+      <section class="card" style="animation-delay:0.2s">
+        <div class="card-title">📷 现场照片</div>
+        <div class="upload-zone" onclick="document.getElementById('photos').click()">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem">📤</div>
+          <div>点击上传现场照片（支持 JPG / PNG）</div>
+          <div style="font-size:0.8rem;margin-top:0.5rem">AI 将自动识别病害类型与程度</div>
+        </div>
+        <input type="file" id="photos" multiple accept="image/*" style="display:none">
+        <div id="photoPreview" style="display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap"></div>
+      </section>
+
+      <button type="button" class="btn btn-primary btn-block" id="generateBtn" onclick="generateProposal()">
+        ⚡ 生成智能维修方案
+      </button>
+    </div>
+
+    <!-- RIGHT: Quote Preview -->
+    <div>
+      <div class="card quote-panel" style="animation-delay:0.2s">
+        <div class="card-title">💰 AI 报价预览</div>
+        <div id="quoteContent">
+          <div style="text-align:center;padding:2rem 0;color:var(--text-muted)">
+            <div style="font-size:3rem;margin-bottom:1rem">📊</div>
+            <div>录入项目信息和病害后<br>AI 将实时计算维修报价</div>
           </div>
         </div>
       </div>
-
     </div>
-  </form>
 
-  <!-- Inspection Modal -->
-  <div class="modal-overlay" id="inspectionModal">
-    <div class="modal">
-      <div class="modal-title">📝 添加勘查记录</div>
-
-      <div class="modal-row">
-        <div class="form-group">
-          <label>楼层范围</label>
-          <select id="modalFloor">
-            <option value="">选择楼层</option>
-            <option value="屋顶/设备层">屋顶/设备层</option>
-            <option value="30F以上">30F以上</option>
-            <option value="20-30F">20-30F</option>
-            <option value="10-20F">10-20F</option>
-            <option value="5-10F">5-10F</option>
-            <option value="1-5F">1-5F</option>
-            <option value="裙楼">裙楼</option>
-            <option value="地下室">地下室</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>朝向/立面</label>
-          <select id="modalElevation">
-            <option value="">选择朝向</option>
-            <option value="东立面">东立面</option>
-            <option value="南立面">南立面</option>
-            <option value="西立面">西立面</option>
-            <option value="北立面">北立面</option>
-            <option value="东南转角">东南转角</option>
-            <option value="西南转角">西南转角</option>
-            <option value="东北转角">东北转角</option>
-            <option value="西北转角">西北转角</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>具体位置描述</label>
-        <input type="text" id="modalLocation" placeholder="如：3层南立面第5-8块玻璃之间">
-      </div>
-
-      <div class="form-group">
-        <label>病害类型（可多选）</label>
-        <div class="modal-damage-select" id="modalDamageSelect">
-          <!-- Generated by JS -->
-        </div>
-      </div>
-
-      <div class="modal-row">
-        <div class="form-group">
-          <label>严重程度</label>
-          <select id="modalSeverity">
-            <option value="minor">⚪ 轻微 — 不影响使用，建议观察</option>
-            <option value="moderate" selected>🟡 一般 — 建议纳入维修计划</option>
-            <option value="severe">🔴 严重 — 需尽快维修</option>
-            <option value="critical">⭕ 危急 — 立即采取安全措施</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>数量/范围</label>
-          <input type="text" id="modalQuantity" placeholder="如：约15米、3块玻璃">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>现场照片</label>
-        <div class="upload-zone" style="padding:1rem;font-size:0.85rem"
-             onclick="document.getElementById('modalPhotos').click()">
-          📷 点击上传该点位照片
-        </div>
-        <input type="file" id="modalPhotos" multiple accept="image/*" style="display:none">
-        <div class="inspection-photos" id="modalPhotoPreview"></div>
-      </div>
-
-      <div class="form-group">
-        <label>备注</label>
-        <textarea id="modalNote" rows="2" placeholder="特殊工况、周边环境、业主意见等"></textarea>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn btn-secondary" onclick="closeInspectionModal()">取消</button>
-        <button type="button" class="btn btn-primary" onclick="saveInspectionRecord()">保存记录</button>
-      </div>
-    </div>
   </div>
 
-  <footer>
-    FacadeFix Pro © 2026 — 幕墙维修智能方案平台
-  </footer>
+  <footer>FacadeFix Pro © 2026 — 幕墙维修智能方案平台</footer>
 </div>
 
 <script>
-// ===== Damage Database (matches craft library) =====
-const damageOptions = [
-  { id: 'SEAL-001', name: '密封胶老化/开裂', category: '密封胶类维修', icon: '🔧', desc: '耐候胶老化、龟裂、脱落', unit: 'm' },
-  { id: 'GLASS-001', name: '中空玻璃起雾/破裂', category: '玻璃类维修', icon: '🪟', desc: '密封失效或外力破坏', unit: '块' },
-  { id: 'GLASS-002', name: '玻璃镀膜脱落', category: '玻璃类维修', icon: '🪟', desc: 'Low-E膜层老化脱落', unit: '㎡' },
-  { id: 'FRAME-001', name: '铝型材腐蚀', category: '金属框架类维修', icon: '🔩', desc: '表面氧化、涂层剥落', unit: 'm' },
-  { id: 'FRAME-002', name: '连接件松动/锈蚀', category: '金属框架类维修', icon: '🔩', desc: '螺栓、驳接爪问题', unit: '处' },
-  { id: 'STRUCT-001', name: '开启扇故障', category: '结构与设备类维修', icon: '🚪', desc: '五金损坏、开启不灵活', unit: '扇' },
-  { id: 'STRUCT-002', name: '防雷系统失效', category: '结构与设备类维修', icon: '⚡', desc: '接地电阻超标', unit: '点' },
-  { id: 'STRUCT-SEAL-001', name: '结构胶脱胶', category: '结构胶安全类维修', icon: '🚨', desc: '隐框幕墙安全隐患', unit: '点' },
-  { id: 'FIRE-001', name: '防火封堵缺失', category: '防火封堵类维修', icon: '🧯', desc: '层间防火失效', unit: 'm' },
-  { id: 'PANEL-001', name: '石材泛碱/污染', category: '石材/金属板类维修', icon: '🪨', desc: '表面污染、水斑', unit: '㎡' },
-  { id: 'SPECIAL-003', name: '幕墙清洗', category: '特殊维修', icon: '🧽', desc: '定期清洗保养', unit: '㎡' }
-];
+// ===== DATA =====
+const DAMAGE_DB = typeof DAMAGE_DATABASE !== 'undefined' ? DAMAGE_DATABASE : [];
+const DAMAGE_CATS = typeof DAMAGE_BY_CATEGORY !== 'undefined' ? DAMAGE_BY_CATEGORY : {};
+const BASE_COSTS = typeof BASE_COSTS !== 'undefined' ? BASE_COSTS : {};
 
-// ===== Inspection Record System =====
+// ===== STATE =====
 let inspectionRecords = [];
-let editingRecordIndex = -1;
+let selectedDamages = new Map(); // damageId -> { qty, unit }
 
-// Severity config
-const severityConfig = {
-  minor:    { label: '轻微', class: 'severity-minor', desc: '不影响使用，建议观察' },
-  moderate: { label: '一般', class: 'severity-moderate', desc: '建议纳入维修计划' },
-  severe:   { label: '严重', class: 'severity-severe', desc: '需尽快维修' },
-  critical: { label: '危急', class: 'severity-critical', desc: '立即采取安全措施' }
-};
+// ===== INIT DAMAGE SELECTION =====
+function renderDamageCategories() {
+  const container = document.getElementById('damageCategories');
+  if (!container) return;
 
-// Tab switching
-function switchTab(tab) {
-  document.querySelectorAll('.inspection-tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('tab-' + tab).classList.add('active');
-  document.getElementById('view-scan').style.display = tab === 'scan' ? 'block' : 'none';
-  document.getElementById('view-records').style.display = tab === 'records' ? 'block' : 'none';
-}
+  const categories = Object.keys(DAMAGE_CATS);
+  if (categories.length === 0) {
+    container.innerHTML = '<div style="color:var(--text-muted);padding:1rem">正在加载工艺工法库...</div>';
+    return;
+  }
 
-// Facade grid
-function renderFacadeGrid() {
-  const grid = document.getElementById('facadeGrid');
-  const floors = ['屋顶', '30F+', '25F', '20F', '15F', '10F', '5F', '1F'];
-  const elevations = ['东立面', '南立面', '西立面', '北立面'];
+  container.innerHTML = categories.map((cat, ci) => {
+    const items = DAMAGE_CATS[cat];
+    return `
+      <div class="damage-category">
+        <div class="damage-category-header" onclick="toggleCategory(this)" data-collapsed="${ci >= 2 ? 'true' : 'false'}">
+          <div class="damage-category-title">
+            <span>${items[0]?.icon || '📋'}</span>
+            <span>${cat}</span>
+            <span class="damage-category-count" id="count-${cat}">0/${items.length}</span>
+          </div>
+          <span class="toggle-icon">${ci >= 2 ? '▶' : '▼'}</span>
+        </div>
+        <div class="damage-category-body ${ci >= 2 ? 'collapsed' : ''}">
+          ${items.map(d => `
+            <div class="damage-item" id="dmg-${d.id}" onclick="toggleDamage('${d.id}')">
+              <input type="checkbox" id="cb-${d.id}" onchange="event.stopPropagation()">
+              <div class="damage-item-info">
+                <div class="damage-item-name">${d.name}</div>
+                <div class="damage-item-meta">适用: ${d.applicable_damages.slice(0, 2).join('、')}${d.applicable_damages.length > 2 ? '...' : ''} · 难度:${d.difficulty}</div>
+              </div>
+            </div>
+            <div id="qty-row-${d.id}" style="display:none;padding:0 0.5rem 0.5rem">
+              <div class="damage-qty-row">
+                <span style="font-size:0.8rem;color:var(--text-secondary)">工程量:</span>
+                <input type="number" id="qty-${d.id}" value="1" min="0" step="0.1" onchange="updateQty('${d.id}')" onclick="event.stopPropagation()">
+                <span class="unit-label">${d.unit}</span>
+                <span style="font-size:0.75rem;color:var(--text-muted);margin-left:auto">参考单价 ¥${d.base_cost}/${d.unit}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
 
-  grid.innerHTML = '';
-
-  // Header row
-  grid.appendChild(createCell('', 'facade-label'));
-  elevations.forEach(e => {
-    grid.appendChild(createCell(e, 'facade-label'));
+  // Collapse categories beyond first 2
+  categories.slice(2).forEach((cat, i) => {
+    const body = container.children[i + 2]?.querySelector('.damage-category-body');
+    const header = container.children[i + 2]?.querySelector('.damage-category-header');
+    if (body && header) {
+      body.classList.add('collapsed');
+      header.classList.add('collapsed');
+      header.querySelector('.toggle-icon').textContent = '▶';
+    }
   });
+}
 
-  // Data rows
-  floors.forEach(floor => {
-    grid.appendChild(createCell(floor, 'facade-label'));
-    elevations.forEach((elevation, colIdx) => {
-      const cell = createCell('', 'facade-cell');
-      cell.dataset.floor = floor;
-      cell.dataset.elevation = elevation;
-      cell.onclick = () => {
-        cell.classList.toggle('selected');
-        // Auto-open modal with pre-filled location
-        if (cell.classList.contains('selected')) {
-          openInspectionModal({ floor, elevation });
-        }
-      };
-      grid.appendChild(cell);
-    });
+function toggleCategory(header) {
+  const body = header.nextElementSibling;
+  const isCollapsed = body.classList.toggle('collapsed');
+  header.classList.toggle('collapsed', isCollapsed);
+  header.querySelector('.toggle-icon').textContent = isCollapsed ? '▶' : '▼';
+}
+
+function toggleDamage(id) {
+  const cb = document.getElementById(`cb-${id}`);
+  cb.checked = !cb.checked;
+  const item = document.getElementById(`dmg-${id}`);
+  const qtyRow = document.getElementById(`qty-row-${id}`);
+
+  if (cb.checked) {
+    item.classList.add('selected');
+    qtyRow.style.display = 'block';
+    const dmg = DAMAGE_DB.find(d => d.id === id);
+    const qty = parseFloat(document.getElementById(`qty-${id}`).value) || 1;
+    selectedDamages.set(id, { qty, unit: dmg?.unit || '处' });
+  } else {
+    item.classList.remove('selected');
+    qtyRow.style.display = 'none';
+    selectedDamages.delete(id);
+  }
+  updateCategoryCounts();
+}
+
+function updateQty(id) {
+  if (selectedDamages.has(id)) {
+    const dmg = DAMAGE_DB.find(d => d.id === id);
+    const qty = parseFloat(document.getElementById(`qty-${id}`).value) || 0;
+    selectedDamages.set(id, { qty, unit: dmg?.unit || '处' });
+  }
+}
+
+function updateCategoryCounts() {
+  Object.keys(DAMAGE_CATS).forEach(cat => {
+    const items = DAMAGE_CATS[cat];
+    const selected = items.filter(d => selectedDamages.has(d.id)).length;
+    const el = document.getElementById(`count-${cat}`);
+    if (el) el.textContent = `${selected}/${items.length}`;
   });
 }
 
-function createCell(text, cls) {
-  const div = document.createElement('div');
-  div.className = cls;
-  div.textContent = text;
-  return div;
-}
+// ===== SAVE ENTRY =====
+function saveEntry() {
+  const floor = document.getElementById('entryFloor').value;
+  const elevation = document.getElementById('entryElevation').value;
+  const location = document.getElementById('entryLocation').value;
+  const severity = document.getElementById('entrySeverity').value;
+  const note = document.getElementById('entryNote').value;
 
-// Modal
-function openInspectionModal(prefill = {}) {
-  editingRecordIndex = -1;
-  document.getElementById('modalFloor').value = prefill.floor || '';
-  document.getElementById('modalElevation').value = prefill.elevation || '';
-  document.getElementById('modalLocation').value = '';
-  document.getElementById('modalSeverity').value = 'moderate';
-  document.getElementById('modalQuantity').value = '';
-  document.getElementById('modalNote').value = '';
-  document.getElementById('modalPhotoPreview').innerHTML = '';
-
-  // Render damage options
-  const container = document.getElementById('modalDamageSelect');
-  container.innerHTML = damageOptions.map(d => `
-    <div class="modal-damage-option" data-id="${d.id}" onclick="toggleModalDamage(this)">
-      ${d.icon} ${d.name}
-    </div>
-  `).join('');
-
-  document.getElementById('inspectionModal').classList.add('active');
-}
-
-function toggleModalDamage(el) {
-  el.classList.toggle('selected');
-}
-
-function closeInspectionModal() {
-  document.getElementById('inspectionModal').classList.remove('active');
-}
-
-function saveInspectionRecord() {
-  const damages = Array.from(document.querySelectorAll('#modalDamageSelect .selected'))
-    .map(el => damageOptions.find(d => d.id === el.dataset.id))
-    .filter(Boolean);
-
-  if (damages.length === 0) {
+  if (selectedDamages.size === 0) {
     alert('请至少选择一项病害类型');
     return;
   }
 
-  const record = {
-    floor: document.getElementById('modalFloor').value || '未指定',
-    elevation: document.getElementById('modalElevation').value || '未指定',
-    location: document.getElementById('modalLocation').value || '',
-    damages: damages,
-    severity: document.getElementById('modalSeverity').value,
-    quantity: document.getElementById('modalQuantity').value || '未量化',
-    note: document.getElementById('modalNote').value || '',
-    photos: [],
-    id: Date.now()
-  };
+  const damages = [];
+  selectedDamages.forEach((data, id) => {
+    const dmg = DAMAGE_DB.find(d => d.id === id);
+    if (dmg && data.qty > 0) {
+      damages.push({
+        id: dmg.id,
+        name: dmg.name,
+        icon: dmg.icon,
+        category: dmg.category,
+        unit: dmg.unit,
+        quantity: data.qty,
+        base_cost: dmg.base_cost
+      });
+    }
+  });
 
-  if (editingRecordIndex >= 0) {
-    inspectionRecords[editingRecordIndex] = record;
-  } else {
-    inspectionRecords.push(record);
+  if (damages.length === 0) {
+    alert('工程量不能全部为0');
+    return;
   }
 
-  renderInspectionList();
+  inspectionRecords.push({
+    id: Date.now(),
+    floor, elevation, location, severity, note,
+    damages,
+    photos: []
+  });
+
+  // Reset selection
+  selectedDamages.clear();
+  document.querySelectorAll('.damage-item input[type="checkbox"]').forEach(cb => {
+    cb.checked = false;
+    cb.closest('.damage-item').classList.remove('selected');
+  });
+  document.querySelectorAll('[id^="qty-row-"]').forEach(el => el.style.display = 'none');
+  document.getElementById('entryLocation').value = '';
+  document.getElementById('entryNote').value = '';
+  updateCategoryCounts();
+
+  renderRecords();
   updateQuote();
-  closeInspectionModal();
-  switchTab('records');
 }
 
-function renderInspectionList() {
-  const container = document.getElementById('inspectionList');
-  document.getElementById('recordCount').textContent = `(${inspectionRecords.length})`;
+// ===== RENDER RECORDS =====
+const severityLabels = {
+  minor: { label: '轻微', cls: 'sev-minor' },
+  moderate: { label: '一般', cls: 'sev-moderate' },
+  severe: { label: '严重', cls: 'sev-severe' },
+  critical: { label: '危急', cls: 'sev-critical' }
+};
+
+function renderRecords() {
+  const container = document.getElementById('recordList');
+  const countEl = document.getElementById('recordCount');
+  countEl.textContent = `(${inspectionRecords.length})`;
 
   if (inspectionRecords.length === 0) {
     container.innerHTML = `
-      <div style="text-align:center;padding:2rem;color:var(--text-muted);font-size:0.9rem"
-      >
+      <div style="text-align:center;padding:2rem;color:var(--text-muted);font-size:0.9rem">
         📋 暂无勘查记录<br>
-        <span style="font-size:0.8rem">使用「快速扫描」标记区域，或点击「添加勘查记录」手动录入</span>
+        <span style="font-size:0.8rem">在上方选择位置、病害类型和工程量，点击"保存勘查记录"</span>
       </div>`;
     return;
   }
 
   container.innerHTML = inspectionRecords.map((r, i) => {
-    const sev = severityConfig[r.severity] || severityConfig.moderate;
+    const sev = severityLabels[r.severity] || severityLabels.moderate;
     return `
-      <div class="inspection-item" data-index="${i}">
-        <div class="inspection-header">
-          <div class="inspection-location">
+      <div class="record-item">
+        <div class="record-header">
+          <div class="record-location-tags">
             <span class="location-tag">${r.floor}</span>
             <span class="location-tag">${r.elevation}</span>
             ${r.location ? `<span class="location-tag" style="background:rgba(139,92,246,0.15);color:#a78bfa">${r.location}</span>` : ''}
           </div>
-          <span class="severity-badge ${sev.class}">${sev.label}</span>
+          <span class="severity-badge ${sev.cls}">${sev.label}</span>
         </div>
-        <div class="inspection-body">
-          <div class="inspection-damages">
-            ${r.damages.map(d => `<span class="damage-tag">${d.icon} ${d.name}</span>`).join('')}
-          </div>
-          <div class="inspection-meta">
-            <div>数量: ${r.quantity}</div>
-            ${r.note ? `<div style="margin-top:0.25rem;font-style:italic">${r.note}</div>` : ''}
-          </div>
+        <div class="record-damages">
+          ${r.damages.map(d => `
+            <div class="record-damage-row">
+              <div class="record-damage-name">
+                <span>${d.icon}</span>
+                <span>${d.name}</span>
+              </div>
+              <div class="record-damage-qty">${d.quantity} ${d.unit}</div>
+            </div>
+          `).join('')}
         </div>
-        <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.75rem"
-        >
-          <button onclick="editRecord(${i})" style="background:transparent;border:none;color:var(--text-muted);cursor:pointer;font-size:0.8rem"
-          >✏️ 编辑</button>
-          <button onclick="deleteRecord(${i})" style="background:transparent;border:none;color:var(--danger);cursor:pointer;font-size:0.8rem"
-          >🗑️ 删除</button>
+        ${r.note ? `<div class="record-note">${r.note}</div>` : ''}
+        <div class="record-actions">
+          <button onclick="deleteRecord(${i})">🗑️ 删除</button>
         </div>
       </div>
     `;
   }).join('');
-}
-
-function editRecord(index) {
-  editingRecordIndex = index;
-  const r = inspectionRecords[index];
-  document.getElementById('modalFloor').value = r.floor === '未指定' ? '' : r.floor;
-  document.getElementById('modalElevation').value = r.elevation === '未指定' ? '' : r.elevation;
-  document.getElementById('modalLocation').value = r.location;
-  document.getElementById('modalSeverity').value = r.severity;
-  document.getElementById('modalQuantity').value = r.quantity === '未量化' ? '' : r.quantity;
-  document.getElementById('modalNote').value = r.note;
-
-  // Re-render damage options with selections
-  const container = document.getElementById('modalDamageSelect');
-  container.innerHTML = damageOptions.map(d => {
-    const selected = r.damages.some(rd => rd.id === d.id) ? 'selected' : '';
-    return `
-      <div class="modal-damage-option ${selected}" data-id="${d.id}" onclick="toggleModalDamage(this)">
-        ${d.icon} ${d.name}
-      </div>
-    `;
-  }).join('');
-
-  document.getElementById('inspectionModal').classList.add('active');
 }
 
 function deleteRecord(index) {
   if (confirm('确定删除这条勘查记录？')) {
     inspectionRecords.splice(index, 1);
-    renderInspectionList();
+    renderRecords();
     updateQuote();
   }
 }
 
-// Modal photo preview
-document.getElementById('modalPhotos').addEventListener('change', function() {
-  const preview = document.getElementById('modalPhotoPreview');
-  Array.from(this.files).forEach((file, i) => {
-    if (i >= 4) return;
-    const div = document.createElement('div');
-    div.className = 'photo-thumb';
-    div.textContent = '📷';
-    preview.appendChild(div);
-  });
-});
-
-// Initialize
-renderFacadeGrid();
-renderInspectionList();
-
-// ===== Photo Preview =====
-document.getElementById('photos').addEventListener('change', function() {
-  const preview = document.getElementById('previewGrid');
-  preview.innerHTML = '';
-  Array.from(this.files).forEach((file, i) => {
-    if (i >= 6) return;
-    const div = document.createElement('div');
-    div.className = 'preview-thumb';
-    div.textContent = '🖼';
-    preview.appendChild(div);
-  });
-});
-
-// ===== Quote Engine (simplified frontend version) =====
+// ===== QUOTE ENGINE =====
 function updateQuote() {
   const height = +document.getElementById('buildingHeight').value || 0;
   const city = document.getElementById('city').value;
   const month = new Date().getMonth() + 1;
 
-  // Height tier
   let tierMult = 1.0;
   if (height >= 100) tierMult = 2.5;
   else if (height >= 50) tierMult = 2.0;
   else if (height >= 30) tierMult = 1.6;
   else tierMult = 1.3;
 
-  // Region
   const regionMap = { '北京':1,'上海':1.05,'广州':1,'深圳':1,'杭州':0.95,'南京':0.95,'成都':0.85,'重庆':0.85,'武汉':0.85,'西安':0.8 };
   const regionCoeff = regionMap[city] || 0.75;
-
-  // Season
   const seasonMult = [12,1,2].includes(month) ? 1.2 : [6,7,8].includes(month) ? 1.1 : 1.0;
 
-  // Collect damages from inspection records
-  const selected = [];
-  const damageMap = new Map();
-
-  inspectionRecords.forEach(record => {
-    record.damages.forEach(d => {
-      const existing = damageMap.get(d.id);
+  // Aggregate all damages across records
+  const damageAgg = new Map();
+  inspectionRecords.forEach(r => {
+    r.damages.forEach(d => {
+      const existing = damageAgg.get(d.id);
       if (existing) {
-        existing.quantity += 1; // Each record counts as one occurrence
-        existing.records.push(record);
+        existing.qty += d.quantity;
       } else {
-        damageMap.set(d.id, {
-          ...d,
-          quantity: 1,
-          records: [record],
-          // Use max severity across records
-          maxSeverity: record.severity
-        });
+        damageAgg.set(d.id, { ...d });
       }
     });
   });
 
-  damageMap.forEach((v, k) => selected.push(v));
-
-  // Base costs (simplified from craft library)
-  const baseCosts = {
-    'SEAL-001':30, 'GLASS-001':690, 'GLASS-002':150,
-    'FRAME-001':110, 'FRAME-002':200, 'STRUCT-001':220,
-    'STRUCT-002':150, 'STRUCT-SEAL-001':350, 'FIRE-001':280,
-    'PANEL-001':85, 'SPECIAL-003':25
-  };
-
   let direct = 0;
   const items = [];
-  selected.forEach(s => {
-    const base = baseCosts[s.id] || 0;
-    const subtotal = Math.round(base * s.quantity * regionCoeff);
+  damageAgg.forEach(d => {
+    const base = d.base_cost || BASE_COSTS[d.id] || 0;
+    const subtotal = Math.round(base * d.qty * regionCoeff);
     direct += subtotal;
-    items.push({ name: s.name, qty: s.quantity, unit: s.unit, unitPrice: base, subtotal });
+    items.push({ name: d.name, qty: d.qty, unit: d.unit, unitPrice: base, subtotal });
   });
 
-  const insurance = Math.round(direct * 0.03);
+  const insurance = Math.round(direct * 0.05);
+  const tempFac = Math.round(direct * 0.015);
   const mgmt = Math.round(direct * 0.08);
   const profit = Math.round(direct * 0.12);
-  const subtotal = direct + insurance + mgmt + profit;
+  const subtotal = direct + insurance + tempFac + mgmt + profit;
   const tax = Math.round(subtotal * 0.09);
   const total = subtotal + tax;
 
-  // Render
   const container = document.getElementById('quoteContent');
   if (items.length === 0) {
     container.innerHTML = `
       <div style="text-align:center;padding:2rem 0;color:var(--text-muted)">
         <div style="font-size:3rem;margin-bottom:1rem">📊</div>
-        <div>填写左侧项目信息并选择病害后<br>AI 将实时计算维修报价</div>
+        <div>录入项目信息并添加病害后<br>AI 将实时计算维修报价</div>
       </div>`;
     return;
   }
 
-  let itemsHtml = items.map(i => `
+  const itemsHtml = items.map(i => `
     <div class="quote-row">
       <span>${i.name} ${i.qty}${i.unit}</span>
       <span>¥${i.subtotal.toLocaleString()}</span>
@@ -999,178 +861,136 @@ function updateQuote() {
 
   container.innerHTML = `
     <div class="quote-summary">
-      <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem">
-        计价参数: ${city} / ${height}m / 高空×${tierMult} / 季节×${seasonMult} / 地区×${regionCoeff}
+      <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.5rem">
+        ${city} · ${height}m · 高空×${tierMult} · 季节×${seasonMult} · 地区×${regionCoeff}
       </div>
       ${itemsHtml}
-      <div style="margin-top:0.75rem"></div>
+      <div style="margin-top:0.5rem"></div>
       <div class="quote-row"><span>直接成本</span><span>¥${direct.toLocaleString()}</span></div>
       <div class="quote-row"><span>保险费用</span><span>¥${insurance.toLocaleString()}</span></div>
+      <div class="quote-row"><span>临时设施</span><span>¥${tempFac.toLocaleString()}</span></div>
       <div class="quote-row"><span>管理费 (8%)</span><span>¥${mgmt.toLocaleString()}</span></div>
       <div class="quote-row"><span>利润 (12%)</span><span>¥${profit.toLocaleString()}</span></div>
       <div class="quote-row"><span>税金 (9%)</span><span>¥${tax.toLocaleString()}</span></div>
       <div class="quote-row total"><span>总报价</span><span>¥${total.toLocaleString()}</span></div>
     </div>
-    <div class="quote-breakdown">* 此为 AI 估算价格，实际报价以现场勘查为准</div>
+    <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.75rem;text-align:center">
+      * AI 估算价格，实际以现场勘查为准
+    </div>
   `;
 }
 
-// ===== Generate Proposal =====
+// ===== GENERATE =====
 function generateProposal() {
-  const btn = document.getElementById('generateBtn');
   const loading = document.getElementById('loading');
   const name = document.getElementById('projectName').value;
   if (!name) { alert('请先填写项目名称'); return; }
   if (inspectionRecords.length === 0) { alert('请至少添加一条勘查记录'); return; }
 
-  // Count unique damage types
-  const damageMap = new Map();
-  inspectionRecords.forEach(r => {
-    r.damages.forEach(d => {
-      if (!damageMap.has(d.id)) damageMap.set(d.id, d);
-    });
-  });
-
   loading.classList.add('active');
   setTimeout(() => {
     loading.classList.remove('active');
-    alert(`✅ 「${name}」维修方案已生成！\n\n方案包含：\n• 勘查记录: ${inspectionRecords.length} 条\n• 涉及病害: ${damageMap.size} 类\n• 材料采购清单\n• 施工进度计划\n• 精细化预算报价\n\n可在「方案中心」查看完整报告。`);
-  }, 2000);
+    // Save to localStorage for demo
+    const projectData = {
+      project: {
+        projectName: name,
+        city: document.getElementById('city').value,
+        buildingHeight: +document.getElementById('buildingHeight').value,
+        curtainArea: +document.getElementById('curtainArea').value,
+        curtainType: document.getElementById('curtainType').value,
+        buildingAge: +document.getElementById('buildingAge').value,
+        client: document.getElementById('clientName').value
+      },
+      records: inspectionRecords,
+      generatedAt: new Date().toISOString()
+    };
+    localStorage.setItem('facadefix_current_project', JSON.stringify(projectData));
+
+    alert(`✅ 「${name}」维修方案已生成并保存！\n\n包含：\n• 勘查记录: ${inspectionRecords.length} 条\n• 涉及病害: ${new Set(inspectionRecords.flatMap(r => r.damages.map(d => d.id))).size} 类\n• 数据已保存到浏览器本地存储\n\n可在控制台查看 projectData 对象。`);
+  }, 1500);
 }
 
-// Live update on basic info change
-document.getElementById('buildingHeight').addEventListener('input', updateQuote);
-document.getElementById('city').addEventListener('change', updateQuote);
+// ===== PHOTOS =====
+document.getElementById('photos').addEventListener('change', function() {
+  const preview = document.getElementById('photoPreview');
+  Array.from(this.files).forEach(file => {
+    const div = document.createElement('div');
+    div.style.cssText = 'width:80px;height:80px;border-radius:8px;background:var(--bg-input);display:grid;place-items:center;font-size:1.5rem;border:1px solid var(--border);';
+    div.textContent = '🖼️';
+    preview.appendChild(div);
+  });
+});
 
-// ===== 口袋幕墙搜索 =====
+// ===== KOUDAI SEARCH (Mock) =====
 const koudaiSearch = document.getElementById('koudaiSearch');
 const koudaiDropdown = document.getElementById('koudaiDropdown');
-let koudaiDebounce = null;
-
-// 模拟口袋幕墙搜索数据（实际部署时替换为真实API调用）
-const mockKoudaiData = [
-  { external_id: 'SH-001', project_name: '环球金融中心', address: '浦东新区世纪大道100号', district: '浦东新区', building_height: 492, curtain_area: 120000, building_age: 2008, curtain_type: '隐框玻璃幕墙', client_name: '上海环球金融中心有限公司' },
-  { external_id: 'SH-002', project_name: '金茂大厦', address: '浦东新区世纪大道88号', district: '浦东新区', building_height: 420, curtain_area: 100000, building_age: 1999, curtain_type: '隐框玻璃幕墙', client_name: '中国金茂集团' },
-  { external_id: 'SH-003', project_name: '上海中心大厦', address: '浦东新区陆家嘴环路479号', district: '浦东新区', building_height: 632, curtain_area: 220000, building_age: 2016, curtain_type: '双层幕墙', client_name: '上海中心大厦建设发展有限公司' },
-  { external_id: 'SH-004', project_name: '华融大厦', address: '浦东新区浦东南路855号', district: '浦东新区', building_height: 120, curtain_area: 18000, building_age: 2008, curtain_type: '明框玻璃幕墙', client_name: '华融置业有限公司' },
-  { external_id: 'SH-005', project_name: '上海世贸商城', address: '长宁区延安西路2299号', district: '长宁区', building_height: 148, curtain_area: 45000, building_age: 1999, curtain_type: '明框玻璃幕墙', client_name: '上海世贸商城有限公司' }
+const mockBuildings = [
+  { name: '环球金融中心', address: '浦东新区世纪大道100号', height: 492, area: 120000, age: 2008, type: '隐框玻璃幕墙', client: '上海环球金融中心有限公司' },
+  { name: '金茂大厦', address: '浦东新区世纪大道88号', height: 420, area: 100000, age: 1999, type: '隐框玻璃幕墙', client: '中国金茂集团' },
+  { name: '上海中心大厦', address: '浦东新区陆家嘴环路479号', height: 632, area: 220000, age: 2016, type: '组合幕墙', client: '上海中心大厦建设发展有限公司' },
+  { name: '华融大厦', address: '浦东新区浦东南路855号', height: 120, area: 18000, age: 2008, type: '明框玻璃幕墙', client: '华融置业有限公司' }
 ];
 
-async function searchKoudai(keyword) {
-  // 实际部署时取消注释下面代码，调用真实API：
-  // const res = await fetch(`/api/koudai/search?q=${encodeURIComponent(keyword)}&limit=10`);
-  // const data = await res.json();
-  // return data.data || [];
+koudaiSearch.addEventListener('input', e => {
+  const val = e.target.value.trim().toLowerCase();
+  if (val.length < 2) { koudaiDropdown.classList.remove('active'); return; }
 
-  // 模拟搜索（本地过滤）
-  const lower = keyword.toLowerCase();
-  return mockKoudaiData.filter(b =>
-    b.project_name.toLowerCase().includes(lower) ||
-    b.address.toLowerCase().includes(lower) ||
-    b.district.includes(keyword)
-  ).slice(0, 10);
-}
+  const results = mockBuildings.filter(b =>
+    b.name.includes(val) || b.address.toLowerCase().includes(val)
+  );
 
-function renderKoudaiResults(results) {
   if (results.length === 0) {
-    koudaiDropdown.innerHTML = `<div class="koudai-empty">未找到匹配建筑，请尝试其他关键词<br><span style="font-size:0.75rem">或直接手动填写下方表单</span></div>`;
-    return;
-  }
-  koudaiDropdown.innerHTML = results.map(b => {
-    const age = new Date().getFullYear() - b.building_age;
-    return `
-      <div class="koudai-item" data-id="${b.external_id}" onclick="selectKoudaiBuilding('${b.external_id}')">
-        <div class="koudai-item-name">${b.project_name}</div>
+    koudaiDropdown.innerHTML = '<div style="padding:1rem;color:var(--text-muted)">未找到匹配建筑</div>';
+  } else {
+    koudaiDropdown.innerHTML = results.map(b => `
+      <div class="koudai-item" onclick="selectBuilding('${b.name}')">
+        <div class="koudai-item-name">${b.name}</div>
         <div class="koudai-item-addr">📍 ${b.address}</div>
         <div class="koudai-item-meta">
-          <span class="koudai-badge koudai-badge-area">${b.district}</span>
-          <span class="koudai-badge koudai-badge-height">${b.building_height}m</span>
-          <span class="koudai-badge koudai-badge-year">${b.building_age}年竣工 / ${age}年楼龄</span>
-          <span class="koudai-badge" style="background:rgba(139,92,246,0.15);color:#a78bfa">${b.curtain_area.toLocaleString()}㎡</span>
+          <span class="koudai-badge" style="background:rgba(59,130,246,0.15);color:#60a5fa">${b.height}m</span>
+          <span class="koudai-badge" style="background:rgba(16,185,129,0.15);color:var(--success)">${b.area.toLocaleString()}㎡</span>
+          <span class="koudai-badge" style="background:rgba(245,158,11,0.15);color:var(--accent)">${b.age}年竣工</span>
         </div>
       </div>
-    `;
-  }).join('');
-}
+    `).join('');
+  }
+  koudaiDropdown.classList.add('active');
+});
 
-function selectKoudaiBuilding(id) {
-  const building = mockKoudaiData.find(b => b.external_id === id);
-  if (!building) return;
-
-  // 自动填充表单
-  document.getElementById('projectName').value = building.project_name + ' 幕墙维修';
-  document.getElementById('clientName').value = building.client_name || '';
-  document.getElementById('buildingHeight').value = building.building_height;
-  document.getElementById('curtainArea').value = building.curtain_area;
-  document.getElementById('buildingAge').value = building.building_age;
-
-  // 幕墙类型映射
-  const typeMap = {
-    '隐框玻璃幕墙': '隐框玻璃幕墙',
-    '明框玻璃幕墙': '明框玻璃幕墙',
-    '半隐框玻璃幕墙': '半隐框玻璃幕墙',
-    '双层幕墙': '组合幕墙',
-    '点式玻璃幕墙': '点式玻璃幕墙'
-  };
+function selectBuilding(name) {
+  const b = mockBuildings.find(x => x.name === name);
+  if (!b) return;
+  document.getElementById('projectName').value = b.name + ' 幕墙维修';
+  document.getElementById('clientName').value = b.client;
+  document.getElementById('buildingHeight').value = b.height;
+  document.getElementById('curtainArea').value = b.area;
+  document.getElementById('buildingAge').value = b.age;
+  document.getElementById('city').value = '上海';
+  // Try to match curtain type
   const sel = document.getElementById('curtainType');
   for (let i = 0; i < sel.options.length; i++) {
-    if (sel.options[i].value === (typeMap[building.curtain_type] || building.curtain_type)) {
-      sel.selectedIndex = i; break;
-    }
+    if (sel.options[i].value === b.type) { sel.selectedIndex = i; break; }
   }
-
-  // 城市（上海固定）
-  document.getElementById('city').value = '上海';
-
-  // 关闭下拉
   koudaiDropdown.classList.remove('active');
-  koudaiSearch.value = building.project_name;
-
-  // 触发报价更新
+  koudaiSearch.value = b.name;
   updateQuote();
-
-  // 显示导入成功提示
-  showToast(`✅ 已从口袋幕墙导入「${building.project_name}」数据`);
 }
 
-function showToast(msg) {
-  const toast = document.createElement('div');
-  toast.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--success);color:#fff;padding:0.75rem 1.5rem;border-radius:8px;font-weight:500;z-index:999;animation:fadeIn 0.3s ease;';
-  toast.textContent = msg;
-  document.body.appendChild(toast);
-  setTimeout(() => toast.remove(), 3000);
-}
-
-koudaiSearch.addEventListener('input', e => {
-  const val = e.target.value.trim();
-  clearTimeout(koudaiDebounce);
-
-  if (val.length < 2) {
-    koudaiDropdown.classList.remove('active');
-    return;
-  }
-
-  koudaiDropdown.innerHTML = '<div class="koudai-loading">🔍 搜索中...</div>';
-  koudaiDropdown.classList.add('active');
-
-  koudaiDebounce = setTimeout(async () => {
-    const results = await searchKoudai(val);
-    renderKoudaiResults(results);
-  }, 300);
-});
-
-// 点击外部关闭下拉
 document.addEventListener('click', e => {
-  if (!e.target.closest('.koudai-search')) {
-    koudaiDropdown.classList.remove('active');
-  }
+  if (!e.target.closest('.koudai-search')) koudaiDropdown.classList.remove('active');
 });
 
-// 聚焦时如果有内容则显示下拉
-koudaiSearch.addEventListener('focus', () => {
-  const val = koudaiSearch.value.trim();
-  if (val.length >= 2) koudaiDropdown.classList.add('active');
+// Live update
+['buildingHeight', 'city'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateQuote);
+  document.getElementById(id).addEventListener('change', updateQuote);
 });
+
+// ===== INIT =====
+renderDamageCategories();
+renderRecords();
+updateQuote();
 </script>
+
 </body>
 </html>
