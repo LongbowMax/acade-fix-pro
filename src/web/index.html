@@ -596,11 +596,6 @@ footer { text-align: center; padding: 3rem 0 1rem; color: var(--text-muted); fon
 </div>
 
 <script>
-// ===== DATA =====
-const DAMAGE_DB = typeof DAMAGE_DATABASE !== 'undefined' ? DAMAGE_DATABASE : [];
-const DAMAGE_CATS = typeof DAMAGE_BY_CATEGORY !== 'undefined' ? DAMAGE_BY_CATEGORY : {};
-const BASE_COSTS = typeof BASE_COSTS !== 'undefined' ? BASE_COSTS : {};
-
 // ===== STATE =====
 let inspectionRecords = [];
 let selectedDamages = new Map(); // damageId -> { qty, unit }
@@ -610,14 +605,14 @@ function renderDamageCategories() {
   const container = document.getElementById('damageCategories');
   if (!container) return;
 
-  const categories = Object.keys(DAMAGE_CATS);
+  const categories = Object.keys(DAMAGE_BY_CATEGORY);
   if (categories.length === 0) {
     container.innerHTML = '<div style="color:var(--text-muted);padding:1rem">正在加载工艺工法库...</div>';
     return;
   }
 
   container.innerHTML = categories.map((cat, ci) => {
-    const items = DAMAGE_CATS[cat];
+    const items = DAMAGE_BY_CATEGORY[cat];
     return `
       <div class="damage-category">
         <div class="damage-category-header" onclick="toggleCategory(this)" data-collapsed="${ci >= 2 ? 'true' : 'false'}">
@@ -679,7 +674,7 @@ function toggleDamage(id) {
   if (cb.checked) {
     item.classList.add('selected');
     qtyRow.style.display = 'block';
-    const dmg = DAMAGE_DB.find(d => d.id === id);
+    const dmg = DAMAGE_DATABASE.find(d => d.id === id);
     const qty = parseFloat(document.getElementById(`qty-${id}`).value) || 1;
     selectedDamages.set(id, { qty, unit: dmg?.unit || '处' });
   } else {
@@ -692,15 +687,15 @@ function toggleDamage(id) {
 
 function updateQty(id) {
   if (selectedDamages.has(id)) {
-    const dmg = DAMAGE_DB.find(d => d.id === id);
+    const dmg = DAMAGE_DATABASE.find(d => d.id === id);
     const qty = parseFloat(document.getElementById(`qty-${id}`).value) || 0;
     selectedDamages.set(id, { qty, unit: dmg?.unit || '处' });
   }
 }
 
 function updateCategoryCounts() {
-  Object.keys(DAMAGE_CATS).forEach(cat => {
-    const items = DAMAGE_CATS[cat];
+  Object.keys(DAMAGE_BY_CATEGORY).forEach(cat => {
+    const items = DAMAGE_BY_CATEGORY[cat];
     const selected = items.filter(d => selectedDamages.has(d.id)).length;
     const el = document.getElementById(`count-${cat}`);
     if (el) el.textContent = `${selected}/${items.length}`;
@@ -722,7 +717,7 @@ function saveEntry() {
 
   const damages = [];
   selectedDamages.forEach((data, id) => {
-    const dmg = DAMAGE_DB.find(d => d.id === id);
+    const dmg = DAMAGE_DATABASE.find(d => d.id === id);
     if (dmg && data.qty > 0) {
       damages.push({
         id: dmg.id,
