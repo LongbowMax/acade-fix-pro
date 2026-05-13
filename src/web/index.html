@@ -375,7 +375,7 @@ footer { text-align: center; padding: 3rem 0 1rem; color: var(--text-muted); fon
 <div class="loading" id="loading">
   <div style="text-align:center">
     <div class="spinner"></div>
-    <div style="margin-top:1rem;color:var(--text-secondary)">AI 正在分析病害并生成方案…</div>
+    <div style="margin-top:1rem;color:var(--text-secondary)">AI 正在分析隐患并生成方案…</div>
   </div>
 </div>
 
@@ -458,11 +458,11 @@ footer { text-align: center; padding: 3rem 0 1rem; color: var(--text-muted); fon
 
       <!-- Damage Entry -->
       <section class="card" style="animation-delay:0.1s">
-        <div class="card-title">🔍 现场病害勘查录入</div>
+        <div class="card-title">🔍 现场隐患勘查录入</div>
 
         <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem">
-          1. 先选择位置 → 2. 勾选病害类型 → 3. 输入工程量 → 4. 保存记录<br>
-          支持<strong>一个位置多选多种病害</strong>，每种病害独立工程量
+          1. 先选择位置 → 2. 勾选隐患类型 → 3. 输入工程量 → 4. 保存记录<br>
+          支持<strong>一个位置多选多种隐患</strong>，每种隐患独立工程量
         </div>
 
         <div class="grid-3" style="margin-bottom:1rem">
@@ -511,7 +511,7 @@ footer { text-align: center; padding: 3rem 0 1rem; color: var(--text-muted); fon
         </div>
 
         <div class="form-group">
-          <label>选择病害类型（可多选，每种需输入工程量）</label>
+          <label>选择隐患类型（可多选，每种需输入工程量）</label>
           <div id="damageCategories"></div>
         </div>
 
@@ -906,7 +906,7 @@ function generateProposal() {
     };
     localStorage.setItem('facadefix_current_project', JSON.stringify(projectData));
 
-    alert(`✅ 「${name}」维修方案已生成并保存！\n\n包含：\n• 勘查记录: ${inspectionRecords.length} 条\n• 涉及病害: ${new Set(inspectionRecords.flatMap(r => r.damages.map(d => d.id))).size} 类\n• 数据已保存到浏览器本地存储\n\n可在控制台查看 projectData 对象。`);
+    alert(`✅ 「${name}」维修方案已生成并保存！\n\n包含：\n• 勘查记录: ${inspectionRecords.length} 条\n• 涉及隐患: ${new Set(inspectionRecords.flatMap(r => r.damages.map(d => d.id))).size} 类\n• 数据已保存到浏览器本地存储\n\n可在控制台查看 projectData 对象。`);
   }, 1500);
 }
 
