@@ -9,6 +9,7 @@ const path = require('path');
 // ============ 配置 ============
 const CRAFT_LIBRARY_DIR = path.join(__dirname, '..', '工艺工法库');
 const PRICING_CONFIG_FILE = path.join(CRAFT_LIBRARY_DIR, '09-高空作业分级计价.json');
+const GLASS_PROCUREMENT_FILE = path.join(CRAFT_LIBRARY_DIR, '11-玻璃采购周期与替代方案.json');
 
 // ============ 工具函数 ============
 function loadJson(filePath) {
@@ -37,6 +38,7 @@ class PricingEngine {
   constructor() {
     this.craftLibraries = loadAllCraftLibraries();
     this.pricingConfig = loadPricingConfig();
+    this.glassProcurement = fs.existsSync(GLASS_PROCUREMENT_FILE) ? loadJson(GLASS_PROCUREMENT_FILE) : null;
   }
 
   /**
@@ -141,6 +143,88 @@ class PricingEngine {
   }
 
   /**
+   * 评估玻璃采购周期风险及附加成本
+   */
+  assessGlassProcurement(damages, urgencyLevel = 'standard') {
+    if (!this.glassProcurement) return null;
+    
+    const glassItems = damages.filter(d => d.category === '玻璃类维修');
+    if (glassItems.length === 0) return null;
+
+    const procurementMatrix = this.glassProcurement.procurement_matrix;
+    const strategies = this.glassProcurement.emergency_procurement_strategy;
+    
+    const assessments = [];
+    let maxProcurementDays = 0;
+    let totalUrgencyPremium = 0;
+
+    for (const item of glassItems) {
+      // 根据子类别ID匹配玻璃类型
+      let glassType = '普通中空玻璃（白玻）';
+      if (item.subcategory_id === 'GLASS-001') glassType = '普通中空玻璃（白玻）';
+      else if (item.subcategory_id === 'GLASS-003') glassType = 'Low-E中空玻璃';
+      else if (item.subcategory_id === 'GLASS-002') glassType = '普通中空玻璃（白玻）'; // 起雾修复通常用中空玻璃
+      else if (item.subcategory_id === 'GLASS-004') glassType = '普通单片浮法玻璃'; // 贴膜用单片
+
+      const matrixItem = procurementMatrix.find(p => p.glass_type.includes(glassType.split('（')[0])) || 
+                         procurementMatrix.find(p => p.category === '半定制');
+      
+      if (matrixItem) {
+        const cycleText = urgencyLevel === 'urgent_3_days' ? '1-3天' : 
+                         urgencyLevel === 'urgent_7_days' ? '7-14天' : 
+                         matrixItem.procurement_cycle_days.standard_size || matrixItem.procurement_cycle_days.tempered_only || '14-21天';
+        
+        const daysMatch = cycleText.match(/(\d+)-(\d+)/);
+        const maxDays = daysMatch ? parseInt(daysMatch[2]) : 21;
+        maxProcurementDays = Math.max(maxProcurementDays, maxDays);
+
+        // 计算加急费
+        let premiumRate = 0;
+        if (urgencyLevel === 'urgent_3_days') premiumRate = 0.35; // 平均35%
+        else if (urgencyLevel === 'urgent_7_days') premiumRate = 0.15; // 平均15%
+        
+        const itemMaterialCost = item.quantity * (matrixItem.price_range_cny_per_sqm ? 
+          parseInt(Object.values(matrixItem.price_range_cny_per_sqm)[0].split('-')[0]) : 200);
+        const urgencyCost = itemMaterialCost * premiumRate;
+        totalUrgencyPremium += urgencyCost;
+
+        assessments.push({
+          subcategory_id: item.subcategory_id,
+          glass_type: matrixItem.glass_type,
+          procurement_cycle: cycleText,
+          max_days: maxDays,
+          reliability: matrixItem.reliability,
+          urgency_premium: Math.round(urgencyCost),
+          alternative_measures: matrixItem.alternative_measures || []
+        });
+      }
+    }
+
+    // 如果采购周期超过标准工期，计算延期导致的人工+设备租赁费增加
+    const standardLeadTime = 7; // 标准7天
+    let delayCost = 0;
+    if (maxProcurementDays > standardLeadTime) {
+      const delayDays = maxProcurementDays - standardLeadTime;
+      // 估算：每天设备租赁费+人工待命费约 ¥800-1500
+      const dailyDelayCost = 1200;
+      delayCost = delayDays * dailyDelayCost;
+    }
+
+    return {
+      has_glass_items: true,
+      max_procurement_days: maxProcurementDays,
+      standard_lead_time: standardLeadTime,
+      delay_days: Math.max(0, maxProcurementDays - standardLeadTime),
+      delay_cost: Math.round(delayCost),
+      urgency_premium: Math.round(totalUrgencyPremium),
+      total_procurement_impact: Math.round(totalUrgencyPremium + delayCost),
+      urgency_level: urgencyLevel,
+      assessments,
+      risk_factors: this.glassProcurement.procurement_risk_factors || []
+    };
+  }
+
+  /**
    * 主报价函数
    */
   generateQuote(projectInfo) {
@@ -148,7 +232,8 @@ class PricingEngine {
       city = '北京',
       buildingHeight = 50,
       month = 5,
-      damages = []  // [{category, subcategory_id, quantity, unit}]
+      damages = [],  // [{category, subcategory_id, quantity, unit}]
+      urgencyLevel = 'standard'  // standard / urgent_7_days / urgent_3_days
     } = projectInfo;
 
     // 1. 获取计价参数
@@ -204,17 +289,22 @@ class PricingEngine {
     const managementFee = totalDirectCost * otherCosts.management_fee_rate;
     const profit = totalDirectCost * otherCosts.profit_margin_rate;
     
-    const subtotalBeforeTax = totalDirectCost + totalInsurance + tempFacilities + managementFee + profit;
+    // 4. 计算玻璃采购周期影响
+    const procurementImpact = this.assessGlassProcurement(damages, urgencyLevel);
+    const procurementCost = procurementImpact ? procurementImpact.total_procurement_impact : 0;
+
+    const subtotalBeforeTax = totalDirectCost + totalInsurance + tempFacilities + managementFee + profit + procurementCost;
     const tax = subtotalBeforeTax * otherCosts.tax_rate;
     const grandTotal = subtotalBeforeTax + tax;
 
     return {
-      project_info: { city, buildingHeight, month },
+      project_info: { city, buildingHeight, month, urgencyLevel },
       pricing_parameters: {
         height_tier: heightTier,
         season: season,
         region_coefficient: regionCoeff
       },
+      procurement: procurementImpact,
       items,
       summary: {
         total_direct_cost: Math.round(totalDirectCost),
@@ -226,6 +316,7 @@ class PricingEngine {
         temporary_facilities: Math.round(tempFacilities),
         management_fee: Math.round(managementFee),
         profit: Math.round(profit),
+        procurement_impact: procurementCost,
         subtotal_before_tax: Math.round(subtotalBeforeTax),
         tax: Math.round(tax),
         grand_total: Math.round(grandTotal)
@@ -271,6 +362,32 @@ function formatQuote(quote) {
   lines.push(`  临时设施费:             ¥${quote.summary.temporary_facilities.toLocaleString()}`);
   lines.push(`  管理费:                 ¥${quote.summary.management_fee.toLocaleString()}`);
   lines.push(`  利润:                   ¥${quote.summary.profit.toLocaleString()}`);
+  
+  // 玻璃采购周期影响
+  if (quote.procurement && quote.procurement.has_glass_items) {
+    lines.push('-'.repeat(60));
+    lines.push('玻璃采购周期影响:');
+    lines.push(`  最长采购周期:           ${quote.procurement.max_procurement_days}天`);
+    lines.push(`  标准工期:               ${quote.procurement.standard_lead_time}天`);
+    if (quote.procurement.delay_days > 0) {
+      lines.push(`  延期天数:               ${quote.procurement.delay_days}天`);
+      lines.push(`  延期成本(人工+设备):    ¥${quote.procurement.delay_cost.toLocaleString()}`);
+    }
+    if (quote.procurement.urgency_premium > 0) {
+      lines.push(`  加急采购溢价:           ¥${quote.procurement.urgency_premium.toLocaleString()}`);
+    }
+    lines.push(`  采购影响合计:           ¥${quote.summary.procurement_impact.toLocaleString()}`);
+    
+    // 风险提示
+    const highRiskItems = quote.procurement.assessments.filter(a => a.reliability === '低' || a.reliability === '极低');
+    if (highRiskItems.length > 0) {
+      lines.push(`  ⚠️ 高风险玻璃类型:`);
+      for (const item of highRiskItems) {
+        lines.push(`     - ${item.glass_type}: ${item.procurement_cycle}`);
+      }
+    }
+  }
+  
   lines.push(`  税前小计:               ¥${quote.summary.subtotal_before_tax.toLocaleString()}`);
   lines.push(`  税金(9%):               ¥${quote.summary.tax.toLocaleString()}`);
   lines.push('='.repeat(60));
@@ -287,11 +404,12 @@ module.exports = { PricingEngine, formatQuote };
 if (require.main === module) {
   const engine = new PricingEngine();
   
-  // Demo: 模拟华融大厦维修项目
+  // Demo: 模拟华融大厦维修项目（标准工期）
   const demoProject = {
     city: '北京',
     buildingHeight: 120,
     month: 5,
+    urgencyLevel: 'standard',
     damages: [
       { category: '密封胶类维修', subcategory_id: 'SEAL-001', quantity: 850, unit: 'm' },
       { category: '玻璃类维修', subcategory_id: 'GLASS-001', quantity: 12, unit: '块' },
@@ -304,9 +422,20 @@ if (require.main === module) {
     ]
   };
 
-  console.log('\n🏗️  Demo项目: 华融大厦幕墙维修');
+  console.log('\n🏗️  Demo项目: 华融大厦幕墙维修（标准工期）');
   const quote = engine.generateQuote(demoProject);
   console.log(formatQuote(quote));
+  
+  // 加急报价对比
+  console.log('\n\n' + '='.repeat(60));
+  console.log('  加急报价对比（7天到货）');
+  console.log('='.repeat(60));
+  const urgentProject = { ...demoProject, urgencyLevel: 'urgent_7_days' };
+  const urgentQuote = engine.generateQuote(urgentProject);
+  const diff = urgentQuote.summary.grand_total - quote.summary.grand_total;
+  console.log(`标准报价: ¥${quote.summary.grand_total.toLocaleString()}`);
+  console.log(`加急报价: ¥${urgentQuote.summary.grand_total.toLocaleString()}`);
+  console.log(`差额: +¥${diff.toLocaleString()} (${(diff/quote.summary.grand_total*100).toFixed(1)}%)`);
   
   // 输出JSON便于程序调用
   console.log('\n📦 JSON输出 (前3项):');

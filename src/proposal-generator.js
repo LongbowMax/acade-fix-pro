@@ -9,6 +9,8 @@ const { PricingEngine } = require('./pricing-engine');
 
 // ============ 配置 ============
 const CRAFT_LIBRARY_DIR = path.join(__dirname, '..', '工艺工法库');
+const ENV_ASSESSMENT_FILE = path.join(CRAFT_LIBRARY_DIR, '10-维修环境条件评估.json');
+const GLASS_PROCUREMENT_FILE = path.join(CRAFT_LIBRARY_DIR, '11-玻璃采购周期与替代方案.json');
 
 // ============ 工具函数 ============
 function loadJson(filePath) {
@@ -33,30 +35,80 @@ class ProposalGenerator {
   constructor() {
     this.craftLibraries = loadAllCraftLibraries();
     this.pricingEngine = new PricingEngine();
+    this.envAssessment = fs.existsSync(ENV_ASSESSMENT_FILE) ? loadJson(ENV_ASSESSMENT_FILE) : null;
+    this.glassProcurement = fs.existsSync(GLASS_PROCUREMENT_FILE) ? loadJson(GLASS_PROCUREMENT_FILE) : null;
   }
 
   /**
    * 生成完整维修方案
    */
   generate(projectInfo, inspectionRecords) {
-    // 1. 匹配工艺工法
+    // 1. 环境条件评估（前置检查）
+    const envAssessment = this.assessEnvironment(projectInfo);
+    
+    // 2. 匹配工艺工法
     const matchedMethods = this.matchMethods(inspectionRecords);
     
-    // 2. 生成施工方案
+    // 3. 生成施工方案
     const constructionPlan = this.buildConstructionPlan(matchedMethods, inspectionRecords);
     
-    // 3. 计算预算
+    // 4. 计算预算（含玻璃采购周期）
     const quote = this.calculateQuote(projectInfo, matchedMethods);
     
-    // 4. 生成材料清单
+    // 5. 生成材料清单
     const materialList = this.buildMaterialList(matchedMethods);
     
-    // 5. 生成进度计划
-    const schedule = this.buildSchedule(constructionPlan);
+    // 6. 生成进度计划（含采购周期）
+    const schedule = this.buildSchedule(constructionPlan, quote);
     
-    // 6. 生成报告
+    // 7. 生成报告
     return this.buildReport(projectInfo, inspectionRecords, matchedMethods, 
-      constructionPlan, materialList, schedule, quote);
+      constructionPlan, materialList, schedule, quote, envAssessment);
+  }
+
+  /**
+   * 环境条件评估
+   */
+  assessEnvironment(projectInfo) {
+    if (!this.envAssessment) return null;
+    
+    const result = {
+      assessed: true,
+      buildingHeight: projectInfo.buildingHeight,
+      modules: []
+    };
+    
+    // 根据建筑高度推荐设备
+    const height = projectInfo.buildingHeight || 0;
+    let equipmentRec = '';
+    if (height <= 30) equipmentRec = '吊篮为主，脚手架辅助';
+    else if (height <= 60) equipmentRec = '吊篮为主，绳降补充盲区';
+    else if (height <= 100) equipmentRec = '优先利用自带擦窗机，不足部分用吊篮';
+    else equipmentRec = '自带擦窗机为主，特种吊篮/专业高空作业团队';
+    
+    result.modules.push({
+      module: '高空作业设备可达性',
+      recommendation: equipmentRec,
+      risk_level: height > 100 ? '高' : height > 60 ? '中' : '低'
+    });
+    
+    // 城市气象参考
+    const city = projectInfo.city || '北京';
+    const cityData = this.envAssessment.assessment_modules
+      .find(m => m.module_id === 'ENV-04')?.checklist
+      .find(c => c.item_id === 'ENV-04-05')?.reference_data;
+    
+    if (cityData && cityData[city.toLowerCase()]) {
+      const data = cityData[city.toLowerCase()];
+      result.modules.push({
+        module: '气象与施工窗口期',
+        optimal_months: data.optimal_months,
+        effective_work_days: data.effective_work_days_per_month,
+        notes: data.notes
+      });
+    }
+    
+    return result;
   }
 
   /**
@@ -227,11 +279,25 @@ class ProposalGenerator {
   /**
    * 生成进度计划
    */
-  buildSchedule(plan) {
+  buildSchedule(constructionPlan, quote) {
     const schedule = [];
     let dayOffset = 0;
     
-    for (const phase of plan) {
+    // 如果存在玻璃采购周期影响，前置采购阶段
+    const procurementDays = quote?.procurement?.max_procurement_days || 0;
+    if (procurementDays > 0) {
+      schedule.push({
+        phase: '材料采购与准备',
+        startDay: 1,
+        endDay: procurementDays,
+        duration: procurementDays,
+        methods: ['玻璃及材料下单', '供应商确认', '材料进场检验'],
+        description: `玻璃采购周期${procurementDays}天，需提前下单`
+      });
+      dayOffset = procurementDays;
+    }
+    
+    for (const phase of constructionPlan) {
       const category = phase.category;
       const methods = phase.consolidated;
       
@@ -277,7 +343,7 @@ class ProposalGenerator {
   /**
    * 生成报告
    */
-  buildReport(projectInfo, records, methods, plan, materials, schedule, quote) {
+  buildReport(projectInfo, records, methods, plan, materials, schedule, quote, envAssessment) {
     const now = new Date();
     const reportDate = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
     
@@ -313,6 +379,7 @@ class ProposalGenerator {
         items: materials
       },
       budget: quote,
+      envAssessment,
       qualityStandards: this.extractQualityStandards(methods),
       safetyRequirements: this.extractSafetyRequirements(methods)
     };
@@ -444,8 +511,28 @@ function formatReportToMarkdown(report) {
   }
   lines.push('');
 
-  // 6. 预算报价
-  lines.push('## 六、预算报价');
+  // 环境评估
+  if (report.envAssessment && report.envAssessment.assessed) {
+    lines.push('## 六、施工环境评估');
+    lines.push('');
+    for (const mod of report.envAssessment.modules) {
+      lines.push(`### ${mod.module}`);
+      if (mod.recommendation) {
+        lines.push(`- 设备推荐: ${mod.recommendation}`);
+        lines.push(`- 风险等级: ${mod.risk_level}`);
+      }
+      if (mod.optimal_months) {
+        lines.push(`- 最佳施工月份: ${mod.optimal_months.join('、')}月`);
+        lines.push(`- 月均有效施工天数: ${mod.effective_work_days}天`);
+        lines.push(`- 备注: ${mod.notes}`);
+      }
+      lines.push('');
+    }
+    lines.push('');
+  }
+
+  // 7. 预算报价
+  lines.push('## 七、预算报价');
   lines.push('');
   lines.push('### 计价参数');
   lines.push('');
@@ -453,6 +540,28 @@ function formatReportToMarkdown(report) {
   lines.push(`- 地区系数: ${b.pricing_parameters?.region_coefficient || 1}`);
   lines.push(`- 季节系数: ${b.pricing_parameters?.season?.name || '未计算'} (×${b.pricing_parameters?.season?.labor || 1})`);
   lines.push('');
+  
+  // 玻璃采购周期提示
+  if (b.procurement && b.procurement.has_glass_items) {
+    lines.push('### 玻璃采购周期');
+    lines.push('');
+    lines.push(`- 最长采购周期: ${b.procurement.max_procurement_days}天`);
+    lines.push(`- 标准工期: ${b.procurement.standard_lead_time}天`);
+    if (b.procurement.delay_days > 0) {
+      lines.push(`- 延期天数: ${b.procurement.delay_days}天`);
+      lines.push(`- 延期成本: ¥${b.procurement.delay_cost.toLocaleString()}`);
+    }
+    lines.push('');
+    
+    const highRiskItems = b.procurement.assessments.filter(a => a.reliability === '低' || a.reliability === '极低');
+    if (highRiskItems.length > 0) {
+      lines.push('**⚠️ 高风险玻璃类型:**');
+      for (const item of highRiskItems) {
+        lines.push(`- ${item.glass_type}: ${item.procurement_cycle}`);
+      }
+      lines.push('');
+    }
+  }
   
   lines.push('### 费用汇总');
   lines.push('');
@@ -463,20 +572,23 @@ function formatReportToMarkdown(report) {
   lines.push(`| 临时设施费 | ${(b.summary?.temporary_facilities || 0).toLocaleString()} |`);
   lines.push(`| 管理费 | ${(b.summary?.management_fee || 0).toLocaleString()} |`);
   lines.push(`| 利润 | ${(b.summary?.profit || 0).toLocaleString()} |`);
+  if (b.summary?.procurement_impact > 0) {
+    lines.push(`| 采购周期影响 | ${b.summary.procurement_impact.toLocaleString()} |`);
+  }
   lines.push(`| 税金(9%) | ${(b.summary?.tax || 0).toLocaleString()} |`);
   lines.push(`| **总报价** | **${(b.summary?.grand_total || 0).toLocaleString()}** |`);
   lines.push('');
 
-  // 7. 质量标准
-  lines.push('## 七、质量标准');
+  // 8. 质量标准
+  lines.push('## 八、质量标准');
   lines.push('');
   for (const std of report.qualityStandards) {
     lines.push(`- ${std}`);
   }
   lines.push('');
 
-  // 8. 安全要求
-  lines.push('## 八、安全文明施工');
+  // 9. 安全要求
+  lines.push('## 九、安全文明施工');
   lines.push('');
   for (const req of report.safetyRequirements) {
     lines.push(`- ${req}`);
@@ -489,8 +601,8 @@ function formatReportToMarkdown(report) {
   lines.push('- 恶劣天气（大风/暴雨）禁止室外作业');
   lines.push('');
 
-  // 9. 附录
-  lines.push('## 九、附录');
+  // 10. 附录
+  lines.push('## 十、附录');
   lines.push('');
   lines.push('### 免责声明');
   lines.push('');

@@ -1,0 +1,329 @@
+{
+  "category": "玻璃采购周期与替代方案",
+  "category_en": "Glass Procurement Cycle & Alternative Solutions",
+  "description": "幕墙维修项目中玻璃材料的采购周期管理与应急替代措施。不同玻璃类型因生产工艺、定制程度、供应链等因素，采购周期差异巨大，是影响项目工期的最大不确定因素之一。",
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2026-05-13",
+    "author": "FacadeFix Pro",
+    "notes": "本模块为项目管理的前置规划项，在方案设计和工期排布之前执行。直接影响合同工期约定、报价中的工期预留、以及现场施工组织设计。"
+  },
+  "procurement_matrix": [
+    {
+      "glass_type": "普通单片浮法玻璃",
+      "category": "常规现货",
+      "typical_thickness": ["6mm", "8mm", "10mm", "12mm"],
+      "standard_sizes": ["2440×3660", "3300×4880", "3300×6000"],
+      "procurement_cycle_days": {
+        "in_stock": "1-3天",
+        "order_to_delivery": "3-7天",
+        "notes": "大型玻璃厂常备库存，厚度6-12mm最常见"
+      },
+      "price_range_cny_per_sqm": {
+        "6mm": "30-50",
+        "8mm": "40-60",
+        "10mm": "55-80",
+        "12mm": "70-100"
+      },
+      "reliability": "高",
+      "emergency_feasibility": "高",
+      "alternative_measures": [
+        "直接联系本地玻璃经销商现货",
+        "联系附近加工厂调货",
+        "使用同厚度不同品牌玻璃应急（需确认性能参数）"
+      ]
+    },
+    {
+      "glass_type": "普通中空玻璃（白玻）",
+      "category": "半定制",
+      "typical_config": ["6+12A+6", "8+16A+8", "10+12A+10"],
+      "procurement_cycle_days": {
+        "standard_size": "7-14天",
+        "non_standard_size": "14-21天",
+        "notes": "需合片加工，标准尺寸周期短，异形/大尺寸周期长"
+      },
+      "price_range_cny_per_sqm": {
+        "6+12A+6": "120-180",
+        "8+16A+8": "180-260",
+        "10+12A+10": "220-320"
+      },
+      "reliability": "中",
+      "emergency_feasibility": "中",
+      "alternative_measures": [
+        "联系本地中空玻璃加工厂加急排产（加急费10-20%）",
+        "拆用同项目其他区域可替换玻璃（如已拆除的旧玻璃经检测可用）",
+        "临时安装普通单片玻璃+密封处理（仅限非结构部位，需尽快更换）"
+      ]
+    },
+    {
+      "glass_type": "Low-E中空玻璃",
+      "category": "定制",
+      "typical_config": [
+        "6Low-E+12A+6",
+        "8Low-E+16Ar+8",
+        "10Low-E+12A+10"
+      ],
+      "procurement_cycle_days": {
+        "domestic_brand": "15-25天",
+        "imported_brand": "45-90天",
+        "notes": "Low-E膜层需磁控溅射工艺，进口品牌（如Guardian、PPG）周期更长"
+      },
+      "price_range_cny_per_sqm": {
+        "6Low-E+12A+6": "200-350",
+        "8Low-E+16Ar+8": "300-500",
+        "10Low-E+12A+10": "400-650"
+      },
+      "reliability": "低",
+      "emergency_feasibility": "低",
+      "alternative_measures": [
+        "优先选用国内品牌（南玻、信义、旗滨）替代进口，缩短至15-20天",
+        "确认原幕墙设计是否允许不同SHGC值的Low-E膜替代",
+        "如为单银Low-E，可临时用双银替代（性能更好，价格略高）",
+        "紧急情况下：先用白玻中空玻璃临时安装，后续再更换Low-E玻璃（需业主书面同意）",
+        "联系玻璃厂查看是否有相近规格的库存尾货"
+      ]
+    },
+    {
+      "glass_type": "钢化玻璃（单片/中空）",
+      "category": "加工定制",
+      "typical_config": ["钢化单片", "钢化中空", "半钢化中空"],
+      "procurement_cycle_days": {
+        "tempered_only": "7-14天",
+        "tempered_ig_unit": "14-21天",
+        "notes": "钢化需先切割再钢化，不可钢化后切割，故需预留加工时间"
+      },
+      "price_range_cny_per_sqm": {
+        "6mm_tempered": "60-90",
+        "8mm_tempered": "80-120",
+        "6+12A+6_tempered_ig": "180-280"
+      },
+      "reliability": "中",
+      "emergency_feasibility": "中",
+      "alternative_measres": [
+        "确认原设计是否可用半钢化（Heat Strengthened）替代，加工周期略短",
+        "大型加工厂有加急通道（3-5天钢化），需额外费用20-30%",
+        "小面积破损可考虑玻璃修复剂临时处理（仅限非受力部位）"
+      ]
+    },
+    {
+      "glass_type": "夹胶玻璃（PVB/SGP）",
+      "category": "定制",
+      "typical_config": [
+        "6+1.14PVB+6",
+        "8+1.52PVB+8",
+        "10+2.28SGP+10"
+      ],
+      "procurement_cycle_days": {
+        "pvb_domestic": "14-21天",
+        "pvb_imported": "30-45天",
+        "sgp": "30-60天",
+        "notes": "SGP（离子性中间膜）依赖进口（杜邦），周期极长"
+      },
+      "price_range_cny_per_sqm": {
+        "6+1.14PVB+6": "180-280",
+        "8+1.52PVB+8": "280-400",
+        "10+2.28SGP+10": "600-900"
+      },
+      "reliability": "低",
+      "emergency_feasibility": "低",
+      "alternative_measures": [
+        "SGP夹胶紧急时可用加厚PVB夹胶替代（需结构工程师确认承载力）",
+        "优先联系有SGP库存的大型玻璃厂（如南玻、北玻）",
+        "小面积夹胶破损可采用局部夹胶修复工艺（仅限边缘小破损）",
+        "如为雨棚/栏杆等安全玻璃，紧急情况下可用钢化玻璃+贴膜临时替代（需标注临时措施）"
+      ]
+    },
+    {
+      "glass_type": "超白玻璃",
+      "category": "半定制",
+      "typical_config": ["超白单片", "超白中空", "超白Low-E中空"],
+      "procurement_cycle_days": {
+        "standard": "10-20天",
+        "low_e_coated": "20-35天",
+        "notes": "超白玻原料需精选低铁石英砂，大型厂常备，小型厂需调货"
+      },
+      "price_range_cny_per_sqm": {
+        "6mm_super_clear": "80-120",
+        "8mm_super_clear": "120-180",
+        "6+12A+6_super_clear_ig": "200-320"
+      },
+      "reliability": "中",
+      "emergency_feasibility": "中",
+      "alternative_measures": [
+        "高透白玻（高白玻）可临时替代超白玻（透光率略低，肉眼难辨）",
+        "如用于采光顶，可临时用普通白玻替代（会有轻微泛绿）"
+      ]
+    },
+    {
+      "glass_type": "防火玻璃（复合/单片铯钾）",
+      "category": "特种定制",
+      "typical_config": [
+        "6mm单片铯钾防火",
+        "5+1+5复合防火",
+        "10+2+10复合防火"
+      ],
+      "procurement_cycle_days": {
+        "single_layer_cesium_potassium": "14-25天",
+        "composite_fire_rated": "21-45天",
+        "notes": "需消防认证（型式检验报告），不可随意替代"
+      },
+      "price_range_cny_per_sqm": {
+        "6mm_fire_rated_60min": "300-500",
+        "6mm_fire_rated_90min": "500-800",
+        "composite_60min": "400-700"
+      },
+      "reliability": "低",
+      "emergency_feasibility": "极低",
+      "alternative_measures": [
+        "防火玻璃原则上不可替代，必须等原厂供货",
+        "紧急情况下：在防火分区边界增设临时防火卷帘/挡烟垂壁（需消防部门认可）",
+        "如为防火窗，可临时用普通钢化玻璃+防火涂料处理（仅限临时，需消防备案）",
+        "联系具备消防玻璃生产资质的厂家加急排产（通常加急费30-50%）"
+      ]
+    },
+    {
+      "glass_type": "异形玻璃（弯钢/双曲/彩釉）",
+      "category": "高度定制",
+      "typical_config": [
+        "弯钢化中空",
+        "双曲面夹胶",
+        "彩釉钢化中空"
+      ],
+      "procurement_cycle_days": {
+        "bent_tempered": "30-45天",
+        "double_curved": "45-90天",
+        "ceramic_frit": "21-35天",
+        "notes": "需开模/定制模具，双曲面需3D建模和CNC加工"
+      },
+      "price_range_cny_per_sqm": {
+        "bent_tempered_ig": "500-800",
+        "double_curved_laminated": "1000-3000",
+        "ceramic_frit_tempered": "400-700"
+      },
+      "reliability": "极低",
+      "emergency_feasibility": "极低",
+      "alternative_measures": [
+        "弯钢玻璃紧急时可用小尺寸平板玻璃拼接（视觉差，仅限非主要视觉面）",
+        "彩釉玻璃可临时用透明玻璃+外部彩釉贴膜替代（效果接近，耐久性差）",
+        "双曲面玻璃几乎无法替代，必须等原厂生产",
+        "如为艺术装饰玻璃，可考虑临时安装亚克力/PC板（需确认荷载）"
+      ]
+    },
+    {
+      "glass_type": "真空玻璃",
+      "category": "高端定制",
+      "typical_config": ["VIG真空玻璃"],
+      "procurement_cycle_days": {
+        "standard": "45-90天",
+        "notes": "国内仅有少数厂家具备生产能力（如北玻、兰迪）"
+      },
+      "price_range_cny_per_sqm": {
+        "vig_standard": "800-1500"
+      },
+      "reliability": "极低",
+      "emergency_feasibility": "极低",
+      "alternative_measures": [
+        "真空玻璃无法替代，必须原厂定制",
+        "紧急情况下可用Low-E中空+氩气填充临时替代（保温性能接近，隔音略差）",
+        "联系兰迪、北玻等头部厂家查看是否有库存或临近项目余货"
+      ]
+    }
+  ],
+  "procurement_risk_factors": [
+    {
+      "factor": "尺寸非标",
+      "impact": "周期延长50-100%",
+      "mitigation": "尽可能在设计阶段采用标准板尺寸；维修时测量精确到±2mm"
+    },
+    {
+      "factor": "颜色/膜系匹配",
+      "impact": "Low-E膜不同批次可能存在色差",
+      "mitigation": "要求厂家提供同批次产品；大面积更换时整面更换避免色差"
+    },
+    {
+      "factor": "节假日停工",
+      "impact": "春节前后工厂停工15-30天",
+      "mitigation": "年前提前30天下单；合同中约定节假日顺延条款"
+    },
+    {
+      "factor": "环保限产",
+      "impact": "北方采暖季（11月-次年3月）玻璃厂可能限产",
+      "mitigation": "选择南方厂家；提前锁定产能"
+    },
+    {
+      "factor": "物流运输",
+      "impact": "超大板玻璃需专车运输，偏远地区运费高",
+      "mitigation": "选择就近厂家；提前规划运输路线（限高/限宽）"
+    },
+    {
+      "factor": "原材料涨价",
+      "impact": "纯碱、石英砂价格波动影响玻璃价格",
+      "mitigation": "合同中约定价格调整机制；提前锁定价格"
+    }
+  ],
+  "emergency_procurement_strategy": {
+    "level_1_urgent_3_days": {
+      "description": "3天内必须到货（如玻璃爆裂导致安全风险）",
+      "actions": [
+        "联系本地最大玻璃经销商现货库存",
+        "联系3-5家加工厂同时询价/调货",
+        "确认是否可用相近规格替代（厚度±2mm内，尺寸微调）",
+        "如为安全玻璃破损，优先用木板/亚克力板临时封堵（防坠落）"
+      ],
+      "cost_premium": "现货溢价20-50%"
+    },
+    "level_2_urgent_7_days": {
+      "description": "7天内需要（常规维修项目）",
+      "actions": [
+        "向签约玻璃厂下达加急订单",
+        "支付加急费（通常10-20%）",
+        "同时联系备选厂家以防主厂延误"
+      ],
+      "cost_premium": "加急费10-20%"
+    },
+    "level_3_standard_14_30_days": {
+      "description": "常规采购周期",
+      "actions": [
+        "按正常流程下单",
+        "每周跟进生产进度",
+        "到货前3天预约运输车辆"
+      ],
+      "cost_premium": "无"
+    },
+    "level_4_long_lead_30_90_days": {
+      "description": "进口/异形/特种玻璃",
+      "actions": [
+        "项目启动即下单（设计确认后第一时间）",
+        "支付预付款锁定产能",
+        "每两周视频/现场验厂跟进",
+        "提前准备报关文件（进口玻璃）"
+      ],
+      "cost_premium": "可能需要预付款30-50%"
+    }
+  },
+  "inventory_management_recommendations": {
+    "for_large_projects": [
+      "5000㎡以上项目：建议现场设立临时材料仓库",
+      "玻璃到场后垂直运输至各楼层临时堆放点",
+      "按施工顺序分批到货，减少现场堆放压力",
+      "易碎品购买运输险和现场堆放险"
+    ],
+    "for_maintenance_companies": [
+      "与2-3家玻璃厂签订年度框架协议，确保优先排产权",
+      "常备应急玻璃库存（6mm/8mm钢化白玻各20-50㎡）",
+      "建立玻璃供应商分级名录（A级：7天内，B级：14天内，C级：30天内）",
+      "定期（每季度）更新各厂家库存情况和产能状态"
+    ],
+    "for_cost_estimation": [
+      "报价时明确约定玻璃到场时间和延期责任",
+      "长周期玻璃（Low-E/夹胶/异形）在报价中单独列项并标注预计周期",
+      "建议合同中约定：如因玻璃延期导致工期延长，人工和设备租赁费按实结算"
+    ]
+  },
+  "ai_notes": [
+    "玻璃采购周期是幕墙维修项目工期的最大不确定因素，报价时务必预留缓冲时间",
+    "建议在项目启动后的第一件事就是确认玻璃采购周期，而不是等到施工前才下单",
+    "对于历史建筑/进口幕墙，建议提前拆除一块玻璃送样匹配，避免批量生产后颜色/膜系不匹配",
+    "维修项目如遇到玻璃采购困难，可考虑与业主协商分期施工：先处理非玻璃类维修，玻璃到位后再处理玻璃更换"
+  ]
+}

@@ -1,0 +1,622 @@
+{
+  "category": "维修环境条件评估",
+  "category_en": "Maintenance Environment Assessment",
+  "description": "幕墙维修施工前的环境条件核查清单，包括高空作业设备可达性、物资运输条件、现场施工条件、气象约束等。用于判断工法可行性、确定设备选型、评估附加成本。",
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2026-05-13",
+    "author": "FacadeFix Pro",
+    "notes": "此模块为前置评估项，在工法匹配和报价生成之前执行。评估结果直接影响工法选择和设备成本。"
+  },
+  "assessment_modules": [
+    {
+      "module_id": "ENV-01",
+      "module_name": "高空作业设备可达性评估",
+      "description": "评估现有/需搭建的高空作业设备能否覆盖全部维修区域",
+      "checklist": [
+        {
+          "item_id": "ENV-01-01",
+          "item_name": "擦窗机（建筑自带）",
+          "check_questions": [
+            "建筑是否配有永久式擦窗机？",
+            "擦窗机覆盖范围是否包含全部维修区域？",
+            "擦窗机额定载重是否满足人员+材料运输需求？",
+            "擦窗机最近一次年检/检测是否在有效期内？",
+            "擦窗机轨道/支架是否有腐蚀或结构损伤？",
+            "擦窗机控制箱及电气系统是否完好？"
+          ],
+          "evaluation_criteria": {
+            "pass": "擦窗机在有效期内且覆盖全部维修区域",
+            "conditional": "擦窗机部分区域不可达，需补充吊篮/蜘蛛人",
+            "fail": "擦窗机已报废或覆盖盲区超过30%"
+          },
+          "cost_impact": {
+            "pass": 0,
+            "conditional": "需额外计算补充设备费用",
+            "fail": "需全部租赁替代设备，参考09-高空作业分级计价设备租赁费"
+          },
+          "ai_notes": "很多超高层建筑竣工时配有擦窗机，但年久失修率高，务必现场核实"
+        },
+        {
+          "item_id": "ENV-01-02",
+          "item_name": "吊篮架设条件",
+          "check_questions": [
+            "屋面是否有可靠的吊篮锚固点？（预埋件/配重式）",
+            "屋面结构承载能力是否满足吊篮锚固要求？（≥15kN/点）",
+            "屋面高度是否满足吊篮悬臂伸出长度要求？",
+            "吊篮跨度是否可覆盖全部维修区域？（含转角处）",
+            "屋面是否有障碍物影响吊篮架设？（女儿墙、设备机房、冷却塔等）",
+            "是否需搭设过渡平台解决转角/凹凸立面盲区？"
+          ],
+          "equipment_specs": {
+            "common_models": ["ZLP630", "ZLP800", "GD型电动吊篮"],
+            "max_span_m": 8,
+            "rated_load_kg": 630,
+            "suspension_length_max_m": 200,
+            "tilt_angle_max_deg": 8
+          },
+          "evaluation_criteria": {
+            "pass": "屋面锚固条件良好，吊篮可覆盖全部维修区域",
+            "conditional": "部分区域需特殊搭设方案（过渡平台/辅助锚固）",
+            "fail": "屋面无法架设吊篮（如曲面屋顶/无锚固条件），需改用擦窗机/蜘蛛人"
+          },
+          "cost_impact": {
+            "pass": "按标准吊篮租赁费计算",
+            "conditional": "租赁费上浮20%-50%（特殊搭设）",
+            "fail": "需选用替代方案，成本可能增加50%-100%"
+          },
+          "precautions": [
+            "吊篮架设需经专项方案审批",
+            "锚固点承载力需现场检测确认",
+            "风速＞6级（10.8m/s）时禁止使用吊篮",
+            "吊篮每日使用前需做空载运行检查"
+          ]
+        },
+        {
+          "item_id": "ENV-01-03",
+          "item_name": "绳降作业（蜘蛛人）适用性",
+          "check_questions": [
+            "建筑立面是否适合绳降作业？（无过多突出构件/横向遮挡）",
+            "屋面是否有可靠的绳降锚固点？",
+            "维修作业负载是否在绳降承载范围内？（一般≤50kg工具+材料）",
+            "作业高度及立面复杂程度是否在绳降适用范围？",
+            "当地安监部门是否允许绳降作业？（部分城市有限制）"
+          ],
+          "applicable_scenarios": [
+            "轻量级维修（密封胶更换、局部清洗、检测）",
+            "立面复杂、吊篮无法覆盖的区域补充作业",
+            "紧急抢修、小面积维修",
+            "历史建筑/文物保护建筑（不可在屋面打孔锚固时）"
+          ],
+          "not_applicable_scenarios": [
+            "玻璃板块更换等重物运输",
+            "结构胶整体更换等大面积作业",
+            "风力较大地区（绳降抗风能力弱）",
+            "立面有密集横梁/空调机位等障碍物"
+          ],
+          "evaluation_criteria": {
+            "pass": "立面条件良好，维修内容适合轻量作业",
+            "conditional": "仅部分区域/部分工序可用绳降",
+            "fail": "作业内容涉及重物或立面条件不适合"
+          },
+          "cost_impact": {
+            "pass": "人工费参考09号文件高空作业等级对应单价",
+            "conditional": "混合方案，分别计算",
+            "fail": "不适用，不计入"
+          },
+          "ai_notes": "蜘蛛人作业灵活但承载有限，适合轻量维修；重物更换必须用吊篮/擦窗机"
+        },
+        {
+          "item_id": "ENV-01-04",
+          "item_name": "脚手架搭设（低层/特殊区域）",
+          "check_questions": [
+            "建筑高度是否适合脚手架？（一般≤24m）",
+            "首层地面是否有搭设脚手架的空间？",
+            "是否影响首层商铺/出入口/停车场？",
+            "是否需要满堂脚手架还是仅局部搭设？",
+            "当地是否需办理脚手架搭设审批手续？"
+          ],
+          "evaluation_criteria": {
+            "pass": "低层建筑，地面条件允许搭设",
+            "conditional": "需局部搭设或需协调地面使用",
+            "fail": "高层不适用，或地面无条件搭设"
+          },
+          "cost_impact": {
+            "pass": "脚手架搭拆费约¥25-45/㎡（含搭拆+租赁+拆除）",
+            "conditional": "费用上浮30%（协调成本高）",
+            "fail": "不适用"
+          }
+        },
+        {
+          "item_id": "ENV-01-05",
+          "item_name": "可达性综合评估",
+          "description": "汇总上述设备条件，给出综合可达性结论",
+          "assessment_matrix": [
+            {
+              "building_height": "≤30m（≤10层）",
+              "recommended_equipment": "吊篮为主，脚手架辅助（低层区域）",
+              "coverage_note": "一般可达到95%以上覆盖面"
+            },
+            {
+              "building_height": "30-60m（10-20层）",
+              "recommended_equipment": "吊篮为主，绳降补充盲区",
+              "coverage_note": "转角/凹凸处需特殊方案"
+            },
+            {
+              "building_height": "60-100m（20-30层）",
+              "recommended_equipment": "优先利用自带擦窗机，不足部分用吊篮补充",
+              "coverage_note": "需核实擦窗机覆盖盲区"
+            },
+            {
+              "building_height": ">100m（>30层）",
+              "recommended_equipment": "自带擦窗机为主，特种吊篮/专业高空作业团队",
+              "coverage_note": "必须编制专项施工方案，报安监审批"
+            }
+          ],
+          "blind_spot_handling": {
+            "description": "常见盲区及处理方式",
+            "common_blind_spots": [
+              "建筑转角处（吊篮无法覆盖）",
+              "檐口/挑檐下方（设备无法深入）",
+              "立面凹凸变化区域（设备行程受限）",
+              "底部裙房与主塔楼衔接处"
+            ],
+            "solutions": [
+              "搭设过渡平台连接不同设备作业区域",
+              "使用短距吊篮专门覆盖盲区",
+              "绳降人员辅助处理边角区域",
+              "调整施工顺序，盲区区域最后处理"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "module_id": "ENV-02",
+      "module_name": "物资运输条件评估",
+      "description": "评估维修材料、设备、工具进出建筑及垂直运输的条件",
+      "checklist": [
+        {
+          "item_id": "ENV-02-01",
+          "item_name": "货梯/电梯尺寸与载重",
+          "check_questions": [
+            "货梯轿厢内部净尺寸（宽×深×高）？",
+            "货梯额定载重（kg）？",
+            "货梯门洞尺寸是否满足最大物料通过？",
+            "电梯数量是否满足施工高峰期运输需求？",
+            "是否可专用一部电梯供施工使用？（需物业协调）",
+            "电梯运行时间段是否受限？（如仅非营业时段）"
+          ],
+          "max_material_dimensions_check": {
+            "description": "常见维修最大物料尺寸参考",
+            "glass_panel": {
+              "typical_max_mm": "2400×3600×12",
+              "weight_kg": "约150-400（依面积和厚度）",
+              "note": "中空玻璃更重，需核实"
+            },
+            "structural_sealant_boxes": {
+              "typical_max_mm": "600×300×200",
+              "weight_kg": "约15-30",
+              "note": "体积不大，一般电梯无问题"
+            },
+            "weather_sealant_tubes": {
+              "typical_max_mm": "300×100×80（单支）",
+              "weight_kg": "约0.5（单支）",
+              "note": "密封胶更换项目对电梯要求最低"
+            },
+            "aluminum_profile": {
+              "typical_max_mm": "6000（整根型材长度）",
+              "weight_kg": "约8-15",
+              "note": "长型材可能需要截断后上楼"
+            },
+            "fireproof_material": {
+              "typical_max_mm": "1200×600×50（岩棉板）",
+              "weight_kg": "约10-20",
+              "note": "防火棉卷可压缩运输"
+            }
+          },
+          "evaluation_criteria": {
+            "pass": "货梯尺寸和载重满足所有维修物料运输",
+            "conditional": "部分大件需拆分运输或调整运输方案",
+            "fail": "货梯无法满足基本运输需求（极少见）"
+          },
+          "precautions": [
+            "玻璃板块上楼需专用搬运架，不可平放",
+            "密封胶/结构胶需避免高温暴晒储存",
+            "提前与物业确认电梯使用时间及保护措施",
+            "贵重材料上楼后需妥善存放（防雨/防盗）"
+          ]
+        },
+        {
+          "item_id": "ENV-02-02",
+          "item_name": "施工电梯（塔吊）可用性",
+          "check_questions": [
+            "建筑是否仍在施工中？如有，施工电梯/塔吊是否可用？",
+            "施工电梯轿厢尺寸是否满足物料运输？",
+            "使用施工电梯是否需与总包协调？费用如何？",
+            "施工电梯安全检测报告是否有效？"
+          ],
+          "evaluation_criteria": {
+            "pass": "可利用施工电梯/塔吊，大幅降低运输成本",
+            "conditional": "可协调使用但需付费",
+            "fail": "施工电梯已拆除或不可用"
+          },
+          "cost_impact": {
+            "pass": "运输成本降低30%-50%",
+            "conditional": "需支付施工电梯使用费（约¥300-800/天）",
+            "fail": "仅能使用货梯，按正常成本计算"
+          },
+          "ai_notes": "如建筑刚竣工不久或正在整改期，施工电梯可能还在，可利用"
+        },
+        {
+          "item_id": "ENV-02-03",
+          "item_name": "水平运输通道",
+          "check_questions": [
+            "楼层内走廊宽度是否满足搬运需求？（建议≥1.2m净宽）",
+            "转弯处/门洞是否有尺寸限制？",
+            "目标维修楼层是否可直接到达？（需穿越营业区域？）",
+            "屋面通道是否畅通？（吊篮架设材料需上屋面）",
+            "各楼层是否有专用材料堆放区？"
+          ],
+          "evaluation_criteria": {
+            "pass": "通道畅通，无尺寸限制",
+            "conditional": "部分转角/门洞需注意，大件需调整搬运方向",
+            "fail": "通道严重受限，需拆除临时隔断或调整方案"
+          }
+        },
+        {
+          "item_id": "ENV-02-04",
+          "item_name": "现场材料堆放与仓储",
+          "check_questions": [
+            "是否有临时仓库/材料间？面积多大？",
+            "材料存放环境是否满足要求？（尤其结构胶需恒温恒湿）",
+            "是否需设置临时堆放区？地面承载能力如何？",
+            "废料/拆除材料的临时堆放位置？",
+            "是否需要夜间安保措施？"
+          ],
+          "storage_requirements": {
+            "structural_sealant": "温度5-35℃，避免阳光直射，保质期12个月",
+            "weather_sealant": "温度5-35℃，密封保存，保质期6-12个月",
+            "glass": "竖放（倾角≤15°），专用支架，防震",
+            "fireproof_material": "防潮存放，避免受潮压缩",
+            "chemicals": "专用危险品柜，通风良好"
+          }
+        },
+        {
+          "item_id": "ENV-02-05",
+          "item_name": "垃圾清运条件",
+          "check_questions": [
+            "旧密封胶/旧玻璃/拆除废料的清运路径？",
+            "是否有指定建筑垃圾投放点？",
+            "垃圾清运车辆进出条件？",
+            "当地建筑垃圾处置收费标准？"
+          ],
+          "cost_impact": {
+            "base_cost": "¥350/吨（参考09号文件）",
+            "high_rise_premium": "高层建筑垃圾下楼成本可占总清运费的30%-50%",
+            "note": "玻璃碎片需专用容器包装，不可与普通垃圾混装"
+          }
+        }
+      ]
+    },
+    {
+      "module_id": "ENV-03",
+      "module_name": "现场施工条件",
+      "description": "评估施工现场的基础设施条件对维修作业的影响",
+      "checklist": [
+        {
+          "item_id": "ENV-03-01",
+          "item_name": "电力供应",
+          "check_questions": [
+            "施工区域电力供应是否充足？（尤其是电焊/电动工具）",
+            "临时用电接引点位置？",
+            "屋面是否通电？（吊篮/擦窗机需用电）",
+            "是否需要自备发电机？容量多大？"
+          ],
+          "power_requirements": {
+            "sealant_gun_electric": "220V, 约500W/台",
+            "electric_drill": "220V, 约800W/台",
+            "welding_machine": "380V, 约15-25kW（如需焊接）",
+            "suspended_platform_motor": "380V, 约1.5kW/台",
+            "note": "多工位同时作业需核算总负荷"
+          },
+          "cost_impact": {
+            "power_available": 0,
+            "generator_needed": "发电机租赁约¥200-500/天 + 柴油费"
+          }
+        },
+        {
+          "item_id": "ENV-03-02",
+          "item_name": "水源供应",
+          "check_questions": [
+            "施工区域是否有水源？（清洗/配制材料需水）",
+            "水质是否满足施工要求？（自来水即可）",
+            "屋面是否有水源？（吊篮清洗/应急用水）",
+            "施工废水排放条件？"
+          ],
+          "water_usage": [
+            "基材表面清洗",
+            "工具清洗",
+            "部分材料配制（如水泥基防水）",
+            "消防应急用水"
+          ]
+        },
+        {
+          "item_id": "ENV-03-03",
+          "item_name": "通讯与照明",
+          "check_questions": [
+            "施工区域手机信号是否正常？（地面指挥通讯）",
+            "是否需要专用对讲系统？",
+            "夜间/低照度区域是否需临时照明？",
+            "室内作业区域照明是否充足？"
+          ],
+          "communication_setup": {
+            "low_rise": "手机+普通对讲机即可",
+            "high_rise": "建议配备数字对讲系统（含中继）",
+            "super_high_rise": "需专用通讯设备，确保地面与高空实时联络"
+          }
+        },
+        {
+          "item_id": "ENV-03-04",
+          "item_name": "交叉施工与干扰",
+          "check_questions": [
+            "是否与其他施工单位交叉作业？",
+            "是否影响楼宇正常办公/营业？",
+            "是否需要分区域/分时段施工？",
+            "噪音/粉尘/振动是否影响周边环境？",
+            "物业对施工时间的具体要求？"
+          ],
+          "impact_levels": {
+            "low": "维修区域独立，不影响正常运营",
+            "medium": "需限制施工时间（如仅非办公时段）或分区施工",
+            "high": "需局部停业/搬迁，或需整体协调多工种施工"
+          },
+          "cost_impact": {
+            "low": "无额外费用",
+            "medium": "工期延长10%-30%，人工成本相应增加",
+            "high": "需编制专项施工组织设计，成本增加20%-50%"
+          }
+        },
+        {
+          "item_id": "ENV-03-05",
+          "item_name": "安全防护条件",
+          "check_questions": [
+            "建筑周边是否可设置警戒区域？",
+            "地面是否有硬质防护措施？（防坠落物）",
+            "是否需搭设安全网/防护棚？",
+            "消防通道是否保持畅通？",
+            "应急疏散通道是否受影响？"
+          ],
+          "protection_requirements": {
+            "ground_protection": "维修区域正下方10m范围内设置警戒线+硬质防护棚",
+            "safety_net": "50m以上高度需设置双层安全平网",
+            "fire_access": "施工不得阻塞消防通道",
+            "evacuation": "应急疏散通道必须保持畅通"
+          }
+        }
+      ]
+    },
+    {
+      "module_id": "ENV-04",
+      "module_name": "气象与环境约束",
+      "description": "评估气象条件对施工的影响，确定适宜施工窗口期",
+      "checklist": [
+        {
+          "item_id": "ENV-04-01",
+          "item_name": "温度限制",
+          "constraints": [
+            {
+              "material": "硅酮耐候密封胶",
+              "min_temp_c": 5,
+              "max_temp_c": 35,
+              "note": "温度低于5℃固化不良，高于35℃流淌"
+            },
+            {
+              "material": "结构性硅酮密封胶",
+              "min_temp_c": 10,
+              "max_temp_c": 30,
+              "optimal_temp_c": "23±5",
+              "humidity_range": "40%-60%",
+              "note": "结构胶对温湿度要求更严格"
+            },
+            {
+              "material": "防火密封胶",
+              "min_temp_c": 5,
+              "max_temp_c": 35,
+              "note": "同耐候密封胶"
+            },
+            {
+              "process": "金属防腐涂层",
+              "min_temp_c": 5,
+              "max_temp_c": 40,
+              "surface_dew_point": "基材温度需高于露点温度3℃以上",
+              "note": "涂层施工对基材表面湿度敏感"
+            }
+          ],
+          "seasonal_impact": {
+            "summer": "高温时段（11:00-15:00）密封胶作业需暂停或移至阴影区",
+            "winter": "低温导致密封胶固化时间延长50%-100%，工期需预留余量",
+            "spring_autumn": "最佳施工季节"
+          }
+        },
+        {
+          "item_id": "ENV-04-02",
+          "item_name": "风力限制",
+          "wind_speed_limits": [
+            {
+              "equipment": "吊篮",
+              "max_wind_level": 5,
+              "max_wind_speed_ms": 10.7,
+              "note": "超过5级风必须停止作业"
+            },
+            {
+              "equipment": "擦窗机",
+              "max_wind_level": 6,
+              "max_wind_speed_ms": 13.8,
+              "note": "结构更稳定，但超过6级仍需停止"
+            },
+            {
+              "equipment": "绳降（蜘蛛人）",
+              "max_wind_level": 4,
+              "max_wind_speed_ms": 7.9,
+              "note": "绳降抗风能力最弱"
+            },
+            {
+              "equipment": "脚手架",
+              "max_wind_level": 6,
+              "max_wind_speed_ms": 13.8,
+              "note": "超过6级需加固或停工"
+            }
+          ],
+          "regional_wind_note": "沿海城市（台风地区）需额外考虑台风季节施工窗口期，一般6-9月为台风高发期"
+        },
+        {
+          "item_id": "ENV-04-03",
+          "item_name": "降水限制",
+          "constraints": [
+            "雨天禁止高空作业（含吊篮、绳降、擦窗机）",
+            "密封胶施工前后24小时内不得淋雨",
+            "基材表面潮湿时禁止涂胶/涂装",
+            "雨雪天后需等待基材表面完全干燥方可施工"
+          ],
+          "rainy_day_impact": {
+            "description": "雨季对工期的影响",
+            "meiyu_season": "长江流域梅雨季节（6-7月）有效施工天数可减少30%-50%",
+            "general_rainy_season": "雨季有效施工天数可减少15%-30%",
+            "cost_impact": "工期延长=人工+设备租赁费增加，报价时需预留10%-20%工期余量"
+          }
+        },
+        {
+          "item_id": "ENV-04-04",
+          "item_name": "能见度与特殊天气",
+          "constraints": [
+            "雾天能见度＜50m时停止高空作业",
+            "雷电天气禁止一切高空作业",
+            "沙尘/浮尘天气影响密封胶粘结质量",
+            "极端高温（＞40℃）或低温（＜-5℃）建议停止作业"
+          ]
+        },
+        {
+          "item_id": "ENV-04-05",
+          "item_name": "施工窗口期规划",
+          "description": "综合气象数据评估有效施工天数",
+          "reference_data": {
+            "beijing": {
+              "optimal_months": [4, 5, 9, 10, 11],
+              "effective_work_days_per_month": 22,
+              "notes": "冬季风大，夏季雨多"
+            },
+            "shanghai": {
+              "optimal_months": [3, 4, 5, 9, 10, 11],
+              "effective_work_days_per_month": 20,
+              "notes": "梅雨季节影响大，台风季需注意"
+            },
+            "guangzhou": {
+              "optimal_months": [10, 11, 12, 1, 2],
+              "effective_work_days_per_month": 18,
+              "notes": "雨季长（4-9月），台风频繁"
+            },
+            "chengdu": {
+              "optimal_months": [3, 4, 5, 9, 10, 11],
+              "effective_work_days_per_month": 18,
+              "notes": "阴雨天数多，晴天少"
+            }
+          },
+          "ai_formula": "有效工期(天) = 计划工期 × 月均有效施工天数/30 × 设备可用系数",
+          "device_availability_factor": {
+            "good_weather_only": 0.7,
+            "normal": 0.85,
+            "all_weather_equipment": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "module_id": "ENV-05",
+      "module_name": "审批与合规条件",
+      "description": "评估维修项目所需的审批手续和合规要求",
+      "checklist": [
+        {
+          "item_id": "ENV-05-01",
+          "item_name": "高空作业审批",
+          "requirements": [
+            {
+              "condition": "一级高空作业（≤30m）",
+              "approval": "企业内部审批即可",
+              "docs_needed": ["特种作业操作证", "施工方案"]
+            },
+            {
+              "condition": "二级高空作业（30-50m）",
+              "approval": "需向当地住建部门报备",
+              "docs_needed": ["特种作业操作证", "专项施工方案", "设备检测报告", "应急预案"]
+            },
+            {
+              "condition": "三级以上高空作业（>50m）",
+              "approval": "需专家论证+安监部门审批",
+              "docs_needed": ["专项施工方案（专家论证）", "特种作业操作证", "设备检测报告", "应急预案", "保险单"]
+            }
+          ]
+        },
+        {
+          "item_id": "ENV-05-02",
+          "item_name": "物业协调手续",
+          "requirements": [
+            "施工许可证/入场作业证（物业发放）",
+            "施工人员登记与出入证",
+            "电梯使用协议",
+            "屋面使用协议（吊篮架设）",
+            "施工时间确认书",
+            "成品保护协议",
+            "押金/保证金（视物业要求）"
+          ]
+        },
+        {
+          "item_id": "ENV-05-03",
+          "item_name": "特殊建筑额外要求",
+          "special_cases": [
+            {
+              "building_type": "文保建筑/历史建筑",
+              "extra_requirements": "文物局审批+原貌保护方案+不可使用破坏性工艺"
+            },
+            {
+              "building_type": "在建/刚竣工建筑",
+              "extra_requirements": "需与总包单位协调+使用总包脚手架/施工电梯协议"
+            },
+            {
+              "building_type": "政府/军事设施",
+              "extra_requirements": "安保审批+人员背景审查+施工期间安保安排"
+            },
+            {
+              "building_type": "商业综合体（营业中）",
+              "extra_requirements": "顾客安全隔离方案+噪音控制+营业时间外施工"
+            },
+            {
+              "building_type": "医院/学校（使用中）",
+              "extra_requirements": "防尘防噪音特别措施+施工时段严格限制"
+            }
+          ]
+        },
+        {
+          "item_id": "ENV-05-04",
+          "item_name": "环保要求",
+          "requirements": [
+            "溶剂型材料施工需符合当地VOCs排放规定",
+            "建筑垃圾分类处置",
+            "噪音施工时段限制（一般8:00-12:00, 14:00-18:00）",
+            "危险废物（废胶桶、废玻璃、废金属等）需交由有资质单位处理"
+          ]
+        },
+        {
+          "item_id": "ENV-05-05",
+          "item_name": "保险要求",
+          "requirements": [
+            "施工人员意外险（必买，一般≥80万/人）",
+            "第三者责任险（建议≥500万）",
+            "工程一切险（大型项目建议投保）",
+            "保险单需在施工期间持续有效"
+          ]
+        }
+      ]
+    }
+  ]
+}
